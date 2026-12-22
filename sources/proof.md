@@ -111,7 +111,10 @@ of \(v\) is the crossing spoke's other endpoint. Discard a shift if that
 partner ever occurs in the middle of the triple in the shift. This gives
 the table, with no surviving shift at label 2. For example at \(v=1\)
 with order \(0432\), the partners are \(3,2,2,4\), giving \(RRRL\).
-The checker independently tries both rim orientations on each four-set.
+The Lean theorem `t5_rotations_unique_and_cut_rows` in
+[TwistedFive.lean](../GeneralizedTwistedDrawings/TwistedFive.lean)
+proves that only the two constant choices of rim orientation are
+consistent and that exactly twelve cuts survive.
 
 ## 2. An uncrossed edge at every such vertex
 
@@ -238,7 +241,9 @@ There are 132 distinct complete tables with this normalization. For each,
 try all cycles starting at 0 up to reversal, skipping any containing a
 crossing pair. Try every three-element subset of the nine edges outside
 that cycle until the union contains no listed crossing pair. All 132 tables
-have such a union. The standalone verifier implements this enumeration
-and checks the count and each existence assertion. Only this last
+have such a union. The Lean theorem `six_vertex_normalized_tables_witness`
+in [FiveVertex.lean](../GeneralizedTwistedDrawings/FiveVertex.lean)
+proves the count and the existence of a plane nine-edge set containing
+a Hamiltonian cycle for every normalized table. Only this last
 six-vertex supplement needs the finite search. The proof for generalized
 twisted drawings works uniformly for all orders.
