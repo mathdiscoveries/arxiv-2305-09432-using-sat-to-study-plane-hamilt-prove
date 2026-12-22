@@ -1,0 +1,79 @@
+{
+  "title": "Plane Hamiltonian Subdrawings in Generalized Twisted Drawings (Lean 4 Formalization)",
+  "upload_type": "software",
+  "description": "For generalized twisted drawings of K_n with n >= 3, the maximum number of plane edges is 2n - 3. A Hamiltonian polygon triangulation attains the bound. A prescribed uncrossed edge at a pole-cell vertex can lie on the boundary cycle, with the vertex of degree two. This gives the even-order case of the cycle conjecture of Aichholzer et al. The 11 compared Lean 4 statements include the passage from continuous arcs in direction and radius coordinates to polar graphs, preserving crossings and pole-cell incidence. For simple drawings with every five vertices twisted, the existence result is unconditional for n = 5, 6. For n >= 7 it takes polar realizability as a hypothesis supplied for simple drawings by the rotation equivalence and the five-set characterization. The audit counts 11 of 13 claims as exact in Lean. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/arxiv-2305-09432-using-sat-to-study-plane-hamilt-prove",
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "https://orcid.org/0000-0001-6221-9014"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "formalization",
+    "generalized twisted drawings",
+    "simple drawings",
+    "plane Hamiltonian cycle",
+    "polygon triangulation",
+    "discrete geometry",
+    "complete graph"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/arxiv-2305-09432-using-sat-to-study-plane-hamilt-prove",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2305.09432",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2203.06143",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.1007/s00454-023-00610-0",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2508.16178",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2208.05819",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.1007/s00454-025-00752-3",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.7155/jgaa.v29i3.3004",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2504.02650",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2303.15610",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.57717/cgt.v3i2.47",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ]
+}

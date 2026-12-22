@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "GeneralizedTwistedDrawings.generalized_twisted_pole_triangulation",
+    "GeneralizedTwistedDrawings.generalized_twisted_max_plane_edges",
+    "GeneralizedTwistedDrawings.five_vertex_corollary_five_and_six",
+    "GeneralizedTwistedDrawings.five_vertex_corollary",
+    "GeneralizedTwistedDrawings.t5_rotations_unique_and_cut_rows",
+    "GeneralizedTwistedDrawings.polar_gt_structure",
+    "GeneralizedTwistedDrawings.pole_vertex_uncrossed_edges_combinatorial",
+    "GeneralizedTwistedDrawings.six_vertex_normalized_tables_witness",
+    "GeneralizedTwistedDrawings.ray_drawing_polar_input",
+    "GeneralizedTwistedDrawings.t5_rotations_canonical",
+    "GeneralizedTwistedDrawings.PolarGTDrawing.polar_cut_is_valid_neighbor_cut"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

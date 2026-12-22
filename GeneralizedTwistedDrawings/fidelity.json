@@ -1,0 +1,188 @@
+{
+  "schema_version": 2,
+  "target": "GeneralizedTwistedDrawings",
+  "discipline": "pure-math",
+  "sources_sha256": "c7907ad1fb4b387f9774ee60a2eb509690c076085194edd6533e347b5819c3ff",
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "scope": {
+    "axiom_reports": 118,
+    "specification_definitions": 36,
+    "compared_theorems": 11,
+    "supporting": 107,
+    "note": "Verify.lean has 118 standalone #print axioms queries. They cover the 118 non-private theorems and lemmas of the proof modules, namely the 11 compared theorems and 107 supporting ones. The 169 private lemmas and all definitions have no standalone query. An axiom report for a theorem covers the declarations that theorem depends on. The 91 theorems in Sanity.lean are not queried in Verify.lean, and the receipt lists their axioms separately. The 36 specification definitions are those in the fidelity packet. These counts come from the staged files and receipt, without a new Lean build."
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "is_main": true,
+      "informal_statement": "For every integer `n ≥ 3`, every generalized twisted drawing `D` of `K_n` (given in its polar\n   ray-monotone plane representation around `O` with a common ray crossing every edge in its\n   interior and poles `O, Z`), and either pole `P ∈ {O, Z}`:\n   - There exists at least one vertex `v` incident with the cell of `P`.\n   - For every vertex `v` incident with the cell of `P`, there are one or two uncrossed edges of\n     `D` incident with `v`.\n   - For each choice of an uncrossed edge `vw` at `v`, there exists a plane subdrawing `H` of `D`\n     with `2n - 3` edges whose abstract graph is a triangulation of a convex `n`-gon (with boundary\n     Hamiltonian cycle `cyc`), such that `v` has degree `2` in `H`, `vw` lies on `cyc`, and the\n     two neighbors `w, x` of `v` in `H` (both adjacent to `v` on `cyc`) form a triangle `vwx` in\n     `H` whose `P`-side contains `P` and contains no other vertex or edge of `H` (forming a\n     triangular face of `H` containing `P`).",
+      "lean_theorem": "GeneralizedTwistedDrawings.generalized_twisted_pole_triangulation",
+      "lean_statement_sha256": "c2217dbb13b95f26bdf38cda6c5be6a419f228e0f37139649b8418e339fafe16",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "GeneralizedTwistedDrawings.Sanity.generalized_twisted_pole_triangulation_hyp_sat"
+    },
+    {
+      "id": "C2",
+      "is_main": true,
+      "informal_statement": "For every integer `n ≥ 3` and every generalized twisted drawing `D` of `K_n`, every plane\n   subdrawing `H` of `D` has at most `2n - 3` edges, and there exists a plane Hamiltonian\n   polygon-triangulation subdrawing of `D` with exactly `2n - 3` edges attaining this maximum.",
+      "lean_theorem": "GeneralizedTwistedDrawings.generalized_twisted_max_plane_edges",
+      "lean_statement_sha256": "18316980f938b88122f2c9b08a885f6a48e02abdc6ae5ba91504d788826b5899",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "GeneralizedTwistedDrawings.Sanity.generalized_twisted_max_plane_edges_hyp_sat"
+    },
+    {
+      "id": "C3a",
+      "is_main": true,
+      "informal_statement": "For `n = 5` and `n = 6`, every simple-drawing crossing system on `Fin n` such that every\n   five-element subset admits an ordering whose unique crossing on each four-element subset\n   `a < b < c < d` is `ad, bc` has a crossing-free Hamiltonian subdrawing with exactly `2n - 3`\n   edges.",
+      "lean_theorem": "GeneralizedTwistedDrawings.five_vertex_corollary_five_and_six",
+      "lean_statement_sha256": "ef81e37190a5fc5cfd924133a5b28cc716e7d83851f9213d1e754e125c2e3342",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "GeneralizedTwistedDrawings.Sanity.five_vertex_corollary_five_and_six_hyp_sat"
+    },
+    {
+      "id": "C3b",
+      "is_main": true,
+      "informal_statement": "For every integer `n ≥ 5` and every simple-drawing crossing system `C` on `Fin n` such that\n   every five-element subset admits an ordering whose unique crossing on each four-element subset\n   `a < b < c < d` is `ad, bc`, given for `n ≥ 7` a generalized twisted drawing `D` weakly\n   isomorphic to `C` (`CrossingsIso D.crossSystem C`, i.e., sharing the same crossing pairs up to\n   a vertex relabeling bijection — supplied for simple drawings by Theorem 1 of Aichholzer et al.,\n   `arXiv:2508.16178v1`, together with the equivalence between equal crossing pairs and equal or inverse rotation systems), `C` has a\n   crossing-free Hamiltonian subdrawing with exactly `2n - 3` edges.",
+      "lean_theorem": "GeneralizedTwistedDrawings.five_vertex_corollary",
+      "lean_statement_sha256": "eeb3a56c77e7aadc429974cc70f18a1546ca115b2afafa31fbd59cd587a271f3",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "GeneralizedTwistedDrawings.Sanity.five_vertex_corollary_hyp_sat"
+    },
+    {
+      "id": "A1",
+      "is_main": false,
+      "informal_statement": "On `Fin 5` with standard twisted crossings (`ad × bc` for `a < b < c < d`), all consistent\n   rotations have constant signs, both constant signs occur, and\n   exactly 12 cyclic cuts survive middle-spoke exclusion, every surviving row satisfying middle\n   equality `y = z`, implication `(1)`, and crossing characterization `(2)`.",
+      "lean_theorem": "GeneralizedTwistedDrawings.t5_rotations_unique_and_cut_rows",
+      "lean_statement_sha256": "9ab13f375da144566c776066ab36642716c9808f34c44462802eba1c900b9d91",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable"
+    },
+    {
+      "id": "A2",
+      "is_main": false,
+      "informal_statement": "For every `n ≥ 3` and every generalized twisted drawing `D` of `K_n`, each pole cell (`O` and\n   `Z`) is incident with at least one vertex, every triangle separates the poles `O` and `Z`,\n   every angularly ordered four-vertex subset `a < b < c < d` has a unique crossing (`ad × bc` or\n   `ab × cd`, never `ac × bd`), and every five-vertex subset satisfies the twisted `T_5` crossing\n   condition (`LocallyTwisted5 D.crossSystem`).",
+      "lean_theorem": "GeneralizedTwistedDrawings.polar_gt_structure",
+      "lean_statement_sha256": "4a768557dc4125788066ac29f5352f1289eb13d8de179412f9ebadeff227d51f",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "GeneralizedTwistedDrawings.Sanity.polar_gt_structure_hyp_sat"
+    },
+    {
+      "id": "A3",
+      "is_main": false,
+      "informal_statement": "For every integer `n ≥ 3`, every locally-`T_5` crossing system on `Fin n`, and every vertex `v`\n   equipped with a valid linear neighbor cut `ord` (`IsValidNeighborCut`: unique outer crossing\n   spoke with middle-spoke exclusion on every triple of neighbors, together with the four `T_5`\n   cut-row consistency laws on every ordered quadruple of neighbors), the induced directed graph\n   on nonconsecutive neighbor pairs is acyclic, its sinks correspond bijectively to the uncrossed\n   edges incident with `v`, and `v` is incident with either 1 or 2 uncrossed edges.",
+      "lean_theorem": "GeneralizedTwistedDrawings.pole_vertex_uncrossed_edges_combinatorial",
+      "lean_statement_sha256": "e79849506d101be9e1611102b8bcca890427f32888bda3d8d1b2c4290bbb4ae1",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "GeneralizedTwistedDrawings.Sanity.pole_vertex_uncrossed_edges_combinatorial_hyp_sat"
+    },
+    {
+      "id": "A4",
+      "is_main": false,
+      "informal_statement": "Under the normalization placing `{0, 1, 2, 3, 4}` in standard twisted order, there are exactly\n   132 distinct locally-`T_5` crossing tables on `Fin 6`, and every one of these 132 tables admits\n   a crossing-free Hamiltonian 6-cycle together with 3 additional edges (9 edges total).",
+      "lean_theorem": "GeneralizedTwistedDrawings.six_vertex_normalized_tables_witness",
+      "lean_statement_sha256": "6cfb1d6a140de9346601049adcbe586c06042c806e82e5e7f01c70c9da84a6f0",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable"
+    },
+    {
+      "id": "W1",
+      "is_main": false,
+      "informal_statement": "For n ≥ 3 take a simple drawing of the complete graph in the punctured plane\n   in unit direction and positive distance coordinates. Label the vertices\n   in nondecreasing angular order in [0, 2π). Each edge is an injective continuous\n   arc from the higher label to the lower. Each direction meets each edge at\n   most once and direction 1 meets every edge in its interior. Edges avoid\n   nonendpoint vertices, meet at most once per pair, cross properly for\n   disjoint pairs that meet, and never have a common interior point of three\n   distinct edges. Proper crossing is local separation of the two sides of\n   one arc by the other. Then a polar drawing exists with the same angles\n   and radii, with each parametrization carried by an increasing homeomorphism\n   onto the lifted interval from the higher angle to the lower angle plus 2π.\n   The graph values give the original arc pointwise. Disjoint edge intersections\n   coincide with polar crossings. For either end of the cylinder, membership\n   in the closure of its complementary cell is equivalent at each vertex to\n   existence of a lifted access path. The change from Cartesian coordinates\n   to unit direction and distance is an identification made before this input.",
+      "lean_theorem": "GeneralizedTwistedDrawings.ray_drawing_polar_input",
+      "lean_statement_sha256": "07b2a80282b123aa569914299502e2aed5238ced8b0d941ae55c0527118f58ed",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "GeneralizedTwistedDrawings.Sanity.ray_drawing_polar_input_hyp_sat"
+    },
+    {
+      "id": "A1b",
+      "is_main": false,
+      "informal_statement": "The canonical rotations at vertices 0 through 4 are 1234, 0234, 0341,\n    0421 and 0321. These lists and their simultaneous reversal are consistent,\n    with all signs true and all signs false respectively. Every consistent\n    system is one of these two up to independent cyclic shifts at the vertices.",
+      "lean_theorem": "GeneralizedTwistedDrawings.t5_rotations_canonical",
+      "lean_statement_sha256": "bcebc318686905810e70ce66d390c61ee4240da8eaf6930ad17c59351491e3a2",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable"
+    },
+    {
+      "id": "A5",
+      "is_main": false,
+      "informal_statement": "In any polar generalized twisted drawing, each vertex incident with the\n    cell of either pole admits a linear neighbor cut satisfying the triple and\n    quadruple conditions of IsValidNeighborCut.",
+      "lean_theorem": "GeneralizedTwistedDrawings.PolarGTDrawing.polar_cut_is_valid_neighbor_cut",
+      "lean_statement_sha256": "d3e306c80b6a368af74a6af6c442217dd75a76e1a59f78a8d6c8cc049d8fbbb5",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "GeneralizedTwistedDrawings.Sanity.polar_cut_is_valid_neighbor_cut_hyp_sat"
+    },
+    {
+      "id": "T1",
+      "is_main": true,
+      "informal_statement": "For every \\(n\\ge5\\), a simple drawing of \\(K_n\\) has a plane Hamiltonian\nsubdrawing with exactly \\(2n-3\\) edges if it satisfies the following\ncondition. For every five-element subset there is an ordering of its\nvertices such that, for every four of them \\(a<b<c<d\\) in this order,\nthe only crossing pair on those four vertices is \\(ad,bc\\). The ordering\nmay depend on the subset.",
+      "lean_theorem": null,
+      "fidelity": "unformalized",
+      "counts_as_lean": false,
+      "outside_lean_class": "external_literature_not_in_mathlib",
+      "outside_lean_barrier": "For n >= 7 the transfer needs Theorem 1 of arXiv:2508.16178v1 (a rotation system whose five-vertex restrictions are all generalized twisted has a generalized twisted realization) and the published equivalence between equal crossing pairs and equal or inverse rotation systems of simple drawings of complete graphs. The source identifies both as external literature absent from Mathlib. The project also has no type of arbitrary simple drawings or their topological rotations. C3b therefore takes the resulting polar realization as hypothesis hReal. The crossing-system form for n = 5 and n = 6 is C3a."
+    },
+    {
+      "id": "S5",
+      "is_main": false,
+      "informal_statement": "The table derivation above shows that the five-set crossings force the\ntwisted rotations up to reflection.",
+      "lean_theorem": null,
+      "fidelity": "unformalized",
+      "counts_as_lean": false,
+      "outside_lean_class": "external_literature_not_in_mathlib",
+      "outside_lean_barrier": "The finite list calculation is A1b. Applying it to a topological drawing needs the cyclic order of arcs at a vertex of an arbitrary simple drawing and the rim order of a four-vertex crossing, or the published equivalence of crossing pairs and rotation systems (arXiv:2508.16178v1, p. 2). The project defines no such rotations, and the source records the published equivalence as absent from Mathlib."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "GeneralizedTwistedDrawings.IsValidNeighborCut",
+      "kind": "nat_truncating_sub",
+      "justification": "Natural subtraction n - 1 occurs only with a vertex v : Fin n in scope, so n >= 1 and the subtraction is exact. Fin (n - 1) has one position for each vertex other than v."
+    },
+    {
+      "declaration": "GeneralizedTwistedDrawings.PolarGTDrawing",
+      "kind": "nat_truncating_sub",
+      "justification": "Static match only. The subtraction is on real numbers, so nothing is truncated. The kernel scan does not list this declaration."
+    },
+    {
+      "declaration": "GeneralizedTwistedDrawings.PolarGTDrawing.OnEdge",
+      "kind": "nat_truncating_sub",
+      "justification": "Static match only. The subtraction is on real numbers, so nothing is truncated. The kernel scan does not list this declaration."
+    },
+    {
+      "declaration": "GeneralizedTwistedDrawings.PolarGTDrawing.polar_cut_is_valid_neighbor_cut",
+      "kind": "nat_truncating_sub",
+      "justification": "Natural subtraction n - 1 occurs only with a vertex v : Fin n in scope, so n >= 1 and the subtraction is exact. Fin (n - 1) has one position for each vertex other than v."
+    },
+    {
+      "declaration": "GeneralizedTwistedDrawings.cutDigraphEdge",
+      "kind": "nat_truncating_sub",
+      "justification": "Natural subtraction n - 1 occurs only with a vertex v : Fin n in scope, so n >= 1 and the subtraction is exact. Fin (n - 1) has one position for each vertex other than v."
+    },
+    {
+      "declaration": "GeneralizedTwistedDrawings.pole_vertex_uncrossed_edges_combinatorial",
+      "kind": "nat_truncating_sub",
+      "justification": "Natural subtraction n - 1 occurs only with a vertex v : Fin n in scope, so n >= 1 and the subtraction is exact. Fin (n - 1) has one position for each vertex other than v."
+    }
+  ],
+  "shipped_source_files": 22
+}

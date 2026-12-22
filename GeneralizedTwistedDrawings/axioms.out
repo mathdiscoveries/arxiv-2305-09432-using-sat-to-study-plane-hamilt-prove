@@ -1,0 +1,918 @@
+@GeneralizedTwistedDrawings.PolarGTDrawing.aboveParity_false_of_isPoleTriangularFace_origin : ∀ {n : ℕ}
+  (D : GeneralizedTwistedDrawings.PolarGTDrawing n) {E : Finset (Sym2 (Fin n))} {v w x : Fin n},
+  D.IsPoleTriangularFace GeneralizedTwistedDrawings.Pole.origin E v w x →
+    ∀ {p : ℝ × ℝ},
+      0 < p.2 →
+        (D.OnEdgeSet (E \ {s(v, w), s(v, x), s(w, x)}) p ∨ ∃ u, u ≠ v ∧ u ≠ w ∧ u ≠ x ∧ D.OnVertex u p) →
+          ¬D.OnEdgeSet {s(v, w), s(v, x), s(w, x)} p → D.edgeSetAboveParity {s(v, w), s(v, x), s(w, x)} p = false
+'GeneralizedTwistedDrawings.PolarGTDrawing.aboveParity_false_of_isPoleTriangularFace_origin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@GeneralizedTwistedDrawings.PolarGTDrawing.aboveParity_flip_along_crossing_edge : ∀ {n : ℕ}
+  (D : GeneralizedTwistedDrawings.PolarGTDrawing n) {v a b c : Fin n},
+  v ≠ a →
+    v ≠ b →
+      v ≠ c →
+        a ≠ b →
+          a ≠ c →
+            b ≠ c →
+              ∀ {i₁ j₁ : Fin n} (h₁ : i₁ < j₁),
+                s(i₁, j₁) = s(v, b) →
+                  ∀ {t_lo t_hi : ℝ},
+                    t_lo < t_hi →
+                      Set.Icc t_lo t_hi ⊆ Set.Ioo (D.θ j₁) (D.θ i₁ + 2 * Real.pi) →
+                        D.crossSystem.crosses s(v, b) s(a, c) →
+                          (∃ tStar ∈ Set.Ioo t_lo t_hi, D.OnEdgeSet {s(a, c)} (tStar, D.edgeR i₁ j₁ h₁ tStar)) →
+                            D.edgeSetAboveParity {s(v, a), s(v, c), s(a, c)} (t_lo, D.edgeR i₁ j₁ h₁ t_lo) ≠
+                              D.edgeSetAboveParity {s(v, a), s(v, c), s(a, c)} (t_hi, D.edgeR i₁ j₁ h₁ t_hi)
+'GeneralizedTwistedDrawings.PolarGTDrawing.aboveParity_flip_along_crossing_edge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@GeneralizedTwistedDrawings.PolarGTDrawing.aboveParity_flip_vertical : ∀ {n : ℕ}
+  (D : GeneralizedTwistedDrawings.PolarGTDrawing n) (Γ : Finset (Sym2 (Fin n))) {i₀ j₀ : Fin n} (h₀ : i₀ < j₀),
+  s(i₀, j₀) ∈ Γ →
+    ∀ {α ρ₁ ρ₂ : ℝ},
+      α ∈ Set.Ioo 0 (2 * Real.pi) →
+        D.edgeActiveHO i₀ j₀ α →
+          ρ₁ < D.radAt i₀ j₀ h₀ α →
+            D.radAt i₀ j₀ h₀ α < ρ₂ →
+              (∀ (i j : Fin n) (h : i < j),
+                  s(i, j) ∈ Γ →
+                    (i, j) ≠ (i₀, j₀) → D.edgeActiveHO i j α → D.radAt i j h α < ρ₁ ∨ ρ₂ < D.radAt i j h α) →
+                D.edgeSetAboveParity Γ (α, ρ₁) ≠ D.edgeSetAboveParity Γ (α, ρ₂)
+'GeneralizedTwistedDrawings.PolarGTDrawing.aboveParity_flip_vertical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@GeneralizedTwistedDrawings.PolarGTDrawing.adj_edgeR_ne_same_lift : ∀ {n : ℕ}
+  (D : GeneralizedTwistedDrawings.PolarGTDrawing n) {i₁ j₁ i₂ j₂ : Fin n} (h₁ : i₁ < j₁) (h₂ : i₂ < j₂),
+  i₁ ≠ i₂ ∨ j₁ ≠ j₂ →
+    i₁ = i₂ ∨ i₁ = j₂ ∨ j₁ = i₂ ∨ j₁ = j₂ →
+      ∀ {t : ℝ},
+        t ∈ Set.Icc (D.θ j₁) (D.θ i₁ + 2 * Real.pi) →
+          t ∈ Set.Icc (D.θ j₂) (D.θ i₂ + 2 * Real.pi) →
+            ¬(t = D.θ j₁ ∧ t = D.θ j₂) →
+              ¬(t = D.θ i₁ + 2 * Real.pi ∧ t = D.θ i₂ + 2 * Real.pi) → D.edgeR i₁ j₁ h₁ t ≠ D.edgeR i₂ j₂ h₂ t
+'GeneralizedTwistedDrawings.PolarGTDrawing.adj_edgeR_ne_same_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@GeneralizedTwistedDrawings.PolarGTDrawing.cut_laws_of_ccw_shift : ∀ {n : ℕ}
+  (D : GeneralizedTwistedDrawings.PolarGTDrawing n) {v a b c d : Fin n},
+  v ≠ a →
+    v ≠ b →
+      v ≠ c →
+        v ≠ d →
+          a ≠ b →
+            a ≠ c →
+              a ≠ d →
+                b ≠ c →
+                  b ≠ d →
+                    c ≠ d →
+                      (∃ s,
+                          (∀ (x y : Fin n), x ≠ v → y ≠ v → x ≠ y → s x ≠ s y) ∧
+                            (∀ (x y : Fin n),
+                                x ≠ v →
+                                  y ≠ v →
+                                    x < v →
+                                      ∀ (hyv : y < v) (hxy : x < y), s x < s y ↔ D.triOrient x y v hxy hyv = true) ∧
+                              (∀ (x y : Fin n),
+                                  x ≠ v →
+                                    y ≠ v →
+                                      ∀ (hvx : v < x),
+                                        v < y → ∀ (hxy : x < y), s x < s y ↔ D.triOrient v x y hvx hxy = false) ∧
+                                (∀ (x y : Fin n), x < v → v < y → s x < s y) ∧
+                                  ∃ s₀,
+                                    s₀ ≠ s a ∧
+                                      s₀ ≠ s b ∧
+                                        s₀ ≠ s c ∧
+                                          s₀ ≠ s d ∧
+                                            have pos := fun u => if s₀ < s u then s u - s₀ else s u - s₀ + 4;
+                                            pos a < pos b ∧
+                                              pos b < pos c ∧
+                                                pos c < pos d ∧
+                                                  ∀ u ∈ {a, b, c, d}, 0 < s u ∧ s u < 4 ∧ 0 ≤ s₀ ∧ s₀ < 4) →
+                        ¬D.crossSystem.crosses s(v, b) s(a, c) →
+                          ¬D.crossSystem.crosses s(v, b) s(a, d) →
+                            ¬D.crossSystem.crosses s(v, c) s(a, d) →
+                              ¬D.crossSystem.crosses s(v, c) s(b, d) →
+                                (D.crossSystem.crosses s(v, a) s(b, d) ↔ D.crossSystem.crosses s(v, a) s(c, d)) ∧
+                                  ((D.crossSystem.crosses s(v, a) s(b, c) ↔ D.crossSystem.crosses s(v, b) s(c, d)) →
+                                      (D.crossSystem.crosses s(v, a) s(b, d) ↔ D.crossSystem.crosses s(v, a) s(b, c))) ∧
+                                    ((D.crossSystem.crosses s(v, a) s(b, c) ↔ D.crossSystem.crosses s(v, b) s(c, d)) →
+                                        D.crossSystem.crosses s(a, d) s(b, c)) ∧
+                                      (¬(D.crossSystem.crosses s(v, a) s(b, c) ↔
+                                            D.crossSystem.crosses s(v, b) s(c, d)) →
+                                        D.crossSystem.crosses s(a, b) s(c, d))
+'GeneralizedTwistedDrawings.PolarGTDrawing.cut_laws_of_ccw_shift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@GeneralizedTwistedDrawings.PolarGTDrawing.deleteVertex_incidentWithPoleCell_origin : ∀ {m : ℕ}
+  (D : GeneralizedTwistedDrawings.PolarGTDrawing (m + 1)) {v : Fin (m + 1)} {w' : Fin m},
+  D.IncidentWithPoleCell GeneralizedTwistedDrawings.Pole.origin v →
+    GeneralizedTwistedDrawings.IsUncrossed D.crossSystem v (v.succAbove w') →
+      (D.deleteVertex v).IncidentWithPoleCell GeneralizedTwistedDrawings.Pole.origin w'
+'GeneralizedTwistedDrawings.PolarGTDrawing.deleteVertex_incidentWithPoleCell_origin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@GeneralizedTwistedDrawings.PolarGTDrawing.edge_noncrossing_triangle_aboveParity : ∀ {n : ℕ}
+  (D : GeneralizedTwistedDrawings.PolarGTDrawing n) {p1 p2 p3 a b u : Fin n},
+  p1 ≠ p2 →
+    p1 ≠ p3 →
+      p2 ≠ p3 →
+        ∀ (hab : a < b),
+          u = a ∨ u = b →
+            u ≠ p1 →
+              u ≠ p2 →
+                u ≠ p3 →
+                  ¬D.crossSystem.crosses s(a, b) s(p1, p2) →
+                    ¬D.crossSystem.crosses s(a, b) s(p1, p3) →
+                      ¬D.crossSystem.crosses s(a, b) s(p2, p3) →
+                        ∀ {q : ℝ × ℝ},
+                          D.OnEdge a b hab q →
+                            ¬D.OnEdgeSet {s(p1, p2), s(p1, p3), s(p2, p3)} q →
+                              D.edgeSetAboveParity {s(p1, p2), s(p1, p3), s(p2, p3)} q =
+                                D.edgeSetAboveParity {s(p1, p2), s(p1, p3), s(p2, p3)} (D.θ u, D.r u)
+'GeneralizedTwistedDrawings.PolarGTDrawing.edge_noncrossing_triangle_aboveParity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@GeneralizedTwistedDrawings.PolarGTDrawing.eulerian_aboveParity_locally_const_at : ∀ {n : ℕ}
+  (D : GeneralizedTwistedDrawings.PolarGTDrawing n) (Γ : Finset (Sym2 (Fin n))),
+  (∀ (v : Fin n), Even (GeneralizedTwistedDrawings.edgeDegree Γ v)) →
+    ∀ (p₀ : ℝ × ℝ),
+      ¬D.OnEdgeSet Γ p₀ →
+        ∃ δ,
+          0 < δ ∧
+            ∀ (p : ℝ × ℝ), |p.1 - p₀.1| < δ → |p.2 - p₀.2| < δ → D.edgeSetAboveParity Γ p = D.edgeSetAboveParity Γ p₀
+'GeneralizedTwistedDrawings.PolarGTDrawing.eulerian_aboveParity_locally_const_at' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@GeneralizedTwistedDrawings.PolarGTDrawing.eulerian_aboveParity_path_const : ∀ {n : ℕ}
+  (D : GeneralizedTwistedDrawings.PolarGTDrawing n) (Γ : Finset (Sym2 (Fin n))),
+  (∀ (v : Fin n), Even (GeneralizedTwistedDrawings.edgeDegree Γ v)) →
+    ∀ {γ : ℝ → ℝ × ℝ},
+      ContinuousOn γ (Set.Icc 0 1) →
+        (∀ t ∈ Set.Icc 0 1, ¬D.OnEdgeSet Γ (γ t)) →
+          ∀ t ∈ Set.Icc 0 1, D.edgeSetAboveParity Γ (γ t) = D.edgeSetAboveParity Γ (γ 0)
+'GeneralizedTwistedDrawings.PolarGTDrawing.eulerian_aboveParity_path_const' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@GeneralizedTwistedDrawings.PolarGTDrawing.exists_box_avoiding_edgeSet : ∀ {n : ℕ}
+  (D : GeneralizedTwistedDrawings.PolarGTDrawing n) (S : Finset (Sym2 (Fin n))) (p : ℝ × ℝ),
+  ¬D.OnEdgeSet S p → ∃ ε, 0 < ε ∧ ∀ (q : ℝ × ℝ), |q.1 - p.1| ≤ ε → |q.2 - p.2| ≤ ε → ¬D.OnEdgeSet S q
+'GeneralizedTwistedDrawings.PolarGTDrawing.exists_box_avoiding_edgeSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@GeneralizedTwistedDrawings.PolarGTDrawing.exists_inPoleRegion_origin : ∀ {n : ℕ}
+  (D : GeneralizedTwistedDrawings.PolarGTDrawing n) (α : ℝ),
+  ∃ ρ₀, 0 < ρ₀ ∧ D.InPoleRegion GeneralizedTwistedDrawings.Pole.origin (α, ρ₀)
+'GeneralizedTwistedDrawings.PolarGTDrawing.exists_inPoleRegion_origin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@GeneralizedTwistedDrawings.PolarGTDrawing.exists_incidentWithPoleCell : ∀ {n : ℕ},
+  3 ≤ n →
+    ∀ (D : GeneralizedTwistedDrawings.PolarGTDrawing n) (P : GeneralizedTwistedDrawings.Pole),
+      ∃ v, D.IncidentWithPoleCell P v
+'GeneralizedTwistedDrawings.PolarGTDrawing.exists_incidentWithPoleCell' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@GeneralizedTwistedDrawings.PolarGTDrawing.exists_lowerEnvVertex : ∀ {n : ℕ},
+  3 ≤ n → ∀ (D : GeneralizedTwistedDrawings.PolarGTDrawing n), ∃ k, D.IsLowerEnvVertex k
+'GeneralizedTwistedDrawings.PolarGTDrawing.exists_lowerEnvVertex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@GeneralizedTwistedDrawings.PolarGTDrawing.exists_vertex_box : ∀ {n : ℕ}
+  (D : GeneralizedTwistedDrawings.PolarGTDrawing n) (v : Fin n),
+  ∀ ρ_lo < D.r v,
+    ∃ δ_x δ_y,
+      0 < δ_x ∧
+        0 < δ_y ∧
+          δ_x < D.θ v ∧
+            δ_x < 2 * Real.pi - D.θ v ∧
+              (∀ (u : Fin n), u ≠ v → δ_x < |D.θ u - D.θ v|) ∧
+                δ_y < D.r v / 2 ∧
+                  ρ_lo < D.r v - δ_y ∧
+                    (∀ (i j : Fin n) (h : i < j),
+                        i ≠ v → j ≠ v → ∀ (p : ℝ × ℝ), |p.1 - D.θ v| ≤ δ_x → |p.2 - D.r v| ≤ δ_y → ¬D.OnEdge i j h p) ∧
+                      (∀ (u : Fin n) (h : u < v),
+                          ∀ α ∈ Set.Icc (D.θ v) (D.θ v + δ_x), |D.edgeR u v h α - D.r v| < δ_y) ∧
+                        ∀ (u : Fin n) (h : v < u),
+                          ∀ α ∈ Set.Icc (D.θ v - δ_x) (D.θ v), |D.edgeR v u h (α + 2 * Real.pi) - D.r v| < δ_y
+'GeneralizedTwistedDrawings.PolarGTDrawing.exists_vertex_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GeneralizedTwistedDrawings.PolarGTDrawing.four_distinct_exact_one_crossing : ∀ {n : ℕ}
+  (D : GeneralizedTwistedDrawings.PolarGTDrawing n) {v a b c : Fin n},
+  v ≠ a →
+    v ≠ b →
+      v ≠ c →
+        a ≠ b →
+          a ≠ c →
+            b ≠ c →
+              (D.crossSystem.crosses s(v, a) s(b, c) ∨
+                  D.crossSystem.crosses s(v, b) s(a, c) ∨ D.crossSystem.crosses s(v, c) s(a, b)) ∧
+                ¬(D.crossSystem.crosses s(v, a) s(b, c) ∧ D.crossSystem.crosses s(v, b) s(a, c)) ∧
+                  ¬(D.crossSystem.crosses s(v, a) s(b, c) ∧ D.crossSystem.crosses s(v, c) s(a, b)) ∧
+                    ¬(D.crossSystem.crosses s(v, b) s(a, c) ∧ D.crossSystem.crosses s(v, c) s(a, b))
+'GeneralizedTwistedDrawings.PolarGTDrawing.four_distinct_exact_one_crossing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@GeneralizedTwistedDrawings.PolarGTDrawing.four_vertex_class : ∀ {n : ℕ}
+  (D : GeneralizedTwistedDrawings.PolarGTDrawing n) {a b c d : Fin n} (hab : a < b) (hbc : b < c) (hcd : c < d),
+  GeneralizedTwistedDrawings.quadValid (D.triOrient a b c hab hbc) (D.triOrient a b d hab ⋯) (D.triOrient a c d ⋯ hcd)
+        (D.triOrient b c d hbc hcd) =
+      true ∧
+    (D.crossSystem.crosses s(a, d) s(b, c) ↔ D.triOrient a b c hab hbc = D.triOrient b c d hbc hcd) ∧
+      (D.crossSystem.crosses s(a, b) s(c, d) ↔ D.triOrient a b c hab hbc ≠ D.triOrient b c d hbc hcd) ∧
+        ¬D.crossSystem.crosses s(a, c) s(b, d)
+'GeneralizedTwistedDrawings.PolarGTDrawing.four_vertex_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GeneralizedTwistedDrawings.PolarGTDrawing.incidentWithPoleCell_origin_of_lowerEnv : ∀ {n : ℕ}
+  (D : GeneralizedTwistedDrawings.PolarGTDrawing n) {k : Fin n},
+  D.IsLowerEnvVertex k → D.IncidentWithPoleCell GeneralizedTwistedDrawings.Pole.origin k
+'GeneralizedTwistedDrawings.PolarGTDrawing.incidentWithPoleCell_origin_of_lowerEnv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@GeneralizedTwistedDrawings.PolarGTDrawing.invert_incidentWithPoleCell_origin : ∀ {n : ℕ}
+  (D : GeneralizedTwistedDrawings.PolarGTDrawing n) (v : Fin n),
+  D.invert.IncidentWithPoleCell GeneralizedTwistedDrawings.Pole.origin v ↔
+    D.IncidentWithPoleCell GeneralizedTwistedDrawings.Pole.infinity v
+'GeneralizedTwistedDrawings.PolarGTDrawing.invert_incidentWithPoleCell_origin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@GeneralizedTwistedDrawings.PolarGTDrawing.invert_isPoleTriangularFace_origin : ∀ {n : ℕ}
+  (D : GeneralizedTwistedDrawings.PolarGTDrawing n) (E : Finset (Sym2 (Fin n))) (v w x : Fin n),
+  D.invert.IsPoleTriangularFace GeneralizedTwistedDrawings.Pole.origin E v w x ↔
+    D.IsPoleTriangularFace GeneralizedTwistedDrawings.Pole.infinity E v w x
+'GeneralizedTwistedDrawings.PolarGTDrawing.invert_isPoleTriangularFace_origin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@GeneralizedTwistedDrawings.PolarGTDrawing.invert_radAt : ∀ {n : ℕ} (D : GeneralizedTwistedDrawings.PolarGTDrawing n)
+  (i j : Fin n) (h : i < j) (α : ℝ), D.invert.radAt i j h α = (D.radAt i j h α)⁻¹
+'GeneralizedTwistedDrawings.PolarGTDrawing.invert_radAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GeneralizedTwistedDrawings.PolarGTDrawing.invert_sameCrossings : ∀ {n : ℕ}
+  (D : GeneralizedTwistedDrawings.PolarGTDrawing n) (e₁ e₂ : Sym2 (Fin n)),
+  D.invert.crossSystem.crosses e₁ e₂ ↔ D.crossSystem.crosses e₁ e₂
+'GeneralizedTwistedDrawings.PolarGTDrawing.invert_sameCrossings' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@GeneralizedTwistedDrawings.PolarGTDrawing.isPoleTriangularFace_origin_of_aboveParity : ∀ {n : ℕ}
+  (D : GeneralizedTwistedDrawings.PolarGTDrawing n) {E : Finset (Sym2 (Fin n))} {v w x : Fin n},
+  v ≠ w →
+    v ≠ x →
+      w ≠ x →
+        s(v, w) ∈ E →
+          s(v, x) ∈ E →
+            s(w, x) ∈ E →
+              (∀ (p : ℝ × ℝ),
+                  0 < p.2 →
+                    (D.OnEdgeSet (E \ {s(v, w), s(v, x), s(w, x)}) p ∨ ∃ u, u ≠ v ∧ u ≠ w ∧ u ≠ x ∧ D.OnVertex u p) →
+                      ¬D.OnEdgeSet {s(v, w), s(v, x), s(w, x)} p →
+                        D.edgeSetAboveParity {s(v, w), s(v, x), s(w, x)} p = false) →
+                D.IsPoleTriangularFace GeneralizedTwistedDrawings.Pole.origin E v w x
+'GeneralizedTwistedDrawings.PolarGTDrawing.isPoleTriangularFace_origin_of_aboveParity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@GeneralizedTwistedDrawings.PolarGTDrawing.locallyTwisted5 : ∀ {n : ℕ}
+  (D : GeneralizedTwistedDrawings.PolarGTDrawing n), GeneralizedTwistedDrawings.LocallyTwisted5 D.crossSystem
+'GeneralizedTwistedDrawings.PolarGTDrawing.locallyTwisted5' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GeneralizedTwistedDrawings.PolarGTDrawing.no_forbidden_five_false : ∀ {n : ℕ}
+  (D : GeneralizedTwistedDrawings.PolarGTDrawing n) {v0 v1 v2 v3 v4 : Fin n} (h01 : v0 < v1) (h12 : v1 < v2)
+  (h23 : v2 < v3) (h34 : v3 < v4),
+  D.triOrient v0 v1 v2 h01 h12 = false →
+    D.triOrient v0 v1 v3 h01 ⋯ = true → D.triOrient v1 v3 v4 ⋯ h34 = true → D.triOrient v2 v3 v4 h23 h34 = false → False
+'GeneralizedTwistedDrawings.PolarGTDrawing.no_forbidden_five_false' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@GeneralizedTwistedDrawings.PolarGTDrawing.no_forbidden_five_true : ∀ {n : ℕ}
+  (D : GeneralizedTwistedDrawings.PolarGTDrawing n) {v0 v1 v2 v3 v4 : Fin n} (h01 : v0 < v1) (h12 : v1 < v2)
+  (h23 : v2 < v3) (h34 : v3 < v4),
+  D.triOrient v0 v1 v2 h01 h12 = true →
+    D.triOrient v0 v1 v3 h01 ⋯ = false →
+      D.triOrient v1 v3 v4 ⋯ h34 = false → D.triOrient v2 v3 v4 h23 h34 = true → False
+'GeneralizedTwistedDrawings.PolarGTDrawing.no_forbidden_five_true' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@GeneralizedTwistedDrawings.PolarGTDrawing.onEdge_iff_wrap : ∀ {n : ℕ} (D : GeneralizedTwistedDrawings.PolarGTDrawing n)
+  {i j : Fin n} (h : i < j) (p : ℝ × ℝ),
+  D.OnEdge i j h p ↔
+    (GeneralizedTwistedDrawings.wrapAngle p.1 ≤ D.θ i ∨ D.θ j ≤ GeneralizedTwistedDrawings.wrapAngle p.1) ∧
+      p.2 = D.radAt i j h (GeneralizedTwistedDrawings.wrapAngle p.1)
+'GeneralizedTwistedDrawings.PolarGTDrawing.onEdge_iff_wrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GeneralizedTwistedDrawings.PolarGTDrawing.onVertex_iff_wrap : ∀ {n : ℕ}
+  (D : GeneralizedTwistedDrawings.PolarGTDrawing n) (v : Fin n) (p : ℝ × ℝ),
+  D.OnVertex v p ↔ GeneralizedTwistedDrawings.wrapAngle p.1 = D.θ v ∧ p.2 = D.r v
+'GeneralizedTwistedDrawings.PolarGTDrawing.onVertex_iff_wrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GeneralizedTwistedDrawings.PolarGTDrawing.plane_edges_le : ∀ {n : ℕ},
+  3 ≤ n →
+    ∀ (D : GeneralizedTwistedDrawings.PolarGTDrawing n) (E : Finset (Sym2 (Fin n))),
+      GeneralizedTwistedDrawings.IsPlaneEdgeSet D.crossSystem E → E.card + 3 ≤ 2 * n
+'GeneralizedTwistedDrawings.PolarGTDrawing.plane_edges_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GeneralizedTwistedDrawings.PolarGTDrawing.polar_cut_is_valid_neighbor_cut : ∀ {n : ℕ}
+  (D : GeneralizedTwistedDrawings.PolarGTDrawing n) (P : GeneralizedTwistedDrawings.Pole) {v : Fin n},
+  D.IncidentWithPoleCell P v → ∃ ord, GeneralizedTwistedDrawings.IsValidNeighborCut D.crossSystem v ord
+'GeneralizedTwistedDrawings.PolarGTDrawing.polar_cut_is_valid_neighbor_cut' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@GeneralizedTwistedDrawings.PolarGTDrawing.polar_cut_is_valid_neighbor_cut_origin : ∀ {n : ℕ}
+  (D : GeneralizedTwistedDrawings.PolarGTDrawing n) {v : Fin n},
+  D.IncidentWithPoleCell GeneralizedTwistedDrawings.Pole.origin v →
+    ∃ ord, GeneralizedTwistedDrawings.IsValidNeighborCut D.crossSystem v ord
+'GeneralizedTwistedDrawings.PolarGTDrawing.polar_cut_is_valid_neighbor_cut_origin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@GeneralizedTwistedDrawings.PolarGTDrawing.triOrient_eq_false_iff : ∀ {n : ℕ}
+  (D : GeneralizedTwistedDrawings.PolarGTDrawing n) {a b c : Fin n} (hab : a < b) (hbc : b < c),
+  D.triOrient a b c hab hbc = false ↔ D.edgeR b c hbc (D.θ a + 2 * Real.pi) < D.r a
+'GeneralizedTwistedDrawings.PolarGTDrawing.triOrient_eq_false_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@GeneralizedTwistedDrawings.PolarGTDrawing.triOrient_eq_true_iff : ∀ {n : ℕ}
+  (D : GeneralizedTwistedDrawings.PolarGTDrawing n) {a b c : Fin n} (hab : a < b) (hbc : b < c),
+  D.triOrient a b c hab hbc = true ↔ D.r a < D.edgeR b c hbc (D.θ a + 2 * Real.pi)
+'GeneralizedTwistedDrawings.PolarGTDrawing.triOrient_eq_true_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@GeneralizedTwistedDrawings.PolarGTDrawing.triOrient_invert : ∀ {n : ℕ}
+  (D : GeneralizedTwistedDrawings.PolarGTDrawing n) {a b c : Fin n} (hab : a < b) (hbc : b < c),
+  D.invert.triOrient a b c hab hbc = !D.triOrient a b c hab hbc
+'GeneralizedTwistedDrawings.PolarGTDrawing.triOrient_invert' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GeneralizedTwistedDrawings.PolarGTDrawing.triangle_aboveParity_at_vertex : ∀ {n : ℕ}
+  (D : GeneralizedTwistedDrawings.PolarGTDrawing n) {a b c u : Fin n} (hab : a < b) (hbc : b < c) (hua : u ≠ a)
+  (hub : u ≠ b) (huc : u ≠ c),
+  have contrib := fun i j hij _hui _huj =>
+    if h1 : u < i then D.triOrient u i j h1 hij else if h2 : j < u then !D.triOrient i j u hij h2 else false;
+  D.edgeSetAboveParity {s(a, b), s(a, c), s(b, c)} (D.θ u, D.r u) =
+    (contrib a b hab hua hub ^^ contrib a c ⋯ hua huc ^^ contrib b c hbc hub huc)
+'GeneralizedTwistedDrawings.PolarGTDrawing.triangle_aboveParity_at_vertex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@GeneralizedTwistedDrawings.PolarGTDrawing.triangle_aboveParity_opp_across_crossing : ∀ {n : ℕ}
+  (D : GeneralizedTwistedDrawings.PolarGTDrawing n) {u w x y : Fin n},
+  D.crossSystem.crosses s(u, w) s(x, y) →
+    D.edgeSetAboveParity {s(u, x), s(u, y), s(x, y)} (D.θ w, D.r w) ≠
+      D.edgeSetAboveParity {s(w, x), s(w, y), s(x, y)} (D.θ u, D.r u)
+'GeneralizedTwistedDrawings.PolarGTDrawing.triangle_aboveParity_opp_across_crossing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@GeneralizedTwistedDrawings.PolarGTDrawing.triangle_aboveParity_opp_ordered : ∀ {n : ℕ}
+  (D : GeneralizedTwistedDrawings.PolarGTDrawing n) {a b c d : Fin n},
+  a < b →
+    b < c →
+      c < d →
+        have pa := D.edgeSetAboveParity {s(b, c), s(b, d), s(c, d)} (D.θ a, D.r a);
+        have pb := D.edgeSetAboveParity {s(a, c), s(a, d), s(c, d)} (D.θ b, D.r b);
+        have pc := D.edgeSetAboveParity {s(a, b), s(a, d), s(b, d)} (D.θ c, D.r c);
+        have pd := D.edgeSetAboveParity {s(a, b), s(a, c), s(b, c)} (D.θ d, D.r d);
+        (D.crossSystem.crosses s(a, d) s(b, c) → pa ≠ pd ∧ pb ≠ pc) ∧
+          (D.crossSystem.crosses s(a, b) s(c, d) → pa ≠ pb ∧ pc ≠ pd)
+'GeneralizedTwistedDrawings.PolarGTDrawing.triangle_aboveParity_opp_ordered' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@GeneralizedTwistedDrawings.PolarGTDrawing.triangle_aboveParity_pole : ∀ {n : ℕ}
+  (D : GeneralizedTwistedDrawings.PolarGTDrawing n) {a b c : Fin n},
+  a < b →
+    b < c →
+      ∀ (p : ℝ × ℝ),
+        (D.InPoleRegion GeneralizedTwistedDrawings.Pole.origin p →
+            D.edgeSetAboveParity {s(a, b), s(a, c), s(b, c)} p = true) ∧
+          (D.InPoleRegion GeneralizedTwistedDrawings.Pole.infinity p →
+            D.edgeSetAboveParity {s(a, b), s(a, c), s(b, c)} p = false)
+'GeneralizedTwistedDrawings.PolarGTDrawing.triangle_aboveParity_pole' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@GeneralizedTwistedDrawings.PolarGTDrawing.triangle_eulerian_and_poles_unordered : ∀ {n : ℕ}
+  (D : GeneralizedTwistedDrawings.PolarGTDrawing n) {u v w : Fin n},
+  u ≠ v →
+    u ≠ w →
+      v ≠ w →
+        (∀ (z : Fin n), Even (GeneralizedTwistedDrawings.edgeDegree {s(u, v), s(u, w), s(v, w)} z)) ∧
+          (∀ (q : ℝ × ℝ),
+              D.InPoleRegion GeneralizedTwistedDrawings.Pole.origin q →
+                D.edgeSetAboveParity {s(u, v), s(u, w), s(v, w)} q = true) ∧
+            ∀ (q : ℝ × ℝ),
+              D.InPoleRegion GeneralizedTwistedDrawings.Pole.infinity q →
+                D.edgeSetAboveParity {s(u, v), s(u, w), s(v, w)} q = false
+'GeneralizedTwistedDrawings.PolarGTDrawing.triangle_eulerian_and_poles_unordered' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@GeneralizedTwistedDrawings.PolarGTDrawing.triangle_order_false : ∀ {n : ℕ}
+  (D : GeneralizedTwistedDrawings.PolarGTDrawing n) {a b c : Fin n} (hab : a < b) (hbc : b < c),
+  D.triOrient a b c hab hbc = false →
+    (∀ t ∈ Set.Icc (D.θ c) (D.θ a + 2 * Real.pi), D.edgeR b c hbc t < D.edgeR a b hab t) ∧
+      (∀ t ∈ Set.Ioc (D.θ c) (D.θ a + 2 * Real.pi), D.edgeR b c hbc t < D.edgeR a c ⋯ t) ∧
+        (∀ t ∈ Set.Ico (D.θ c) (D.θ a + 2 * Real.pi), D.edgeR a c ⋯ t < D.edgeR a b hab t) ∧
+          D.r c < D.edgeR a b hab (D.θ c)
+'GeneralizedTwistedDrawings.PolarGTDrawing.triangle_order_false' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@GeneralizedTwistedDrawings.PolarGTDrawing.triangle_order_true : ∀ {n : ℕ}
+  (D : GeneralizedTwistedDrawings.PolarGTDrawing n) {a b c : Fin n} (hab : a < b) (hbc : b < c),
+  D.triOrient a b c hab hbc = true →
+    (∀ t ∈ Set.Icc (D.θ c) (D.θ a + 2 * Real.pi), D.edgeR a b hab t < D.edgeR b c hbc t) ∧
+      (∀ t ∈ Set.Ioc (D.θ c) (D.θ a + 2 * Real.pi), D.edgeR a c ⋯ t < D.edgeR b c hbc t) ∧
+        (∀ t ∈ Set.Ico (D.θ c) (D.θ a + 2 * Real.pi), D.edgeR a b hab t < D.edgeR a c ⋯ t) ∧
+          D.edgeR a b hab (D.θ c) < D.r c
+'GeneralizedTwistedDrawings.PolarGTDrawing.triangle_order_true' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@GeneralizedTwistedDrawings.PolarGTDrawing.triangle_separates_poles : ∀ {n : ℕ}
+  (D : GeneralizedTwistedDrawings.PolarGTDrawing n) {a b c : Fin n}, a < b → b < c → D.TriangleSeparatesPoles a b c
+'GeneralizedTwistedDrawings.PolarGTDrawing.triangle_separates_poles' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@GeneralizedTwistedDrawings.PolarGTDrawing.triangle_side_infinity_path : ∀ {n : ℕ}
+  (D : GeneralizedTwistedDrawings.PolarGTDrawing n) {a b c : Fin n},
+  a < b →
+    b < c →
+      ∀ {p : ℝ × ℝ},
+        0 < p.2 →
+          ¬D.OnEdgeSet {s(a, b), s(a, c), s(b, c)} p →
+            D.edgeSetAboveParity {s(a, b), s(a, c), s(b, c)} p = false →
+              ∃ γ,
+                ContinuousOn γ (Set.Icc 0 1) ∧
+                  (∀ t ∈ Set.Icc 0 1, 0 < (γ t).2) ∧
+                    D.InPoleRegion GeneralizedTwistedDrawings.Pole.infinity (γ 0) ∧
+                      γ 1 = p ∧ ∀ t ∈ Set.Icc 0 1, ¬D.OnEdgeSet {s(a, b), s(a, c), s(b, c)} (γ t)
+'GeneralizedTwistedDrawings.PolarGTDrawing.triangle_side_infinity_path' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@GeneralizedTwistedDrawings.PolarGTDrawing.triangle_side_origin_path : ∀ {n : ℕ}
+  (D : GeneralizedTwistedDrawings.PolarGTDrawing n) {a b c : Fin n},
+  a < b →
+    b < c →
+      ∀ {p : ℝ × ℝ},
+        0 < p.2 →
+          ¬D.OnEdgeSet {s(a, b), s(a, c), s(b, c)} p →
+            D.edgeSetAboveParity {s(a, b), s(a, c), s(b, c)} p = true →
+              ∃ γ,
+                ContinuousOn γ (Set.Icc 0 1) ∧
+                  (∀ t ∈ Set.Icc 0 1, 0 < (γ t).2) ∧
+                    D.InPoleRegion GeneralizedTwistedDrawings.Pole.origin (γ 0) ∧
+                      γ 1 = p ∧ ∀ t ∈ Set.Icc 0 1, ¬D.OnEdgeSet {s(a, b), s(a, c), s(b, c)} (γ t)
+'GeneralizedTwistedDrawings.PolarGTDrawing.triangle_side_origin_path' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@GeneralizedTwistedDrawings.PolarGTDrawing.triangle_side_paths_unordered : ∀ {n : ℕ}
+  (D : GeneralizedTwistedDrawings.PolarGTDrawing n) {u v w : Fin n},
+  u ≠ v →
+    u ≠ w →
+      v ≠ w →
+        ∀ {p : ℝ × ℝ},
+          0 < p.2 →
+            ¬D.OnEdgeSet {s(u, v), s(u, w), s(v, w)} p →
+              (D.edgeSetAboveParity {s(u, v), s(u, w), s(v, w)} p = true →
+                  ∃ γ,
+                    ContinuousOn γ (Set.Icc 0 1) ∧
+                      (∀ t ∈ Set.Icc 0 1, 0 < (γ t).2) ∧
+                        D.InPoleRegion GeneralizedTwistedDrawings.Pole.origin (γ 0) ∧
+                          γ 1 = p ∧ ∀ t ∈ Set.Icc 0 1, ¬D.OnEdgeSet {s(u, v), s(u, w), s(v, w)} (γ t)) ∧
+                (D.edgeSetAboveParity {s(u, v), s(u, w), s(v, w)} p = false →
+                  ∃ γ,
+                    ContinuousOn γ (Set.Icc 0 1) ∧
+                      (∀ t ∈ Set.Icc 0 1, 0 < (γ t).2) ∧
+                        D.InPoleRegion GeneralizedTwistedDrawings.Pole.infinity (γ 0) ∧
+                          γ 1 = p ∧ ∀ t ∈ Set.Icc 0 1, ¬D.OnEdgeSet {s(u, v), s(u, w), s(v, w)} (γ t))
+'GeneralizedTwistedDrawings.PolarGTDrawing.triangle_side_paths_unordered' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@GeneralizedTwistedDrawings.PolarGTDrawing.vertex_not_on_triangle : ∀ {n : ℕ}
+  (D : GeneralizedTwistedDrawings.PolarGTDrawing n) {u p1 p2 p3 : Fin n},
+  u ≠ p1 → u ≠ p2 → u ≠ p3 → ¬D.OnEdgeSet {s(p1, p2), s(p1, p3), s(p2, p3)} (D.θ u, D.r u)
+'GeneralizedTwistedDrawings.PolarGTDrawing.vertex_not_on_triangle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@GeneralizedTwistedDrawings.concatPath_continuousOn : ∀ {γ₁ γ₂ : ℝ → ℝ × ℝ},
+  ContinuousOn γ₁ (Set.Icc 0 1) →
+    ContinuousOn γ₂ (Set.Icc 0 1) →
+      γ₁ 1 = γ₂ 0 → ContinuousOn (GeneralizedTwistedDrawings.concatPath γ₁ γ₂) (Set.Icc 0 1)
+'GeneralizedTwistedDrawings.concatPath_continuousOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GeneralizedTwistedDrawings.concatPath_forall : ∀ {γ₁ γ₂ : ℝ → ℝ × ℝ} {P : ℝ × ℝ → Prop},
+  (∀ t ∈ Set.Icc 0 1, P (γ₁ t)) →
+    (∀ t ∈ Set.Icc 0 1, P (γ₂ t)) → ∀ t ∈ Set.Icc 0 1, P (GeneralizedTwistedDrawings.concatPath γ₁ γ₂ t)
+'GeneralizedTwistedDrawings.concatPath_forall' depends on axioms: [propext, Classical.choice, Quot.sound]
+GeneralizedTwistedDrawings.concatPath_one : ∀ (γ₁ γ₂ : ℝ → ℝ × ℝ), GeneralizedTwistedDrawings.concatPath γ₁ γ₂ 1 = γ₂ 1
+'GeneralizedTwistedDrawings.concatPath_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+GeneralizedTwistedDrawings.concatPath_zero : ∀ (γ₁ γ₂ : ℝ → ℝ × ℝ), GeneralizedTwistedDrawings.concatPath γ₁ γ₂ 0 = γ₁ 0
+'GeneralizedTwistedDrawings.concatPath_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GeneralizedTwistedDrawings.exists_eq_of_sign_change : ∀ {f g : ℝ → ℝ} {a b : ℝ},
+  a ≤ b →
+    ContinuousOn f (Set.Icc a b) → ContinuousOn g (Set.Icc a b) → f a < g a → g b < f b → ∃ t ∈ Set.Ioo a b, f t = g t
+'GeneralizedTwistedDrawings.exists_eq_of_sign_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GeneralizedTwistedDrawings.exists_pos_le_all : ∀ {α : Type u_1} (s : Finset α) (f : α → ℝ),
+  (∀ x ∈ s, 0 < f x) → ∃ δ, 0 < δ ∧ ∀ x ∈ s, δ ≤ f x
+'GeneralizedTwistedDrawings.exists_pos_le_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+GeneralizedTwistedDrawings.five_vertex_corollary : ∀ (n : ℕ),
+  5 ≤ n →
+    ∀ (C : GeneralizedTwistedDrawings.CrossSystem n),
+      GeneralizedTwistedDrawings.LocallyTwisted5 C →
+        (7 ≤ n → ∃ D, GeneralizedTwistedDrawings.CrossingsIso D.crossSystem C) →
+          ∃ E cyc,
+            GeneralizedTwistedDrawings.IsPlaneEdgeSet C E ∧
+              GeneralizedTwistedDrawings.IsHamiltonianCycle E cyc ∧ E.card + 3 = 2 * n
+'GeneralizedTwistedDrawings.five_vertex_corollary' depends on axioms: [propext, Classical.choice, Quot.sound]
+GeneralizedTwistedDrawings.five_vertex_corollary_five_and_six : ∀ (n : ℕ),
+  n = 5 ∨ n = 6 →
+    ∀ (C : GeneralizedTwistedDrawings.CrossSystem n),
+      GeneralizedTwistedDrawings.LocallyTwisted5 C →
+        ∃ E cyc,
+          GeneralizedTwistedDrawings.IsPlaneEdgeSet C E ∧
+            GeneralizedTwistedDrawings.IsHamiltonianCycle E cyc ∧ E.card + 3 = 2 * n
+'GeneralizedTwistedDrawings.five_vertex_corollary_five_and_six' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+GeneralizedTwistedDrawings.generalized_twisted_max_plane_edges : ∀ (n : ℕ),
+  3 ≤ n →
+    ∀ (D : GeneralizedTwistedDrawings.PolarGTDrawing n),
+      (∀ (E : Finset (Sym2 (Fin n))), GeneralizedTwistedDrawings.IsPlaneEdgeSet D.crossSystem E → E.card + 3 ≤ 2 * n) ∧
+        ∃ E cyc,
+          GeneralizedTwistedDrawings.IsPlaneEdgeSet D.crossSystem E ∧
+            GeneralizedTwistedDrawings.IsPolygonTriangulation E cyc
+'GeneralizedTwistedDrawings.generalized_twisted_max_plane_edges' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+GeneralizedTwistedDrawings.generalized_twisted_pole_triangulation : ∀ (n : ℕ),
+  3 ≤ n →
+    ∀ (D : GeneralizedTwistedDrawings.PolarGTDrawing n) (P : GeneralizedTwistedDrawings.Pole),
+      (∃ v, D.IncidentWithPoleCell P v) ∧
+        ∀ (v : Fin n),
+          D.IncidentWithPoleCell P v →
+            1 ≤ (GeneralizedTwistedDrawings.uncrossedNeighbors D.crossSystem v).card ∧
+              (GeneralizedTwistedDrawings.uncrossedNeighbors D.crossSystem v).card ≤ 2 ∧
+                ∀ (w : Fin n),
+                  GeneralizedTwistedDrawings.IsUncrossed D.crossSystem v w →
+                    ∃ E cyc x,
+                      GeneralizedTwistedDrawings.IsPlaneEdgeSet D.crossSystem E ∧
+                        GeneralizedTwistedDrawings.IsPolygonTriangulation E cyc ∧
+                          GeneralizedTwistedDrawings.edgeDegree E v = 2 ∧
+                            (∃ i,
+                                cyc i = v ∧ cyc (GeneralizedTwistedDrawings.cycNext i) = w ∨
+                                  cyc i = w ∧ cyc (GeneralizedTwistedDrawings.cycNext i) = v) ∧
+                              (∃ j,
+                                  cyc j = v ∧ cyc (GeneralizedTwistedDrawings.cycNext j) = x ∨
+                                    cyc j = x ∧ cyc (GeneralizedTwistedDrawings.cycNext j) = v) ∧
+                                D.IsPoleTriangularFace P E v w x
+'GeneralizedTwistedDrawings.generalized_twisted_pole_triangulation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+GeneralizedTwistedDrawings.generalized_twisted_pole_triangulation_origin : ∀ (n : ℕ),
+  3 ≤ n →
+    ∀ (D : GeneralizedTwistedDrawings.PolarGTDrawing n),
+      (∃ v, D.IncidentWithPoleCell GeneralizedTwistedDrawings.Pole.origin v) ∧
+        ∀ (v : Fin n),
+          D.IncidentWithPoleCell GeneralizedTwistedDrawings.Pole.origin v →
+            1 ≤ (GeneralizedTwistedDrawings.uncrossedNeighbors D.crossSystem v).card ∧
+              (GeneralizedTwistedDrawings.uncrossedNeighbors D.crossSystem v).card ≤ 2 ∧
+                ∀ (w : Fin n),
+                  GeneralizedTwistedDrawings.IsUncrossed D.crossSystem v w →
+                    ∃ E cyc x,
+                      GeneralizedTwistedDrawings.IsPlaneEdgeSet D.crossSystem E ∧
+                        GeneralizedTwistedDrawings.IsPolygonTriangulation E cyc ∧
+                          GeneralizedTwistedDrawings.edgeDegree E v = 2 ∧
+                            (∃ i,
+                                cyc i = v ∧ cyc (GeneralizedTwistedDrawings.cycNext i) = w ∨
+                                  cyc i = w ∧ cyc (GeneralizedTwistedDrawings.cycNext i) = v) ∧
+                              (∃ j,
+                                  cyc j = v ∧ cyc (GeneralizedTwistedDrawings.cycNext j) = x ∨
+                                    cyc j = x ∧ cyc (GeneralizedTwistedDrawings.cycNext j) = v) ∧
+                                D.IsPoleTriangularFace GeneralizedTwistedDrawings.Pole.origin E v w x
+'GeneralizedTwistedDrawings.generalized_twisted_pole_triangulation_origin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@GeneralizedTwistedDrawings.insert_vertex_in_triangulation : ∀ {m : ℕ},
+  3 ≤ m →
+    ∀ (v : Fin (m + 1)) (E' : Finset (Sym2 (Fin m))) (cyc' : Fin m ≃ Fin m) {w' z' : Fin m},
+      w' ≠ z' →
+        GeneralizedTwistedDrawings.IsPolygonTriangulation E' cyc' →
+          (∃ j₀,
+              cyc' j₀ = w' ∧ cyc' (GeneralizedTwistedDrawings.cycNext j₀) = z' ∨
+                cyc' j₀ = z' ∧ cyc' (GeneralizedTwistedDrawings.cycNext j₀) = w') →
+            have ι := v.succAboveEmb;
+            have E := insert s(v, ι w') (insert s(v, ι z') (Finset.image (Sym2.map ⇑ι) E'));
+            ∃ cyc,
+              GeneralizedTwistedDrawings.IsPolygonTriangulation E cyc ∧
+                GeneralizedTwistedDrawings.edgeDegree E v = 2 ∧
+                  (∃ i,
+                      cyc i = v ∧ cyc (GeneralizedTwistedDrawings.cycNext i) = ι w' ∨
+                        cyc i = ι w' ∧ cyc (GeneralizedTwistedDrawings.cycNext i) = v) ∧
+                    ∃ j,
+                      cyc j = v ∧ cyc (GeneralizedTwistedDrawings.cycNext j) = ι z' ∨
+                        cyc j = ι z' ∧ cyc (GeneralizedTwistedDrawings.cycNext j) = v
+'GeneralizedTwistedDrawings.insert_vertex_in_triangulation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GeneralizedTwistedDrawings.int_eq_of_Ico_eq_add_mul : ∀ {a b : ℝ} {k : ℤ},
+  a ∈ Set.Ico 0 (2 * Real.pi) → b ∈ Set.Ico 0 (2 * Real.pi) → a = b + ↑k * (2 * Real.pi) → k = 0 ∧ a = b
+'GeneralizedTwistedDrawings.int_eq_of_Ico_eq_add_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GeneralizedTwistedDrawings.locally_const_Icc : ∀ {f : ℝ → Bool},
+  (∀ t ∈ Set.Icc 0 1, ∃ δ, 0 < δ ∧ ∀ s ∈ Set.Icc 0 1, |s - t| < δ → f s = f t) → ∀ t ∈ Set.Icc 0 1, f t = f 0
+'GeneralizedTwistedDrawings.locally_const_Icc' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GeneralizedTwistedDrawings.lt_of_ne_of_lt_Ico : ∀ {f g : ℝ → ℝ} {a b : ℝ},
+  ContinuousOn f (Set.Icc a b) →
+    ContinuousOn g (Set.Icc a b) → (∀ t ∈ Set.Ico a b, f t ≠ g t) → f a < g a → ∀ t ∈ Set.Ico a b, f t < g t
+'GeneralizedTwistedDrawings.lt_of_ne_of_lt_Ico' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GeneralizedTwistedDrawings.lt_of_ne_of_lt_Ioc : ∀ {f g : ℝ → ℝ} {a b : ℝ},
+  ContinuousOn f (Set.Icc a b) →
+    ContinuousOn g (Set.Icc a b) → (∀ t ∈ Set.Ioc a b, f t ≠ g t) → f b < g b → ∀ t ∈ Set.Ioc a b, f t < g t
+'GeneralizedTwistedDrawings.lt_of_ne_of_lt_Ioc' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GeneralizedTwistedDrawings.lt_of_ne_of_lt_left : ∀ {f g : ℝ → ℝ} {a b : ℝ},
+  a ≤ b →
+    ContinuousOn f (Set.Icc a b) →
+      ContinuousOn g (Set.Icc a b) → (∀ t ∈ Set.Icc a b, f t ≠ g t) → f a < g a → ∀ t ∈ Set.Icc a b, f t < g t
+'GeneralizedTwistedDrawings.lt_of_ne_of_lt_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GeneralizedTwistedDrawings.lt_of_ne_of_lt_right : ∀ {f g : ℝ → ℝ} {a b : ℝ},
+  a ≤ b →
+    ContinuousOn f (Set.Icc a b) →
+      ContinuousOn g (Set.Icc a b) → (∀ t ∈ Set.Icc a b, f t ≠ g t) → f b < g b → ∀ t ∈ Set.Icc a b, f t < g t
+'GeneralizedTwistedDrawings.lt_of_ne_of_lt_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GeneralizedTwistedDrawings.no_crossing_same_side : ∀ {f g : ℝ → ℝ} {a b : ℝ},
+  a ≤ b →
+    ContinuousOn f (Set.Icc a b) →
+      ContinuousOn g (Set.Icc a b) →
+        f a < g a →
+          f b < g b →
+            {t | t ∈ Set.Icc a b ∧ f t = g t}.Subsingleton →
+              (∀ t ∈ Set.Icc a b,
+                  f t = g t →
+                    ∃ ε, 0 < ε ∧ ∀ x ∈ Set.Ioo (t - ε) t, ∀ y ∈ Set.Ioo t (t + ε), (f x - g x) * (f y - g y) < 0) →
+                ∀ t ∈ Set.Icc a b, f t ≠ g t
+'GeneralizedTwistedDrawings.no_crossing_same_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+GeneralizedTwistedDrawings.polar_gt_structure : ∀ (n : ℕ),
+  3 ≤ n →
+    ∀ (D : GeneralizedTwistedDrawings.PolarGTDrawing n),
+      (∀ (P : GeneralizedTwistedDrawings.Pole), ∃ v, D.IncidentWithPoleCell P v) ∧
+        (∀ (a b c : Fin n), a < b → b < c → D.TriangleSeparatesPoles a b c) ∧
+          (∀ (a b c d : Fin n),
+              a < b →
+                b < c →
+                  c < d →
+                    D.crossSystem.crosses s(a, d) s(b, c) ∧
+                        ¬D.crossSystem.crosses s(a, b) s(c, d) ∧ ¬D.crossSystem.crosses s(a, c) s(b, d) ∨
+                      D.crossSystem.crosses s(a, b) s(c, d) ∧
+                        ¬D.crossSystem.crosses s(a, d) s(b, c) ∧ ¬D.crossSystem.crosses s(a, c) s(b, d)) ∧
+            GeneralizedTwistedDrawings.LocallyTwisted5 D.crossSystem
+'GeneralizedTwistedDrawings.polar_gt_structure' depends on axioms: [propext, Classical.choice, Quot.sound]
+GeneralizedTwistedDrawings.pole_vertex_uncrossed_edges_combinatorial : ∀ (n : ℕ),
+  3 ≤ n →
+    ∀ (C : GeneralizedTwistedDrawings.CrossSystem n),
+      GeneralizedTwistedDrawings.LocallyTwisted5 C →
+        ∀ (v : Fin n) (ord : Fin (n - 1) ↪ Fin n),
+          GeneralizedTwistedDrawings.IsValidNeighborCut C v ord →
+            (∀ (x : Fin (n - 1)), ¬Relation.TransGen (GeneralizedTwistedDrawings.cutDigraphEdge C v ord) x x) ∧
+              (∀ (i : Fin (n - 1)),
+                  GeneralizedTwistedDrawings.IsUncrossed C v (ord i) ↔
+                    ∀ (j : Fin (n - 1)), ¬GeneralizedTwistedDrawings.cutDigraphEdge C v ord i j) ∧
+                1 ≤ (GeneralizedTwistedDrawings.uncrossedNeighbors C v).card ∧
+                  (GeneralizedTwistedDrawings.uncrossedNeighbors C v).card ≤ 2
+'GeneralizedTwistedDrawings.pole_vertex_uncrossed_edges_combinatorial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+GeneralizedTwistedDrawings.segPath_continuousOn : ∀ (p q : ℝ × ℝ),
+  ContinuousOn (GeneralizedTwistedDrawings.segPath p q) (Set.Icc 0 1)
+'GeneralizedTwistedDrawings.segPath_continuousOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+GeneralizedTwistedDrawings.segPath_one : ∀ (p q : ℝ × ℝ), GeneralizedTwistedDrawings.segPath p q 1 = q
+'GeneralizedTwistedDrawings.segPath_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+GeneralizedTwistedDrawings.segPath_zero : ∀ (p q : ℝ × ℝ), GeneralizedTwistedDrawings.segPath p q 0 = p
+'GeneralizedTwistedDrawings.segPath_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+GeneralizedTwistedDrawings.six_vertex_normalized_tables_witness : ∃ tables,
+  tables.card = 132 ∧
+    (∀ (X : Finset (Sym2 (Sym2 (Fin 6)))), X ∈ tables ↔ GeneralizedTwistedDrawings.IsNormalizedLocallyTwisted6 X) ∧
+      ∀ X ∈ tables,
+        ∃ E cyc,
+          GeneralizedTwistedDrawings.IsSimpleEdgeSet E ∧
+            GeneralizedTwistedDrawings.IsHamiltonianCycle E cyc ∧ E.card = 9 ∧ ∀ e₁ ∈ E, ∀ e₂ ∈ E, s(e₁, e₂) ∉ X
+'GeneralizedTwistedDrawings.six_vertex_normalized_tables_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+GeneralizedTwistedDrawings.t5_rotations_canonical : ∃ R,
+  R 0 = [1, 2, 3, 4] ∧
+    R 1 = [0, 2, 3, 4] ∧
+      R 2 = [0, 3, 4, 1] ∧
+        R 3 = [0, 4, 2, 1] ∧
+          R 4 = [0, 3, 2, 1] ∧
+            GeneralizedTwistedDrawings.IsConsistentT5Rotation (fun x => true) R ∧
+              (GeneralizedTwistedDrawings.IsConsistentT5Rotation (fun x => false) fun v => (R v).reverse) ∧
+                ∀ (signs : Fin 5 → Bool) (rot : Fin 5 → List (Fin 5)),
+                  GeneralizedTwistedDrawings.IsConsistentT5Rotation signs rot →
+                    ((∀ (u : Fin 5), signs u = false) ∨ ∀ (u : Fin 5), signs u = true) ∧
+                      ∀ (v : Fin 5),
+                        ∃ k,
+                          have L := if signs v = true then R v else (R v).reverse;
+                          rot v = List.drop (↑k) L ++ List.take (↑k) L
+'GeneralizedTwistedDrawings.t5_rotations_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+GeneralizedTwistedDrawings.t5_rotations_unique_and_cut_rows : (∀ (signs : Fin 5 → Bool) (rot : Fin 5 → List (Fin 5)),
+    GeneralizedTwistedDrawings.IsConsistentT5Rotation signs rot →
+      (∀ (u : Fin 5), signs u = false) ∨ ∀ (u : Fin 5), signs u = true) ∧
+  (∃ rot, GeneralizedTwistedDrawings.IsConsistentT5Rotation (fun x => false) rot) ∧
+    (∃ rot, GeneralizedTwistedDrawings.IsConsistentT5Rotation (fun x => true) rot) ∧
+      ∃ rows,
+        rows.card = 12 ∧
+          (∀ (vp : Fin 5 × List (Fin 5)), vp ∈ rows ↔ GeneralizedTwistedDrawings.IsT5SurvivingCut vp.1 vp.2) ∧
+            ∀ (v a b c d : Fin 5),
+              (v, [a, b, c, d]) ∈ rows →
+                (GeneralizedTwistedDrawings.standardT5Crosses s(v, a) s(b, d) ↔
+                    GeneralizedTwistedDrawings.standardT5Crosses s(v, a) s(c, d)) ∧
+                  ((GeneralizedTwistedDrawings.standardT5Crosses s(v, a) s(b, c) ↔
+                        GeneralizedTwistedDrawings.standardT5Crosses s(v, b) s(c, d)) →
+                      (GeneralizedTwistedDrawings.standardT5Crosses s(v, a) s(b, d) ↔
+                        GeneralizedTwistedDrawings.standardT5Crosses s(v, a) s(b, c))) ∧
+                    ((GeneralizedTwistedDrawings.standardT5Crosses s(v, a) s(b, c) ↔
+                          GeneralizedTwistedDrawings.standardT5Crosses s(v, b) s(c, d)) →
+                        GeneralizedTwistedDrawings.standardT5Crosses s(a, d) s(b, c)) ∧
+                      (¬(GeneralizedTwistedDrawings.standardT5Crosses s(v, a) s(b, c) ↔
+                            GeneralizedTwistedDrawings.standardT5Crosses s(v, b) s(c, d)) →
+                        GeneralizedTwistedDrawings.standardT5Crosses s(a, b) s(c, d))
+'GeneralizedTwistedDrawings.t5_rotations_unique_and_cut_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GeneralizedTwistedDrawings.triangle_eulerian : ∀ {n : ℕ} {a b c : Fin n},
+  a < b → b < c → ∀ (v : Fin n), Even (GeneralizedTwistedDrawings.edgeDegree {s(a, b), s(a, c), s(b, c)} v)
+'GeneralizedTwistedDrawings.triangle_eulerian' depends on axioms: [propext, Classical.choice, Quot.sound]
+GeneralizedTwistedDrawings.wrapAngle_add_int_mul : ∀ (α : ℝ) (k : ℤ),
+  GeneralizedTwistedDrawings.wrapAngle (α + ↑k * (2 * Real.pi)) = GeneralizedTwistedDrawings.wrapAngle α
+'GeneralizedTwistedDrawings.wrapAngle_add_int_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GeneralizedTwistedDrawings.wrapAngle_eq_self : ∀ {α : ℝ},
+  α ∈ Set.Ico 0 (2 * Real.pi) → GeneralizedTwistedDrawings.wrapAngle α = α
+'GeneralizedTwistedDrawings.wrapAngle_eq_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+GeneralizedTwistedDrawings.wrapAngle_mem_Ico : ∀ (α : ℝ),
+  GeneralizedTwistedDrawings.wrapAngle α ∈ Set.Ico 0 (2 * Real.pi)
+'GeneralizedTwistedDrawings.wrapAngle_mem_Ico' depends on axioms: [propext, Classical.choice, Quot.sound]
+GeneralizedTwistedDrawings.wrapAngle_sub_int_mul : ∀ (α : ℝ) (k : ℤ),
+  GeneralizedTwistedDrawings.wrapAngle (α - ↑k * (2 * Real.pi)) = GeneralizedTwistedDrawings.wrapAngle α
+'GeneralizedTwistedDrawings.wrapAngle_sub_int_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+GeneralizedTwistedDrawings.ray_drawing_polar_input : ∀ (n : ℕ),
+  3 ≤ n →
+    ∀ (A : GeneralizedTwistedDrawings.RayDrawing n),
+      ∃ D,
+        D.θ = A.θ ∧
+          D.r = A.r ∧
+            (∀ (i j : Fin n) (h : i < j),
+                ∃ φ, StrictMono ⇑φ ∧ ∀ (t : ↑unitInterval), A.arc i j h t = (Circle.exp ↑(φ t), D.edgeR i j h ↑(φ t))) ∧
+              (∀ (e f : Sym2 (Fin n)), D.edgesCross e f ↔ A.crosses e f) ∧
+                ∀ (P : GeneralizedTwistedDrawings.Pole) (v : Fin n), A.boundary P v ↔ D.IncidentWithPoleCell P v
+'GeneralizedTwistedDrawings.ray_drawing_polar_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GeneralizedTwistedDrawings.RayDrawing.access : ∀ {n : ℕ} (A : GeneralizedTwistedDrawings.RayDrawing n),
+  3 ≤ n → ∀ (v : Fin n), ∀ᶠ (q : Circle × ℝ) in nhds (A.vertex v), q ∈ A.free → ∃ γ, ∀ t < 1, γ t ∈ A.free
+'GeneralizedTwistedDrawings.RayDrawing.access' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GeneralizedTwistedDrawings.RayDrawing.anglePos : ∀ {n : ℕ} (A : GeneralizedTwistedDrawings.RayDrawing n),
+  3 ≤ n → ∀ (i : Fin n), 0 < A.θ i
+'GeneralizedTwistedDrawings.RayDrawing.anglePos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GeneralizedTwistedDrawings.RayDrawing.boundaryIff : ∀ {n : ℕ} (A : GeneralizedTwistedDrawings.RayDrawing n)
+  (P : GeneralizedTwistedDrawings.Pole) (v : Fin n),
+  A.boundary P v ↔ A.vertex v ∈ closure {q | ∃ p, A.region P p ∧ JoinedIn A.free p q}
+'GeneralizedTwistedDrawings.RayDrawing.boundaryIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GeneralizedTwistedDrawings.RayDrawing.branchCont : ∀ {n : ℕ} (A : GeneralizedTwistedDrawings.RayDrawing n)
+  (v i j : Fin n) (h : i < j), Continuous (A.branch v i j h)
+'GeneralizedTwistedDrawings.RayDrawing.branchCont' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GeneralizedTwistedDrawings.RayDrawing.branchEnd : ∀ {n : ℕ} (A : GeneralizedTwistedDrawings.RayDrawing n)
+  {v i j : Fin n} (h : i < j), v = i ∨ v = j → A.branch v i j h (A.θ v) = A.r v
+'GeneralizedTwistedDrawings.RayDrawing.branchEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GeneralizedTwistedDrawings.RayDrawing.branchMem : ∀ {n : ℕ} (A : GeneralizedTwistedDrawings.RayDrawing n)
+  {v i j : Fin n} (h : i < j) {x : ℝ},
+  x ∈ Set.Ico 0 (2 * Real.pi) → A.spoke v i j x → (Circle.exp x, A.branch v i j h x) ∈ Set.range (A.arc i j h)
+'GeneralizedTwistedDrawings.RayDrawing.branchMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GeneralizedTwistedDrawings.RayDrawing.canonical : ∀ {n : ℕ} (A : GeneralizedTwistedDrawings.RayDrawing n) {i j : Fin n}
+  (h : i < j) {p : Circle × ℝ},
+  p ∈ Set.range (A.arc i j h) → ∃ x ∈ Set.Ico 0 (2 * Real.pi), (x ≤ A.θ i ∨ A.θ j ≤ x) ∧ p.1 = Circle.exp x
+'GeneralizedTwistedDrawings.RayDrawing.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GeneralizedTwistedDrawings.RayDrawing.crossIff : ∀ {n : ℕ} (A : GeneralizedTwistedDrawings.RayDrawing n) (hn : 3 ≤ n)
+  (e f : Sym2 (Fin n)), (A.polar hn).edgesCross e f ↔ A.crosses e f
+'GeneralizedTwistedDrawings.RayDrawing.crossIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GeneralizedTwistedDrawings.RayDrawing.dirInj : ∀ {n : ℕ} (A : GeneralizedTwistedDrawings.RayDrawing n) (i j : Fin n)
+  (h : i < j), Function.Injective fun t => (A.arc i j h t).1
+'GeneralizedTwistedDrawings.RayDrawing.dirInj' depends on axioms: [propext, Classical.choice, Quot.sound]
+GeneralizedTwistedDrawings.RayDrawing.downCont : Continuous GeneralizedTwistedDrawings.RayDrawing.down
+'GeneralizedTwistedDrawings.RayDrawing.downCont' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GeneralizedTwistedDrawings.RayDrawing.edgeIff : ∀ {n : ℕ} (A : GeneralizedTwistedDrawings.RayDrawing n) (hn : 3 ≤ n)
+  (p : ℝ × ℝ) (i j : Fin n) (h : i < j),
+  (A.polar hn).OnEdge i j h p ↔ GeneralizedTwistedDrawings.RayDrawing.down p ∈ Set.range (A.arc i j h)
+'GeneralizedTwistedDrawings.RayDrawing.edgeIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GeneralizedTwistedDrawings.RayDrawing.endpoint : ∀ {n : ℕ} (A : GeneralizedTwistedDrawings.RayDrawing n) {i j : Fin n}
+  (h : i < j) {v : Fin n}, A.vertex v ∈ Set.range (A.arc i j h) ↔ v = i ∨ v = j
+'GeneralizedTwistedDrawings.RayDrawing.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GeneralizedTwistedDrawings.RayDrawing.freeIff : ∀ {n : ℕ} (A : GeneralizedTwistedDrawings.RayDrawing n) (hn : 3 ≤ n)
+  (p : ℝ × ℝ), GeneralizedTwistedDrawings.RayDrawing.down p ∈ A.free ↔ 0 < p.2 ∧ ¬(A.polar hn).OnDrawing p
+'GeneralizedTwistedDrawings.RayDrawing.freeIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GeneralizedTwistedDrawings.RayDrawing.freeOf : ∀ {n : ℕ} (A : GeneralizedTwistedDrawings.RayDrawing n),
+  3 ≤ n → ∀ {p : Circle × ℝ}, 0 < p.2 → (∀ (i j : Fin n) (h : i < j), p ∉ Set.range (A.arc i j h)) → p ∈ A.free
+'GeneralizedTwistedDrawings.RayDrawing.freeOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GeneralizedTwistedDrawings.RayDrawing.graph : ∀ {n : ℕ} (A : GeneralizedTwistedDrawings.RayDrawing n) (i j : Fin n)
+  (h : i < j) {x : ℝ},
+  x ∈ Set.Icc (A.θ j) (A.θ i + 2 * Real.pi) → A.arc i j h (A.timeAt i j h x) = (Circle.exp x, A.rad i j h x)
+'GeneralizedTwistedDrawings.RayDrawing.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+GeneralizedTwistedDrawings.RayDrawing.icoExp : Set.InjOn (⇑Circle.exp) (Set.Ico 0 (2 * Real.pi))
+'GeneralizedTwistedDrawings.RayDrawing.icoExp' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GeneralizedTwistedDrawings.RayDrawing.inner : ∀ {n : ℕ} (A : GeneralizedTwistedDrawings.RayDrawing n) {i j : Fin n}
+  (h : i < j) {x y : ℝ},
+  x ∈ Set.Ico 0 (2 * Real.pi) →
+    x ≠ A.θ i →
+      x ≠ A.θ j → (Circle.exp x, y) ∈ Set.range (A.arc i j h) → ∃ t ∈ Set.Ioo 0 1, A.arc i j h t = (Circle.exp x, y)
+'GeneralizedTwistedDrawings.RayDrawing.inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GeneralizedTwistedDrawings.RayDrawing.interior : ∀ {n : ℕ} (A : GeneralizedTwistedDrawings.RayDrawing n)
+  {i j k l : Fin n} (h : i < j) (g : k < l),
+  i ≠ k →
+    i ≠ l →
+      j ≠ k →
+        j ≠ l →
+          ∀ {t : ℝ},
+            t ∈ Set.Icc (A.θ j) (A.θ i + 2 * Real.pi) →
+              (Circle.exp t, A.rad i j h t) ∈ Set.range (A.arc k l g) → t ∈ Set.Ioo (A.θ j) (A.θ i + 2 * Real.pi)
+'GeneralizedTwistedDrawings.RayDrawing.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GeneralizedTwistedDrawings.RayDrawing.interpolate : ∀ {L U : ℝ → ℝ} {y c : ℝ},
+  Continuous L →
+    Continuous U →
+      (∀ t ∈ Set.Ico 0 1, L t < U t) →
+        y ∈ Set.Ioo (L 0) (U 0) →
+          c ∈ Set.Icc (L 1) (U 1) → ∃ r, Continuous r ∧ r 0 = y ∧ r 1 = c ∧ ∀ t ∈ Set.Ico 0 1, r t ∈ Set.Ioo (L t) (U t)
+'GeneralizedTwistedDrawings.RayDrawing.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GeneralizedTwistedDrawings.RayDrawing.liftAccess : ∀ {n : ℕ} (A : GeneralizedTwistedDrawings.RayDrawing n) (hn : 3 ≤ n)
+  (P : GeneralizedTwistedDrawings.Pole) (v : Fin n) {p : Circle × ℝ},
+  A.region P p → ∀ (γ : Path p (A.vertex v)), (∀ t < 1, γ t ∈ A.free) → (A.polar hn).IncidentWithPoleCell P v
+'GeneralizedTwistedDrawings.RayDrawing.liftAccess' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GeneralizedTwistedDrawings.RayDrawing.localBox : ∀ {n : ℕ} (A : GeneralizedTwistedDrawings.RayDrawing n),
+  3 ≤ n →
+    ∀ (v : Fin n),
+      ∃ a b l u,
+        A.θ v ∈ Set.Ioo a b ∧
+          A.r v ∈ Set.Ioo l u ∧
+            (∀ y ∈ Set.Ioo l u, 0 < y) ∧
+              ∀ x ∈ Set.Ioo a b,
+                x ∈ Set.Ico 0 (2 * Real.pi) ∧
+                  (∀ (i j : Fin n) (h : i < j), A.spoke v i j x → A.branch v i j h x ∈ Set.Ioo l u) ∧
+                    ∀ y ∈ Set.Ioo l u,
+                      ∀ (i j : Fin n) (h : i < j), (Circle.exp x, y) ∈ Set.range (A.arc i j h) → A.spoke v i j x
+'GeneralizedTwistedDrawings.RayDrawing.localBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GeneralizedTwistedDrawings.RayDrawing.meet : ∀ {n : ℕ} (A : GeneralizedTwistedDrawings.RayDrawing n) {i j k l : Fin n}
+  (h : i < j) (g : k < l) {x : ℝ},
+  x ∈ Set.Ico 0 (2 * Real.pi) →
+    x ≤ A.θ i ∨ A.θ j ≤ x →
+      x ≤ A.θ k ∨ A.θ l ≤ x →
+        A.canon i j h x = A.canon k l g x →
+          (Circle.exp x, A.canon i j h x) ∈ Set.range (A.arc i j h) ∩ Set.range (A.arc k l g)
+'GeneralizedTwistedDrawings.RayDrawing.meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+GeneralizedTwistedDrawings.RayDrawing.mix0 : ∀ (a b : ℝ), GeneralizedTwistedDrawings.RayDrawing.mix a b 0 = a
+'GeneralizedTwistedDrawings.RayDrawing.mix0' depends on axioms: [propext, Classical.choice, Quot.sound]
+GeneralizedTwistedDrawings.RayDrawing.mix1 : ∀ (a b : ℝ), GeneralizedTwistedDrawings.RayDrawing.mix a b 1 = b
+'GeneralizedTwistedDrawings.RayDrawing.mix1' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GeneralizedTwistedDrawings.RayDrawing.mixMem : ∀ {a b l u t : ℝ},
+  a ∈ Set.Ioo l u → b ∈ Set.Ioo l u → t ∈ Set.Ico 0 1 → GeneralizedTwistedDrawings.RayDrawing.mix a b t ∈ Set.Ioo l u
+'GeneralizedTwistedDrawings.RayDrawing.mixMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GeneralizedTwistedDrawings.RayDrawing.onCanon : ∀ {n : ℕ} (A : GeneralizedTwistedDrawings.RayDrawing n) {i j : Fin n}
+  (h : i < j) {x : ℝ},
+  x ∈ Set.Ico 0 (2 * Real.pi) → x ≤ A.θ i ∨ A.θ j ≤ x → (Circle.exp x, A.canon i j h x) ∈ Set.range (A.arc i j h)
+'GeneralizedTwistedDrawings.RayDrawing.onCanon' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GeneralizedTwistedDrawings.RayDrawing.paramExists : ∀ {n : ℕ} (A : GeneralizedTwistedDrawings.RayDrawing n)
+  (i j : Fin n) (h : i < j), ∃ φ, StrictMono ⇑φ ∧ ∀ (t : ↑unitInterval), Circle.exp ↑(φ t) = (A.arc i j h t).1
+'GeneralizedTwistedDrawings.RayDrawing.paramExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GeneralizedTwistedDrawings.RayDrawing.poleIff : ∀ {n : ℕ} (A : GeneralizedTwistedDrawings.RayDrawing n) (hn : 3 ≤ n)
+  (P : GeneralizedTwistedDrawings.Pole) (v : Fin n), A.boundary P v ↔ (A.polar hn).IncidentWithPoleCell P v
+'GeneralizedTwistedDrawings.RayDrawing.poleIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GeneralizedTwistedDrawings.RayDrawing.projectAccess : ∀ {n : ℕ} (A : GeneralizedTwistedDrawings.RayDrawing n)
+  (hn : 3 ≤ n) (P : GeneralizedTwistedDrawings.Pole) (v : Fin n), (A.polar hn).IncidentWithPoleCell P v → A.boundary P v
+'GeneralizedTwistedDrawings.RayDrawing.projectAccess' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GeneralizedTwistedDrawings.RayDrawing.properShift : ∀ {n : ℕ} (A : GeneralizedTwistedDrawings.RayDrawing n)
+  {i j k l : Fin n} (h : i < j) (g : k < l),
+  i ≠ k →
+    i ≠ l →
+      j ≠ k →
+        j ≠ l →
+          ∀ (s : ℝ),
+            (∀ (x : ℝ), Circle.exp (x + s) = Circle.exp x) →
+              ∀ t ∈ Set.Icc (A.θ j) (A.θ i + 2 * Real.pi),
+                t + s ∈ Set.Icc (A.θ l) (A.θ k + 2 * Real.pi) →
+                  A.rad i j h t = A.rad k l g (t + s) →
+                    ∃ ε,
+                      0 < ε ∧
+                        ∀ x ∈ Set.Ioo (t - ε) t,
+                          ∀ y ∈ Set.Ioo t (t + ε),
+                            (A.rad i j h x - A.rad k l g (x + s)) * (A.rad i j h y - A.rad k l g (y + s)) < 0
+'GeneralizedTwistedDrawings.RayDrawing.properShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GeneralizedTwistedDrawings.RayDrawing.radCont : ∀ {n : ℕ} (A : GeneralizedTwistedDrawings.RayDrawing n) (i j : Fin n)
+  (h : i < j), Continuous (A.rad i j h)
+'GeneralizedTwistedDrawings.RayDrawing.radCont' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GeneralizedTwistedDrawings.RayDrawing.regionIff : ∀ {n : ℕ} (A : GeneralizedTwistedDrawings.RayDrawing n) (hn : 3 ≤ n)
+  (P : GeneralizedTwistedDrawings.Pole) (p : ℝ × ℝ),
+  (A.polar hn).InPoleRegion P p ↔ A.region P (GeneralizedTwistedDrawings.RayDrawing.down p)
+'GeneralizedTwistedDrawings.RayDrawing.regionIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GeneralizedTwistedDrawings.RayDrawing.reprArc : ∀ {n : ℕ} (A : GeneralizedTwistedDrawings.RayDrawing n) (i j : Fin n)
+  (h : i < j) (t : ↑unitInterval), A.arc i j h t = (Circle.exp ↑((A.param i j h) t), A.rad i j h ↑((A.param i j h) t))
+'GeneralizedTwistedDrawings.RayDrawing.reprArc' depends on axioms: [propext, Classical.choice, Quot.sound]
+GeneralizedTwistedDrawings.RayDrawing.sector : ∀ (S : Set (ℝ → ℝ)),
+  S.Finite →
+    ∀ {l u c y : ℝ},
+      c ∈ Set.Ioo l u →
+        y ∈ Set.Ioo l u →
+          (∀ f ∈ S, Continuous f ∧ f 1 = c ∧ f 0 ≠ y ∧ ∀ t ∈ Set.Ico 0 1, f t ∈ Set.Ioo l u) →
+            (∀ f ∈ S, ∀ g ∈ S, ∀ t ∈ Set.Ico 0 1, f t = g t → f = g) →
+              ∃ r, Continuous r ∧ r 0 = y ∧ r 1 = c ∧ ∀ t ∈ Set.Ico 0 1, r t ∈ Set.Ioo l u ∧ ∀ f ∈ S, f t ≠ r t
+'GeneralizedTwistedDrawings.RayDrawing.sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GeneralizedTwistedDrawings.RayDrawing.span : ∀ {n : ℕ} (A : GeneralizedTwistedDrawings.RayDrawing n) (i j : Fin n),
+  A.θ j ≤ A.θ i + 2 * Real.pi
+'GeneralizedTwistedDrawings.RayDrawing.span' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GeneralizedTwistedDrawings.RayDrawing.strict : ∀ {n : ℕ} (A : GeneralizedTwistedDrawings.RayDrawing n), StrictMono A.θ
+'GeneralizedTwistedDrawings.RayDrawing.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GeneralizedTwistedDrawings.RayDrawing.timeLt : ∀ {n : ℕ} (A : GeneralizedTwistedDrawings.RayDrawing n) (i j : Fin n)
+  (h : i < j) {x y : ℝ},
+  x ∈ Set.Icc (A.θ j) (A.θ i + 2 * Real.pi) →
+    y ∈ Set.Icc (A.θ j) (A.θ i + 2 * Real.pi) → x < y → A.timeAt i j h x < A.timeAt i j h y
+'GeneralizedTwistedDrawings.RayDrawing.timeLt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GeneralizedTwistedDrawings.RayDrawing.uniqueR : ∀ {n : ℕ} (A : GeneralizedTwistedDrawings.RayDrawing n) {i j : Fin n}
+  (h : i < j) {x : Circle} {y z : ℝ}, (x, y) ∈ Set.range (A.arc i j h) → (x, z) ∈ Set.range (A.arc i j h) → y = z
+'GeneralizedTwistedDrawings.RayDrawing.uniqueR' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GeneralizedTwistedDrawings.RayDrawing.vertexIff : ∀ {n : ℕ} (A : GeneralizedTwistedDrawings.RayDrawing n) (hn : 3 ≤ n)
+  (p : ℝ × ℝ) (v : Fin n), (A.polar hn).OnVertex v p ↔ GeneralizedTwistedDrawings.RayDrawing.down p = A.vertex v
+'GeneralizedTwistedDrawings.RayDrawing.vertexIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GeneralizedTwistedDrawings.RayDrawing.weight : ∀ {a b y : ℝ},
+  y ∈ Set.Icc a b → ∃ w ∈ Set.Icc 0 1, GeneralizedTwistedDrawings.RayDrawing.mix a b w = y
+'GeneralizedTwistedDrawings.RayDrawing.weight' depends on axioms: [propext, Classical.choice, Quot.sound]

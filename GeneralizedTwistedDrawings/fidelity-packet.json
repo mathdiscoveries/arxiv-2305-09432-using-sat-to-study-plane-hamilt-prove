@@ -1,0 +1,816 @@
+{
+  "definitions": [
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "crosses",
+              "type": "Sym2 (Fin n) → Sym2 (Fin n) → Prop"
+            },
+            {
+              "binder": "explicit",
+              "name": "symm",
+              "type": "∀ {e₁ e₂ : Sym2 (Fin n)}, crosses e₁ e₂ → crosses e₂ e₁"
+            },
+            {
+              "binder": "explicit",
+              "name": "disjoint",
+              "type": "∀ {e₁ e₂ : Sym2 (Fin n)}, crosses e₁ e₂ → ∀ (v : Fin n), ¬(v ∈ e₁ ∧ v ∈ e₂)"
+            },
+            {
+              "binder": "explicit",
+              "name": "nondeg",
+              "type": "∀ {e₁ e₂ : Sym2 (Fin n)}, crosses e₁ e₂ → ¬e₁.IsDiag ∧ ¬e₂.IsDiag"
+            }
+          ],
+          "name": "GeneralizedTwistedDrawings.CrossSystem.mk",
+          "type": "{n : ℕ} →\n  (crosses : Sym2 (Fin n) → Sym2 (Fin n) → Prop) →\n    (∀ {e₁ e₂ : Sym2 (Fin n)}, crosses e₁ e₂ → crosses e₂ e₁) →\n      (∀ {e₁ e₂ : Sym2 (Fin n)}, crosses e₁ e₂ → ∀ (v : Fin n), ¬(v ∈ e₁ ∧ v ∈ e₂)) →\n        (∀ {e₁ e₂ : Sym2 (Fin n)}, crosses e₁ e₂ → ¬e₁.IsDiag ∧ ¬e₂.IsDiag) → GeneralizedTwistedDrawings.CrossSystem n"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "crosses",
+          "projection": "GeneralizedTwistedDrawings.CrossSystem.crosses",
+          "type": "Sym2 (Fin n) → Sym2 (Fin n) → Prop"
+        },
+        {
+          "binder": "explicit",
+          "name": "symm",
+          "projection": "GeneralizedTwistedDrawings.CrossSystem.symm",
+          "type": "∀ {e₁ e₂ : Sym2 (Fin n)}, crosses e₁ e₂ → crosses e₂ e₁"
+        },
+        {
+          "binder": "explicit",
+          "name": "disjoint",
+          "projection": "GeneralizedTwistedDrawings.CrossSystem.disjoint",
+          "type": "∀ {e₁ e₂ : Sym2 (Fin n)}, crosses e₁ e₂ → ∀ (v : Fin n), ¬(v ∈ e₁ ∧ v ∈ e₂)"
+        },
+        {
+          "binder": "explicit",
+          "name": "nondeg",
+          "projection": "GeneralizedTwistedDrawings.CrossSystem.nondeg",
+          "type": "∀ {e₁ e₂ : Sym2 (Fin n)}, crosses e₁ e₂ → ¬e₁.IsDiag ∧ ¬e₂.IsDiag"
+        }
+      ],
+      "kind": "structure",
+      "name": "GeneralizedTwistedDrawings.CrossSystem",
+      "type": "ℕ → Type"
+    },
+    {
+      "kind": "def",
+      "name": "GeneralizedTwistedDrawings.CrossingsIso",
+      "type": "{n : ℕ} → GeneralizedTwistedDrawings.CrossSystem n → GeneralizedTwistedDrawings.CrossSystem n → Prop",
+      "value": "fun {n : ℕ} (C₁ C₂ : GeneralizedTwistedDrawings.CrossSystem n) =>\n  ∃ (π : Fin n ≃ Fin n), ∀ (e₁ e₂ : Sym2 (Fin n)), C₁.crosses e₁ e₂ ↔ C₂.crosses (Sym2.map (⇑π) e₁) (Sym2.map (⇑π) e₂)",
+      "value_typed": "fun {n : ℕ} (C₁ C₂ : GeneralizedTwistedDrawings.CrossSystem n) =>\n  ∃ (π : Fin n ≃ Fin n),\n    ∀ (e₁ e₂ : Sym2 (Fin n)),\n      C₁.crosses e₁ e₂ ↔ C₂.crosses (Sym2.map (⇑π : Fin n → Fin n) e₁) (Sym2.map (⇑π : Fin n → Fin n) e₂)"
+    },
+    {
+      "kind": "def",
+      "name": "GeneralizedTwistedDrawings.IsConsistentT5Rotation",
+      "type": "(Fin 5 → Bool) → (Fin 5 → List (Fin 5)) → Prop",
+      "value": "fun (signs : Fin 5 → Bool) (rot : Fin 5 → List (Fin 5)) =>\n  (∀ (v : Fin 5), (rot v).Perm ((List.finRange 5).erase v)) ∧\n    ∀ (u v : Fin 5),\n      u ≠ v →\n        ∀ (a b c d : Fin 5),\n          a < b →\n            b < c →\n              c < d →\n                u ≠ a →\n                  u ≠ b →\n                    u ≠ c →\n                      u ≠ d →\n                        have sub := List.filter (fun (x : Fin 5) => decide (x ≠ u)) (rot v);\n                        have rim :=\n                          GeneralizedTwistedDrawings.cyclicAfter\n                            (GeneralizedTwistedDrawings.t5RimOrder a b c d (signs u)) v;\n                        ∃ k < 3, sub = List.drop k rim ++ List.take k rim"
+    },
+    {
+      "kind": "def",
+      "name": "GeneralizedTwistedDrawings.IsHamiltonianCycle",
+      "type": "{n : ℕ} → Finset (Sym2 (Fin n)) → Fin n ≃ Fin n → Prop",
+      "value": "fun {n : ℕ} (E : Finset (Sym2 (Fin n))) (cyc : Fin n ≃ Fin n) =>\n  3 ≤ n ∧ ∀ (i : Fin n), s(cyc i, cyc (GeneralizedTwistedDrawings.cycNext i)) ∈ E",
+      "value_typed": "fun {n : ℕ} (E : Finset (Sym2 (Fin n))) (cyc : Fin n ≃ Fin n) =>\n  3 ≤ n ∧ ∀ (i : Fin n), s((cyc : Fin n → Fin n) i, (cyc : Fin n → Fin n) (GeneralizedTwistedDrawings.cycNext i)) ∈ E"
+    },
+    {
+      "kind": "def",
+      "name": "GeneralizedTwistedDrawings.IsNormalizedLocallyTwisted6",
+      "type": "Finset (Sym2 (Sym2 (Fin 6))) → Prop",
+      "value": "fun (X : Finset (Sym2 (Sym2 (Fin 6)))) =>\n  ∃ (C : GeneralizedTwistedDrawings.CrossSystem 6),\n    GeneralizedTwistedDrawings.LocallyTwisted5 C ∧\n      (∀ (a b c d : Fin 6), a < b → b < c → c < d → ↑d < 5 → GeneralizedTwistedDrawings.IsTwisted4On C a b c d) ∧\n        ∀ (e₁ e₂ : Sym2 (Fin 6)), C.crosses e₁ e₂ ↔ s(e₁, e₂) ∈ X",
+      "value_typed": "fun (X : Finset (Sym2 (Sym2 (Fin 6)))) =>\n  ∃ (C : GeneralizedTwistedDrawings.CrossSystem 6),\n    GeneralizedTwistedDrawings.LocallyTwisted5 C ∧\n      (∀ (a b c d : Fin 6), a < b → b < c → c < d → (↑d : ℕ) < 5 → GeneralizedTwistedDrawings.IsTwisted4On C a b c d) ∧\n        ∀ (e₁ e₂ : Sym2 (Fin 6)), C.crosses e₁ e₂ ↔ s(e₁, e₂) ∈ X"
+    },
+    {
+      "kind": "def",
+      "name": "GeneralizedTwistedDrawings.IsPlaneEdgeSet",
+      "type": "{n : ℕ} → GeneralizedTwistedDrawings.CrossSystem n → Finset (Sym2 (Fin n)) → Prop",
+      "value": "fun {n : ℕ} (C : GeneralizedTwistedDrawings.CrossSystem n) (E : Finset (Sym2 (Fin n))) =>\n  GeneralizedTwistedDrawings.IsSimpleEdgeSet E ∧ ∀ e₁ ∈ E, ∀ e₂ ∈ E, ¬C.crosses e₁ e₂"
+    },
+    {
+      "kind": "def",
+      "name": "GeneralizedTwistedDrawings.IsPolygonTriangulation",
+      "type": "{n : ℕ} → Finset (Sym2 (Fin n)) → Fin n ≃ Fin n → Prop",
+      "value": "fun {n : ℕ} (E : Finset (Sym2 (Fin n))) (cyc : Fin n ≃ Fin n) =>\n  GeneralizedTwistedDrawings.IsSimpleEdgeSet E ∧\n    GeneralizedTwistedDrawings.IsHamiltonianCycle E cyc ∧\n      E.card + 3 = 2 * n ∧ ∀ (i j k l : Fin n), i < j → j < k → k < l → ¬(s(cyc i, cyc k) ∈ E ∧ s(cyc j, cyc l) ∈ E)",
+      "value_typed": "fun {n : ℕ} (E : Finset (Sym2 (Fin n))) (cyc : Fin n ≃ Fin n) =>\n  GeneralizedTwistedDrawings.IsSimpleEdgeSet E ∧\n    GeneralizedTwistedDrawings.IsHamiltonianCycle E cyc ∧\n      E.card + 3 = 2 * n ∧\n        ∀ (i j k l : Fin n),\n          i < j →\n            j < k →\n              k < l →\n                ¬(s((cyc : Fin n → Fin n) i, (cyc : Fin n → Fin n) k) ∈ E ∧\n                    s((cyc : Fin n → Fin n) j, (cyc : Fin n → Fin n) l) ∈ E)"
+    },
+    {
+      "kind": "def",
+      "name": "GeneralizedTwistedDrawings.IsSimpleEdgeSet",
+      "type": "{n : ℕ} → Finset (Sym2 (Fin n)) → Prop",
+      "value": "fun {n : ℕ} (E : Finset (Sym2 (Fin n))) => ∀ e ∈ E, ¬e.IsDiag"
+    },
+    {
+      "equations": [
+        {
+          "name": "GeneralizedTwistedDrawings.IsT5SurvivingCut.eq_1",
+          "statement": "∀ (v : Fin 5) (p : List (Fin 5)), GeneralizedTwistedDrawings.IsT5SurvivingCut v p = ((∃ (signs : Fin 5 → Bool) (rot : Fin 5 → List (Fin 5)) (k : ℕ), GeneralizedTwistedDrawings.IsConsistentT5Rotation signs rot ∧ k < 4 ∧ p = List.drop k (rot v) ++ List.take k (rot v)) ∧ ∀ (i j k : ℕ) (hi : i < j) (hj : j < k) (hk : k < p.length), ¬GeneralizedTwistedDrawings.standardT5Crosses s(v, p[j]) s(p[i], p[k]))"
+        }
+      ],
+      "kind": "def",
+      "name": "GeneralizedTwistedDrawings.IsT5SurvivingCut",
+      "type": "Fin 5 → List (Fin 5) → Prop",
+      "value": "fun (v : Fin 5) (p : List (Fin 5)) =>\n  (∃ (signs : Fin 5 → Bool) (rot : Fin 5 → List (Fin 5)) (k : ℕ),\n      GeneralizedTwistedDrawings.IsConsistentT5Rotation signs rot ∧\n        k < 4 ∧ p = List.drop k (rot v) ++ List.take k (rot v)) ∧\n    ∀ (i j k : ℕ) (hi : i < j) (hj : j < k) (hk : k < p.length),\n      ¬GeneralizedTwistedDrawings.standardT5Crosses s(v, p[j]) s(p[i], p[k])"
+    },
+    {
+      "kind": "def",
+      "name": "GeneralizedTwistedDrawings.IsTwisted4On",
+      "type": "{n : ℕ} → GeneralizedTwistedDrawings.CrossSystem n → Fin n → Fin n → Fin n → Fin n → Prop",
+      "value": "fun {n : ℕ} (C : GeneralizedTwistedDrawings.CrossSystem n) (a b c d : Fin n) =>\n  C.crosses s(a, d) s(b, c) ∧ ¬C.crosses s(a, b) s(c, d) ∧ ¬C.crosses s(a, c) s(b, d)"
+    },
+    {
+      "kind": "def",
+      "name": "GeneralizedTwistedDrawings.IsUncrossed",
+      "type": "{n : ℕ} → GeneralizedTwistedDrawings.CrossSystem n → Fin n → Fin n → Prop",
+      "value": "fun {n : ℕ} (C : GeneralizedTwistedDrawings.CrossSystem n) (v w : Fin n) =>\n  v ≠ w ∧ ∀ (e : Sym2 (Fin n)), ¬C.crosses s(v, w) e"
+    },
+    {
+      "kind": "def",
+      "name": "GeneralizedTwistedDrawings.IsValidNeighborCut",
+      "type": "{n : ℕ} → GeneralizedTwistedDrawings.CrossSystem n → Fin n → (Fin (n - 1) ↪ Fin n) → Prop",
+      "value": "fun {n : ℕ} (C : GeneralizedTwistedDrawings.CrossSystem n) (v : Fin n) (ord : Fin (n - 1) ↪ Fin n) =>\n  (∀ (i : Fin (n - 1)), ord i ≠ v) ∧\n    (∀ (i j k : Fin (n - 1)),\n        i < j →\n          j < k →\n            (C.crosses s(v, ord i) s(ord j, ord k) ∨ C.crosses s(v, ord k) s(ord i, ord j)) ∧\n              ¬(C.crosses s(v, ord i) s(ord j, ord k) ∧ C.crosses s(v, ord k) s(ord i, ord j)) ∧\n                ¬C.crosses s(v, ord j) s(ord i, ord k)) ∧\n      ∀ (a b c d : Fin (n - 1)),\n        a < b →\n          b < c →\n            c < d →\n              (C.crosses s(v, ord a) s(ord b, ord d) ↔ C.crosses s(v, ord a) s(ord c, ord d)) ∧\n                ((C.crosses s(v, ord a) s(ord b, ord c) ↔ C.crosses s(v, ord b) s(ord c, ord d)) →\n                    (C.crosses s(v, ord a) s(ord b, ord d) ↔ C.crosses s(v, ord a) s(ord b, ord c))) ∧\n                  ((C.crosses s(v, ord a) s(ord b, ord c) ↔ C.crosses s(v, ord b) s(ord c, ord d)) →\n                      C.crosses s(ord a, ord d) s(ord b, ord c)) ∧\n                    (¬(C.crosses s(v, ord a) s(ord b, ord c) ↔ C.crosses s(v, ord b) s(ord c, ord d)) →\n                      C.crosses s(ord a, ord b) s(ord c, ord d))",
+      "value_typed": "fun {n : ℕ} (C : GeneralizedTwistedDrawings.CrossSystem n) (v : Fin n) (ord : Fin (n - 1) ↪ Fin n) =>\n  (∀ (i : Fin (n - 1)), (ord : Fin (n - 1) → Fin n) i ≠ v) ∧\n    (∀ (i j k : Fin (n - 1)),\n        i < j →\n          j < k →\n            (C.crosses s(v, (ord : Fin (n - 1) → Fin n) i)\n                  s((ord : Fin (n - 1) → Fin n) j, (ord : Fin (n - 1) → Fin n) k) ∨\n                C.crosses s(v, (ord : Fin (n - 1) → Fin n) k)\n                  s((ord : Fin (n - 1) → Fin n) i, (ord : Fin (n - 1) → Fin n) j)) ∧\n              ¬(C.crosses s(v, (ord : Fin (n - 1) → Fin n) i)\n                      s((ord : Fin (n - 1) → Fin n) j, (ord : Fin (n - 1) → Fin n) k) ∧\n                    C.crosses s(v, (ord : Fin (n - 1) → Fin n) k)\n                      s((ord : Fin (n - 1) → Fin n) i, (ord : Fin (n - 1) → Fin n) j)) ∧\n                ¬C.crosses s(v, (ord : Fin (n - 1) → Fin n) j)\n                    s((ord : Fin (n - 1) → Fin n) i, (ord : Fin (n - 1) → Fin n) k)) ∧\n      ∀ (a b c d : Fin (n - 1)),\n        a < b →\n          b < c →\n            c < d →\n              (C.crosses s(v, (ord : Fin (n - 1) → Fin n) a)\n                    s((ord : Fin (n - 1) → Fin n) b, (ord : Fin (n - 1) → Fin n) d) ↔\n                  C.crosses s(v, (ord : Fin (n - 1) → Fin n) a)\n                    s((ord : Fin (n - 1) → Fin n) c, (ord : Fin (n - 1) → Fin n) d)) ∧\n                ((C.crosses s(v, (ord : Fin (n - 1) → Fin n) a)\n                        s((ord : Fin (n - 1) → Fin n) b, (ord : Fin (n - 1) → Fin n) c) ↔\n                      C.crosses s(v, (ord : Fin (n - 1) → Fin n) b)\n                        s((ord : Fin (n - 1) → Fin n) c, (ord : Fin (n - 1) → Fin n) d)) →\n                    (C.crosses s(v, (ord : Fin (n - 1) → Fin n) a)\n                        s((ord : Fin (n - 1) → Fin n) b, (ord : Fin (n - 1) → Fin n) d) ↔\n                      C.crosses s(v, (ord : Fin (n - 1) → Fin n) a)\n                        s((ord : Fin (n - 1) → Fin n) b, (ord : Fin (n - 1) → Fin n) c))) ∧\n                  ((C.crosses s(v, (ord : Fin (n - 1) → Fin n) a)\n                          s((ord : Fin (n - 1) → Fin n) b, (ord : Fin (n - 1) → Fin n) c) ↔\n                        C.crosses s(v, (ord : Fin (n - 1) → Fin n) b)\n                          s((ord : Fin (n - 1) → Fin n) c, (ord : Fin (n - 1) → Fin n) d)) →\n                      C.crosses s((ord : Fin (n - 1) → Fin n) a, (ord : Fin (n - 1) → Fin n) d)\n                        s((ord : Fin (n - 1) → Fin n) b, (ord : Fin (n - 1) → Fin n) c)) ∧\n                    (¬(C.crosses s(v, (ord : Fin (n - 1) → Fin n) a)\n                            s((ord : Fin (n - 1) → Fin n) b, (ord : Fin (n - 1) → Fin n) c) ↔\n                          C.crosses s(v, (ord : Fin (n - 1) → Fin n) b)\n                            s((ord : Fin (n - 1) → Fin n) c, (ord : Fin (n - 1) → Fin n) d)) →\n                      C.crosses s((ord : Fin (n - 1) → Fin n) a, (ord : Fin (n - 1) → Fin n) b)\n                        s((ord : Fin (n - 1) → Fin n) c, (ord : Fin (n - 1) → Fin n) d))"
+    },
+    {
+      "kind": "def",
+      "name": "GeneralizedTwistedDrawings.LocallyTwisted5",
+      "type": "{n : ℕ} → GeneralizedTwistedDrawings.CrossSystem n → Prop",
+      "value": "fun {n : ℕ} (C : GeneralizedTwistedDrawings.CrossSystem n) =>\n  ∀ (S : Finset (Fin n)),\n    S.card = 5 →\n      ∃ (f : Fin 5 ↪ Fin n),\n        (∀ (i : Fin 5), f i ∈ S) ∧\n          ∀ (a b c d : Fin 5), a < b → b < c → c < d → GeneralizedTwistedDrawings.IsTwisted4On C (f a) (f b) (f c) (f d)",
+      "value_typed": "fun {n : ℕ} (C : GeneralizedTwistedDrawings.CrossSystem n) =>\n  ∀ (S : Finset (Fin n)),\n    S.card = 5 →\n      ∃ (f : Fin 5 ↪ Fin n),\n        (∀ (i : Fin 5), (f : Fin 5 → Fin n) i ∈ S) ∧\n          ∀ (a b c d : Fin 5),\n            a < b →\n              b < c →\n                c < d →\n                  GeneralizedTwistedDrawings.IsTwisted4On C ((f : Fin 5 → Fin n) a) ((f : Fin 5 → Fin n) b)\n                    ((f : Fin 5 → Fin n) c) ((f : Fin 5 → Fin n) d)"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "θ",
+              "type": "Fin n → ℝ"
+            },
+            {
+              "binder": "explicit",
+              "name": "r",
+              "type": "Fin n → ℝ"
+            },
+            {
+              "binder": "explicit",
+              "name": "θ_pos",
+              "type": "∀ (i : Fin n), 0 < θ i"
+            },
+            {
+              "binder": "explicit",
+              "name": "θ_lt_two_pi",
+              "type": "∀ (i : Fin n), θ i < 2 * Real.pi"
+            },
+            {
+              "binder": "explicit",
+              "name": "θ_strictMono",
+              "type": "StrictMono θ"
+            },
+            {
+              "binder": "explicit",
+              "name": "r_pos",
+              "type": "∀ (i : Fin n), 0 < r i"
+            },
+            {
+              "binder": "explicit",
+              "name": "edgeR",
+              "type": "(i j : Fin n) → i < j → ℝ → ℝ"
+            },
+            {
+              "binder": "explicit",
+              "name": "edgeR_cont",
+              "type": "∀ (i j : Fin n) (h : i < j), ContinuousOn (edgeR i j h) (Set.Icc (θ j) (θ i + 2 * Real.pi))"
+            },
+            {
+              "binder": "explicit",
+              "name": "edgeR_pos",
+              "type": "∀ (i j : Fin n) (h : i < j), ∀ t ∈ Set.Icc (θ j) (θ i + 2 * Real.pi), 0 < edgeR i j h t"
+            },
+            {
+              "binder": "explicit",
+              "name": "edgeR_start",
+              "type": "∀ (i j : Fin n) (h : i < j), edgeR i j h (θ j) = r j"
+            },
+            {
+              "binder": "explicit",
+              "name": "edgeR_end",
+              "type": "∀ (i j : Fin n) (h : i < j), edgeR i j h (θ i + 2 * Real.pi) = r i"
+            },
+            {
+              "binder": "explicit",
+              "name": "avoid_vertex",
+              "type": "∀ (i j : Fin n) (h : i < j) (k : Fin n), k ≠ i → k ≠ j → (k < i → edgeR i j h (θ k + 2 * Real.pi) ≠ r k) ∧ (j < k → edgeR i j h (θ k) ≠ r k)"
+            },
+            {
+              "binder": "explicit",
+              "name": "adj_disjoint",
+              "type": "∀ (i₁ j₁ : Fin n) (h₁ : i₁ < j₁) (i₂ j₂ : Fin n) (h₂ : i₂ < j₂), i₁ ≠ i₂ ∨ j₁ ≠ j₂ → i₁ = i₂ ∨ i₁ = j₂ ∨ j₁ = i₂ ∨ j₁ = j₂ → ∀ α ∈ Set.Ico 0 (2 * Real.pi), α ≤ θ i₁ ∨ θ j₁ ≤ α → α ≤ θ i₂ ∨ θ j₂ ≤ α → ¬((α = θ i₁ ∨ α = θ j₁) ∧ (α = θ i₂ ∨ α = θ j₂)) → (if α ≤ θ i₁ then edgeR i₁ j₁ h₁ (α + 2 * Real.pi) else edgeR i₁ j₁ h₁ α) ≠ if α ≤ θ i₂ then edgeR i₂ j₂ h₂ (α + 2 * Real.pi) else edgeR i₂ j₂ h₂ α"
+            },
+            {
+              "binder": "explicit",
+              "name": "disjoint_at_most_one",
+              "type": "∀ (i₁ j₁ : Fin n) (h₁ : i₁ < j₁) (i₂ j₂ : Fin n) (h₂ : i₂ < j₂), i₁ ≠ i₂ → i₁ ≠ j₂ → j₁ ≠ i₂ → j₁ ≠ j₂ → {α : ℝ | α ∈ Set.Ico 0 (2 * Real.pi) ∧ (α ≤ θ i₁ ∨ θ j₁ ≤ α) ∧ (α ≤ θ i₂ ∨ θ j₂ ≤ α) ∧ (if α ≤ θ i₁ then edgeR i₁ j₁ h₁ (α + 2 * Real.pi) else edgeR i₁ j₁ h₁ α) = if α ≤ θ i₂ then edgeR i₂ j₂ h₂ (α + 2 * Real.pi) else edgeR i₂ j₂ h₂ α}.Subsingleton"
+            },
+            {
+              "binder": "explicit",
+              "name": "proper_crossing",
+              "type": "∀ (i₁ j₁ : Fin n) (h₁ : i₁ < j₁) (i₂ j₂ : Fin n) (h₂ : i₂ < j₂), i₁ ≠ i₂ → i₁ ≠ j₂ → j₁ ≠ i₂ → j₁ ≠ j₂ → (∀ t ∈ Set.Icc (max (θ j₁) (θ j₂)) (min (θ i₁) (θ i₂) + 2 * Real.pi), edgeR i₁ j₁ h₁ t = edgeR i₂ j₂ h₂ t → ∃ (ε : ℝ), 0 < ε ∧ ∀ a ∈ Set.Ioo (t - ε) t, ∀ b ∈ Set.Ioo t (t + ε), (edgeR i₁ j₁ h₁ a - edgeR i₂ j₂ h₂ a) * (edgeR i₁ j₁ h₁ b - edgeR i₂ j₂ h₂ b) < 0) ∧ (j₁ < i₂ → ∀ t ∈ Set.Icc (θ j₁) (θ i₂), edgeR i₁ j₁ h₁ t = edgeR i₂ j₂ h₂ (t + 2 * Real.pi) → ∃ (ε : ℝ), 0 < ε ∧ ∀ a ∈ Set.Ioo (t - ε) t, ∀ b ∈ Set.Ioo t (t + ε), (edgeR i₁ j₁ h₁ a - edgeR i₂ j₂ h₂ (a + 2 * Real.pi)) * (edgeR i₁ j₁ h₁ b - edgeR i₂ j₂ h₂ (b + 2 * Real.pi)) < 0)"
+            },
+            {
+              "binder": "explicit",
+              "name": "no_triple_crossing",
+              "type": "∀ (i₁ j₁ : Fin n) (h₁ : i₁ < j₁) (i₂ j₂ : Fin n) (h₂ : i₂ < j₂) (i₃ j₃ : Fin n) (h₃ : i₃ < j₃),\n  i₁ ≠ i₂ ∨ j₁ ≠ j₂ →\n    i₁ ≠ i₃ ∨ j₁ ≠ j₃ →\n      i₂ ≠ i₃ ∨ j₂ ≠ j₃ →\n        ∀ α ∈ Set.Ico 0 (2 * Real.pi),\n          α ≠ θ i₁ →\n            α ≠ θ j₁ →\n              α ≠ θ i₂ →\n                α ≠ θ j₂ →\n                  α ≠ θ i₃ →\n                    α ≠ θ j₃ →\n                      α ≤ θ i₁ ∨ θ j₁ ≤ α →\n                        α ≤ θ i₂ ∨ θ j₂ ≤ α →\n                          α ≤ θ i₃ ∨ θ j₃ ≤ α →\n                            let r₁ := if α ≤ θ i₁ then edgeR i₁ j₁ h₁ (α + 2 * Real.pi) else edgeR i₁ j₁ h₁ α;\n                            let r₂ := if α ≤ θ i₂ then edgeR i₂ j₂ h₂ (α + 2 * Real.pi) else edgeR i₂ j₂ h₂ α;\n                            let r₃ := if α ≤ θ i₃ then edgeR i₃ j₃ h₃ (α + 2 * Real.pi) else edgeR i₃ j₃ h₃ α;\n                            ¬(r₁ = r₂ ∧ r₂ = r₃)"
+            }
+          ],
+          "name": "GeneralizedTwistedDrawings.PolarGTDrawing.mk",
+          "type": "{n : ℕ} →\n  (θ r : Fin n → ℝ) →\n    (∀ (i : Fin n), 0 < θ i) →\n      (∀ (i : Fin n), θ i < 2 * Real.pi) →\n        StrictMono θ →\n          (∀ (i : Fin n), 0 < r i) →\n            (edgeR : (i j : Fin n) → i < j → ℝ → ℝ) →\n              (∀ (i j : Fin n) (h : i < j), ContinuousOn (edgeR i j h) (Set.Icc (θ j) (θ i + 2 * Real.pi))) →\n                (∀ (i j : Fin n) (h : i < j), ∀ t ∈ Set.Icc (θ j) (θ i + 2 * Real.pi), 0 < edgeR i j h t) →\n                  (∀ (i j : Fin n) (h : i < j), edgeR i j h (θ j) = r j) →\n                    (∀ (i j : Fin n) (h : i < j), edgeR i j h (θ i + 2 * Real.pi) = r i) →\n                      (∀ (i j : Fin n) (h : i < j) (k : Fin n),\n                          k ≠ i →\n                            k ≠ j →\n                              (k < i → edgeR i j h (θ k + 2 * Real.pi) ≠ r k) ∧ (j < k → edgeR i j h (θ k) ≠ r k)) →\n                        (∀ (i₁ j₁ : Fin n) (h₁ : i₁ < j₁) (i₂ j₂ : Fin n) (h₂ : i₂ < j₂),\n                            i₁ ≠ i₂ ∨ j₁ ≠ j₂ →\n                              i₁ = i₂ ∨ i₁ = j₂ ∨ j₁ = i₂ ∨ j₁ = j₂ →\n                                ∀ α ∈ Set.Ico 0 (2 * Real.pi),\n                                  α ≤ θ i₁ ∨ θ j₁ ≤ α →\n                                    α ≤ θ i₂ ∨ θ j₂ ≤ α →\n                                      ¬((α = θ i₁ ∨ α = θ j₁) ∧ (α = θ i₂ ∨ α = θ j₂)) →\n                                        (if α ≤ θ i₁ then edgeR i₁ j₁ h₁ (α + 2 * Real.pi) else edgeR i₁ j₁ h₁ α) ≠\n                                          if α ≤ θ i₂ then edgeR i₂ j₂ h₂ (α + 2 * Real.pi) else edgeR i₂ j₂ h₂ α) →\n                          (∀ (i₁ j₁ : Fin n) (h₁ : i₁ < j₁) (i₂ j₂ : Fin n) (h₂ : i₂ < j₂),\n                              i₁ ≠ i₂ →\n                                i₁ ≠ j₂ →\n                                  j₁ ≠ i₂ →\n                                    j₁ ≠ j₂ →\n                                      {α : ℝ |\n                                          α ∈ Set.Ico 0 (2 * Real.pi) ∧\n                                            (α ≤ θ i₁ ∨ θ j₁ ≤ α) ∧\n                                              (α ≤ θ i₂ ∨ θ j₂ ≤ α) ∧\n                                                (if α ≤ θ i₁ then edgeR i₁ j₁ h₁ (α + 2 * Real.pi)\n                                                  else edgeR i₁ j₁ h₁ α) =\n                                                  if α ≤ θ i₂ then edgeR i₂ j₂ h₂ (α + 2 * Real.pi)\n                                                  else edgeR i₂ j₂ h₂ α}.Subsingleton) →\n                            (∀ (i₁ j₁ : Fin n) (h₁ : i₁ < j₁) (i₂ j₂ : Fin n) (h₂ : i₂ < j₂),\n                                i₁ ≠ i₂ →\n                                  i₁ ≠ j₂ →\n                                    j₁ ≠ i₂ →\n                                      j₁ ≠ j₂ →\n                                        (∀ t ∈ Set.Icc (max (θ j₁) (θ j₂)) (min (θ i₁) (θ i₂) + 2 * Real.pi),\n                                            edgeR i₁ j₁ h₁ t = edgeR i₂ j₂ h₂ t →\n                                              ∃ (ε : ℝ),\n                                                0 < ε ∧\n                                                  ∀ a ∈ Set.Ioo (t - ε) t,\n                                                    ∀ b ∈ Set.Ioo t (t + ε),\n                                                      (edgeR i₁ j₁ h₁ a - edgeR i₂ j₂ h₂ a) *\n                                                          (edgeR i₁ j₁ h₁ b - edgeR i₂ j₂ h₂ b) <\n                                                        0) ∧\n                                          (j₁ < i₂ →\n                                            ∀ t ∈ Set.Icc (θ j₁) (θ i₂),\n                                              edgeR i₁ j₁ h₁ t = edgeR i₂ j₂ h₂ (t + 2 * Real.pi) →\n                                                ∃ (ε : ℝ),\n                                                  0 < ε ∧\n                                                    ∀ a ∈ Set.Ioo (t - ε) t,\n                                                      ∀ b ∈ Set.Ioo t (t + ε),\n                                                        (edgeR i₁ j₁ h₁ a - edgeR i₂ j₂ h₂ (a + 2 * Real.pi)) *\n                                                            (edgeR i₁ j₁ h₁ b - edgeR i₂ j₂ h₂ (b + 2 * Real.pi)) <\n                                                          0)) →\n                              (∀ (i₁ j₁ : Fin n) (h₁ : i₁ < j₁) (i₂ j₂ : Fin n) (h₂ : i₂ < j₂) (i₃ j₃ : Fin n)\n                                  (h₃ : i₃ < j₃),\n                                  i₁ ≠ i₂ ∨ j₁ ≠ j₂ →\n                                    i₁ ≠ i₃ ∨ j₁ ≠ j₃ →\n                                      i₂ ≠ i₃ ∨ j₂ ≠ j₃ →\n                                        ∀ α ∈ Set.Ico 0 (2 * Real.pi),\n                                          α ≠ θ i₁ →\n                                            α ≠ θ j₁ →\n                                              α ≠ θ i₂ →\n                                                α ≠ θ j₂ →\n                                                  α ≠ θ i₃ →\n                                                    α ≠ θ j₃ →\n                                                      α ≤ θ i₁ ∨ θ j₁ ≤ α →\n                                                        α ≤ θ i₂ ∨ θ j₂ ≤ α →\n                                                          α ≤ θ i₃ ∨ θ j₃ ≤ α →\n                                                            let r₁ :=\n                                                              if α ≤ θ i₁ then edgeR i₁ j₁ h₁ (α + 2 * Real.pi)\n                                                              else edgeR i₁ j₁ h₁ α;\n                                                            let r₂ :=\n                                                              if α ≤ θ i₂ then edgeR i₂ j₂ h₂ (α + 2 * Real.pi)\n                                                              else edgeR i₂ j₂ h₂ α;\n                                                            let r₃ :=\n                                                              if α ≤ θ i₃ then edgeR i₃ j₃ h₃ (α + 2 * Real.pi)\n                                                              else edgeR i₃ j₃ h₃ α;\n                                                            ¬(r₁ = r₂ ∧ r₂ = r₃)) →\n                                GeneralizedTwistedDrawings.PolarGTDrawing n"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "θ",
+          "projection": "GeneralizedTwistedDrawings.PolarGTDrawing.θ",
+          "type": "Fin n → ℝ"
+        },
+        {
+          "binder": "explicit",
+          "name": "r",
+          "projection": "GeneralizedTwistedDrawings.PolarGTDrawing.r",
+          "type": "Fin n → ℝ"
+        },
+        {
+          "binder": "explicit",
+          "name": "θ_pos",
+          "projection": "GeneralizedTwistedDrawings.PolarGTDrawing.θ_pos",
+          "type": "∀ (i : Fin n), 0 < θ i"
+        },
+        {
+          "binder": "explicit",
+          "name": "θ_lt_two_pi",
+          "projection": "GeneralizedTwistedDrawings.PolarGTDrawing.θ_lt_two_pi",
+          "type": "∀ (i : Fin n), θ i < 2 * Real.pi"
+        },
+        {
+          "binder": "explicit",
+          "name": "θ_strictMono",
+          "projection": "GeneralizedTwistedDrawings.PolarGTDrawing.θ_strictMono",
+          "type": "StrictMono θ"
+        },
+        {
+          "binder": "explicit",
+          "name": "r_pos",
+          "projection": "GeneralizedTwistedDrawings.PolarGTDrawing.r_pos",
+          "type": "∀ (i : Fin n), 0 < r i"
+        },
+        {
+          "binder": "explicit",
+          "name": "edgeR",
+          "projection": "GeneralizedTwistedDrawings.PolarGTDrawing.edgeR",
+          "type": "(i j : Fin n) → i < j → ℝ → ℝ"
+        },
+        {
+          "binder": "explicit",
+          "name": "edgeR_cont",
+          "projection": "GeneralizedTwistedDrawings.PolarGTDrawing.edgeR_cont",
+          "type": "∀ (i j : Fin n) (h : i < j), ContinuousOn (edgeR i j h) (Set.Icc (θ j) (θ i + 2 * Real.pi))"
+        },
+        {
+          "binder": "explicit",
+          "name": "edgeR_pos",
+          "projection": "GeneralizedTwistedDrawings.PolarGTDrawing.edgeR_pos",
+          "type": "∀ (i j : Fin n) (h : i < j), ∀ t ∈ Set.Icc (θ j) (θ i + 2 * Real.pi), 0 < edgeR i j h t"
+        },
+        {
+          "binder": "explicit",
+          "name": "edgeR_start",
+          "projection": "GeneralizedTwistedDrawings.PolarGTDrawing.edgeR_start",
+          "type": "∀ (i j : Fin n) (h : i < j), edgeR i j h (θ j) = r j"
+        },
+        {
+          "binder": "explicit",
+          "name": "edgeR_end",
+          "projection": "GeneralizedTwistedDrawings.PolarGTDrawing.edgeR_end",
+          "type": "∀ (i j : Fin n) (h : i < j), edgeR i j h (θ i + 2 * Real.pi) = r i"
+        },
+        {
+          "binder": "explicit",
+          "name": "avoid_vertex",
+          "projection": "GeneralizedTwistedDrawings.PolarGTDrawing.avoid_vertex",
+          "type": "∀ (i j : Fin n) (h : i < j) (k : Fin n), k ≠ i → k ≠ j → (k < i → edgeR i j h (θ k + 2 * Real.pi) ≠ r k) ∧ (j < k → edgeR i j h (θ k) ≠ r k)"
+        },
+        {
+          "binder": "explicit",
+          "name": "adj_disjoint",
+          "projection": "GeneralizedTwistedDrawings.PolarGTDrawing.adj_disjoint",
+          "type": "∀ (i₁ j₁ : Fin n) (h₁ : i₁ < j₁) (i₂ j₂ : Fin n) (h₂ : i₂ < j₂), i₁ ≠ i₂ ∨ j₁ ≠ j₂ → i₁ = i₂ ∨ i₁ = j₂ ∨ j₁ = i₂ ∨ j₁ = j₂ → ∀ α ∈ Set.Ico 0 (2 * Real.pi), α ≤ θ i₁ ∨ θ j₁ ≤ α → α ≤ θ i₂ ∨ θ j₂ ≤ α → ¬((α = θ i₁ ∨ α = θ j₁) ∧ (α = θ i₂ ∨ α = θ j₂)) → (if α ≤ θ i₁ then edgeR i₁ j₁ h₁ (α + 2 * Real.pi) else edgeR i₁ j₁ h₁ α) ≠ if α ≤ θ i₂ then edgeR i₂ j₂ h₂ (α + 2 * Real.pi) else edgeR i₂ j₂ h₂ α"
+        },
+        {
+          "binder": "explicit",
+          "name": "disjoint_at_most_one",
+          "projection": "GeneralizedTwistedDrawings.PolarGTDrawing.disjoint_at_most_one",
+          "type": "∀ (i₁ j₁ : Fin n) (h₁ : i₁ < j₁) (i₂ j₂ : Fin n) (h₂ : i₂ < j₂), i₁ ≠ i₂ → i₁ ≠ j₂ → j₁ ≠ i₂ → j₁ ≠ j₂ → {α : ℝ | α ∈ Set.Ico 0 (2 * Real.pi) ∧ (α ≤ θ i₁ ∨ θ j₁ ≤ α) ∧ (α ≤ θ i₂ ∨ θ j₂ ≤ α) ∧ (if α ≤ θ i₁ then edgeR i₁ j₁ h₁ (α + 2 * Real.pi) else edgeR i₁ j₁ h₁ α) = if α ≤ θ i₂ then edgeR i₂ j₂ h₂ (α + 2 * Real.pi) else edgeR i₂ j₂ h₂ α}.Subsingleton"
+        },
+        {
+          "binder": "explicit",
+          "name": "proper_crossing",
+          "projection": "GeneralizedTwistedDrawings.PolarGTDrawing.proper_crossing",
+          "type": "∀ (i₁ j₁ : Fin n) (h₁ : i₁ < j₁) (i₂ j₂ : Fin n) (h₂ : i₂ < j₂), i₁ ≠ i₂ → i₁ ≠ j₂ → j₁ ≠ i₂ → j₁ ≠ j₂ → (∀ t ∈ Set.Icc (max (θ j₁) (θ j₂)) (min (θ i₁) (θ i₂) + 2 * Real.pi), edgeR i₁ j₁ h₁ t = edgeR i₂ j₂ h₂ t → ∃ (ε : ℝ), 0 < ε ∧ ∀ a ∈ Set.Ioo (t - ε) t, ∀ b ∈ Set.Ioo t (t + ε), (edgeR i₁ j₁ h₁ a - edgeR i₂ j₂ h₂ a) * (edgeR i₁ j₁ h₁ b - edgeR i₂ j₂ h₂ b) < 0) ∧ (j₁ < i₂ → ∀ t ∈ Set.Icc (θ j₁) (θ i₂), edgeR i₁ j₁ h₁ t = edgeR i₂ j₂ h₂ (t + 2 * Real.pi) → ∃ (ε : ℝ), 0 < ε ∧ ∀ a ∈ Set.Ioo (t - ε) t, ∀ b ∈ Set.Ioo t (t + ε), (edgeR i₁ j₁ h₁ a - edgeR i₂ j₂ h₂ (a + 2 * Real.pi)) * (edgeR i₁ j₁ h₁ b - edgeR i₂ j₂ h₂ (b + 2 * Real.pi)) < 0)"
+        },
+        {
+          "binder": "explicit",
+          "name": "no_triple_crossing",
+          "projection": "GeneralizedTwistedDrawings.PolarGTDrawing.no_triple_crossing",
+          "type": "∀ (i₁ j₁ : Fin n) (h₁ : i₁ < j₁) (i₂ j₂ : Fin n) (h₂ : i₂ < j₂) (i₃ j₃ : Fin n) (h₃ : i₃ < j₃),\n  i₁ ≠ i₂ ∨ j₁ ≠ j₂ →\n    i₁ ≠ i₃ ∨ j₁ ≠ j₃ →\n      i₂ ≠ i₃ ∨ j₂ ≠ j₃ →\n        ∀ α ∈ Set.Ico 0 (2 * Real.pi),\n          α ≠ θ i₁ →\n            α ≠ θ j₁ →\n              α ≠ θ i₂ →\n                α ≠ θ j₂ →\n                  α ≠ θ i₃ →\n                    α ≠ θ j₃ →\n                      α ≤ θ i₁ ∨ θ j₁ ≤ α →\n                        α ≤ θ i₂ ∨ θ j₂ ≤ α →\n                          α ≤ θ i₃ ∨ θ j₃ ≤ α →\n                            let r₁ := if α ≤ θ i₁ then edgeR i₁ j₁ h₁ (α + 2 * Real.pi) else edgeR i₁ j₁ h₁ α;\n                            let r₂ := if α ≤ θ i₂ then edgeR i₂ j₂ h₂ (α + 2 * Real.pi) else edgeR i₂ j₂ h₂ α;\n                            let r₃ := if α ≤ θ i₃ then edgeR i₃ j₃ h₃ (α + 2 * Real.pi) else edgeR i₃ j₃ h₃ α;\n                            ¬(r₁ = r₂ ∧ r₂ = r₃)"
+        }
+      ],
+      "kind": "structure",
+      "name": "GeneralizedTwistedDrawings.PolarGTDrawing",
+      "type": "ℕ → Type"
+    },
+    {
+      "kind": "def",
+      "name": "GeneralizedTwistedDrawings.PolarGTDrawing.InPoleRegion",
+      "type": "{n : ℕ} → GeneralizedTwistedDrawings.PolarGTDrawing n → GeneralizedTwistedDrawings.Pole → ℝ × ℝ → Prop",
+      "value": "fun {n : ℕ} (D : GeneralizedTwistedDrawings.PolarGTDrawing n) (P : GeneralizedTwistedDrawings.Pole) (p : ℝ × ℝ) =>\n  match P with\n  | GeneralizedTwistedDrawings.Pole.origin =>\n    0 < p.2 ∧\n      (∀ (v : Fin n), p.2 < D.r v) ∧\n        ∀ (i j : Fin n) (h : i < j), ∀ t ∈ Set.Icc (D.θ j) (D.θ i + 2 * Real.pi), p.2 < D.edgeR i j h t\n  | GeneralizedTwistedDrawings.Pole.infinity =>\n    (∀ (v : Fin n), D.r v < p.2) ∧\n      ∀ (i j : Fin n) (h : i < j), ∀ t ∈ Set.Icc (D.θ j) (D.θ i + 2 * Real.pi), D.edgeR i j h t < p.2"
+    },
+    {
+      "kind": "def",
+      "name": "GeneralizedTwistedDrawings.PolarGTDrawing.IncidentWithPoleCell",
+      "type": "{n : ℕ} → GeneralizedTwistedDrawings.PolarGTDrawing n → GeneralizedTwistedDrawings.Pole → Fin n → Prop",
+      "value": "fun {n : ℕ} (D : GeneralizedTwistedDrawings.PolarGTDrawing n) (P : GeneralizedTwistedDrawings.Pole) (v : Fin n) =>\n  ∃ (γ : ℝ → ℝ × ℝ),\n    ContinuousOn γ (Set.Icc 0 1) ∧\n      (∀ t ∈ Set.Icc 0 1, 0 < (γ t).2) ∧\n        D.InPoleRegion P (γ 0) ∧ D.OnVertex v (γ 1) ∧ ∀ t ∈ Set.Ico 0 1, ¬D.OnDrawing (γ t)"
+    },
+    {
+      "kind": "def",
+      "name": "GeneralizedTwistedDrawings.PolarGTDrawing.IsPoleTriangularFace",
+      "type": "{n : ℕ} →\n  GeneralizedTwistedDrawings.PolarGTDrawing n →\n    GeneralizedTwistedDrawings.Pole → Finset (Sym2 (Fin n)) → Fin n → Fin n → Fin n → Prop",
+      "value": "fun {n : ℕ} (D : GeneralizedTwistedDrawings.PolarGTDrawing n) (P : GeneralizedTwistedDrawings.Pole)\n    (E : Finset (Sym2 (Fin n))) (v w x : Fin n) =>\n  v ≠ w ∧\n    v ≠ x ∧\n      w ≠ x ∧\n        s(v, w) ∈ E ∧\n          s(v, x) ∈ E ∧\n            s(w, x) ∈ E ∧\n              ∀ (p : ℝ × ℝ),\n                (D.OnEdgeSet (E \\ {s(v, w), s(v, x), s(w, x)}) p ∨\n                    ∃ (u : Fin n), u ≠ v ∧ u ≠ w ∧ u ≠ x ∧ D.OnVertex u p) →\n                  ∀ (γ : ℝ → ℝ × ℝ),\n                    ContinuousOn γ (Set.Icc 0 1) →\n                      (∀ t ∈ Set.Icc 0 1, 0 < (γ t).2) →\n                        D.InPoleRegion P (γ 0) →\n                          γ 1 = p → ∃ t ∈ Set.Icc 0 1, D.OnEdgeSet {s(v, w), s(v, x), s(w, x)} (γ t)"
+    },
+    {
+      "kind": "def",
+      "name": "GeneralizedTwistedDrawings.PolarGTDrawing.OnDrawing",
+      "type": "{n : ℕ} → GeneralizedTwistedDrawings.PolarGTDrawing n → ℝ × ℝ → Prop",
+      "value": "fun {n : ℕ} (D : GeneralizedTwistedDrawings.PolarGTDrawing n) (p : ℝ × ℝ) =>\n  (∃ (v : Fin n), D.OnVertex v p) ∨ ∃ (i : Fin n) (j : Fin n) (h : i < j), D.OnEdge i j h p"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ"
+      ],
+      "kind": "def",
+      "name": "GeneralizedTwistedDrawings.PolarGTDrawing.OnEdge",
+      "type": "{n : ℕ} → GeneralizedTwistedDrawings.PolarGTDrawing n → (i j : Fin n) → i < j → ℝ × ℝ → Prop",
+      "value": "fun {n : ℕ} (D : GeneralizedTwistedDrawings.PolarGTDrawing n) (i j : Fin n) (h : i < j) (p : ℝ × ℝ) =>\n  ∃ (k : ℤ),\n    p.1 - ↑k * (2 * Real.pi) ∈ Set.Icc (D.θ j) (D.θ i + 2 * Real.pi) ∧ p.2 = D.edgeR i j h (p.1 - ↑k * (2 * Real.pi))",
+      "value_typed": "fun {n : ℕ} (D : GeneralizedTwistedDrawings.PolarGTDrawing n) (i j : Fin n) (h : i < j) (p : ℝ × ℝ) =>\n  ∃ (k : ℤ),\n    p.1 - (↑k : ℝ) * (2 * Real.pi) ∈ Set.Icc (D.θ j) (D.θ i + 2 * Real.pi) ∧\n      p.2 = D.edgeR i j h (p.1 - (↑k : ℝ) * (2 * Real.pi))"
+    },
+    {
+      "kind": "def",
+      "name": "GeneralizedTwistedDrawings.PolarGTDrawing.OnEdgeSet",
+      "type": "{n : ℕ} → GeneralizedTwistedDrawings.PolarGTDrawing n → Finset (Sym2 (Fin n)) → ℝ × ℝ → Prop",
+      "value": "fun {n : ℕ} (D : GeneralizedTwistedDrawings.PolarGTDrawing n) (E : Finset (Sym2 (Fin n))) (p : ℝ × ℝ) =>\n  ∃ (i : Fin n) (j : Fin n) (h : i < j), s(i, j) ∈ E ∧ D.OnEdge i j h p"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ"
+      ],
+      "kind": "def",
+      "name": "GeneralizedTwistedDrawings.PolarGTDrawing.OnVertex",
+      "type": "{n : ℕ} → GeneralizedTwistedDrawings.PolarGTDrawing n → Fin n → ℝ × ℝ → Prop",
+      "value": "fun {n : ℕ} (D : GeneralizedTwistedDrawings.PolarGTDrawing n) (v : Fin n) (p : ℝ × ℝ) =>\n  ∃ (k : ℤ), p.1 = D.θ v + ↑k * (2 * Real.pi) ∧ p.2 = D.r v",
+      "value_typed": "fun {n : ℕ} (D : GeneralizedTwistedDrawings.PolarGTDrawing n) (v : Fin n) (p : ℝ × ℝ) =>\n  ∃ (k : ℤ), p.1 = D.θ v + (↑k : ℝ) * (2 * Real.pi) ∧ p.2 = D.r v"
+    },
+    {
+      "kind": "def",
+      "name": "GeneralizedTwistedDrawings.PolarGTDrawing.TriangleSeparatesPoles",
+      "type": "{n : ℕ} → GeneralizedTwistedDrawings.PolarGTDrawing n → Fin n → Fin n → Fin n → Prop",
+      "value": "fun {n : ℕ} (D : GeneralizedTwistedDrawings.PolarGTDrawing n) (a b c : Fin n) =>\n  ∀ (γ : ℝ → ℝ × ℝ),\n    ContinuousOn γ (Set.Icc 0 1) →\n      (∀ t ∈ Set.Icc 0 1, 0 < (γ t).2) →\n        D.InPoleRegion GeneralizedTwistedDrawings.Pole.origin (γ 0) →\n          D.InPoleRegion GeneralizedTwistedDrawings.Pole.infinity (γ 1) →\n            ∃ t ∈ Set.Icc 0 1, D.OnEdgeSet {s(a, b), s(a, c), s(b, c)} (γ t)"
+    },
+    {
+      "equations": [
+        {
+          "name": "GeneralizedTwistedDrawings.PolarGTDrawing.crossSystem.eq_1",
+          "statement": "∀ {n : ℕ} (D : GeneralizedTwistedDrawings.PolarGTDrawing n), D.crossSystem = { crosses := D.edgesCross, symm := ⋯, disjoint := ⋯, nondeg := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "GeneralizedTwistedDrawings.PolarGTDrawing.crossSystem",
+      "type": "{n : ℕ} → GeneralizedTwistedDrawings.PolarGTDrawing n → GeneralizedTwistedDrawings.CrossSystem n",
+      "value": "fun {n : ℕ} (D : GeneralizedTwistedDrawings.PolarGTDrawing n) =>\n  { crosses := D.edgesCross, symm := ⋯, disjoint := ⋯, nondeg := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "GeneralizedTwistedDrawings.PolarGTDrawing.edgesCross",
+      "type": "{n : ℕ} → GeneralizedTwistedDrawings.PolarGTDrawing n → Sym2 (Fin n) → Sym2 (Fin n) → Prop",
+      "value": "fun {n : ℕ} (D : GeneralizedTwistedDrawings.PolarGTDrawing n) (e₁ e₂ : Sym2 (Fin n)) =>\n  ∃ (i₁ : Fin n) (j₁ : Fin n) (h₁ : i₁ < j₁) (i₂ : Fin n) (j₂ : Fin n) (h₂ : i₂ < j₂),\n    e₁ = s(i₁, j₁) ∧\n      e₂ = s(i₂, j₂) ∧\n        i₁ ≠ i₂ ∧\n          i₁ ≠ j₂ ∧\n            j₁ ≠ i₂ ∧\n              j₁ ≠ j₂ ∧\n                ∃ α ∈ Set.Ico 0 (2 * Real.pi),\n                  (α ≤ D.θ i₁ ∨ D.θ j₁ ≤ α) ∧ (α ≤ D.θ i₂ ∨ D.θ j₂ ≤ α) ∧ D.radAt i₁ j₁ h₁ α = D.radAt i₂ j₂ h₂ α"
+    },
+    {
+      "equations": [
+        {
+          "name": "GeneralizedTwistedDrawings.PolarGTDrawing.radAt.eq_1",
+          "statement": "∀ {n : ℕ} (D : GeneralizedTwistedDrawings.PolarGTDrawing n) (i j : Fin n) (h : i < j) (α : ℝ), D.radAt i j h α = if α ≤ D.θ i then D.edgeR i j h (α + 2 * Real.pi) else D.edgeR i j h α"
+        }
+      ],
+      "kind": "def",
+      "name": "GeneralizedTwistedDrawings.PolarGTDrawing.radAt",
+      "type": "{n : ℕ} → GeneralizedTwistedDrawings.PolarGTDrawing n → (i j : Fin n) → i < j → ℝ → ℝ",
+      "value": "fun {n : ℕ} (D : GeneralizedTwistedDrawings.PolarGTDrawing n) (i j : Fin n) (h : i < j) (α : ℝ) =>\n  if α ≤ D.θ i then D.edgeR i j h (α + 2 * Real.pi) else D.edgeR i j h α"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [],
+          "name": "GeneralizedTwistedDrawings.Pole.origin",
+          "type": "GeneralizedTwistedDrawings.Pole"
+        },
+        {
+          "arguments": [],
+          "name": "GeneralizedTwistedDrawings.Pole.infinity",
+          "type": "GeneralizedTwistedDrawings.Pole"
+        }
+      ],
+      "kind": "inductive",
+      "name": "GeneralizedTwistedDrawings.Pole",
+      "type": "Type"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "θ",
+              "type": "Fin n → ℝ"
+            },
+            {
+              "binder": "explicit",
+              "name": "r",
+              "type": "Fin n → ℝ"
+            },
+            {
+              "binder": "explicit",
+              "name": "angles",
+              "type": "∀ (i : Fin n), θ i ∈ Set.Ico 0 (2 * Real.pi)"
+            },
+            {
+              "binder": "explicit",
+              "name": "ordered",
+              "type": "Monotone θ"
+            },
+            {
+              "binder": "explicit",
+              "name": "radius",
+              "type": "∀ (i : Fin n), 0 < r i"
+            },
+            {
+              "binder": "explicit",
+              "name": "arc",
+              "type": "(i j : Fin n) → i < j → ↑unitInterval → Circle × ℝ",
+              "type_typed": "(i j : Fin n) → i < j → (↑unitInterval : Type) → Circle × ℝ"
+            },
+            {
+              "binder": "explicit",
+              "name": "cont",
+              "type": "∀ (i j : Fin n) (h : i < j), Continuous (arc i j h)"
+            },
+            {
+              "binder": "explicit",
+              "name": "inj",
+              "type": "∀ (i j : Fin n) (h : i < j), Function.Injective (arc i j h)"
+            },
+            {
+              "binder": "explicit",
+              "name": "start",
+              "type": "∀ (i j : Fin n) (h : i < j), arc i j h 0 = (Circle.exp (θ j), r j)",
+              "type_typed": "∀ (i j : Fin n) (h : i < j), arc i j h 0 = ((Circle.exp : ℝ → Circle) (θ j), r j)"
+            },
+            {
+              "binder": "explicit",
+              "name": "finish",
+              "type": "∀ (i j : Fin n) (h : i < j), arc i j h 1 = (Circle.exp (θ i), r i)",
+              "type_typed": "∀ (i j : Fin n) (h : i < j), arc i j h 1 = ((Circle.exp : ℝ → Circle) (θ i), r i)"
+            },
+            {
+              "binder": "explicit",
+              "name": "positive",
+              "type": "∀ (i j : Fin n) (h : i < j) (t : ↑unitInterval), 0 < (arc i j h t).2",
+              "type_typed": "∀ (i j : Fin n) (h : i < j) (t : (↑unitInterval : Type)), 0 < (arc i j h t).2"
+            },
+            {
+              "binder": "explicit",
+              "name": "ray",
+              "type": "∀ (i j : Fin n) (h : i < j) (s t : ↑unitInterval), (arc i j h s).1 = (arc i j h t).1 → arc i j h s = arc i j h t",
+              "type_typed": "∀ (i j : Fin n) (h : i < j) (s t : (↑unitInterval : Type)), (arc i j h s).1 = (arc i j h t).1 → arc i j h s = arc i j h t"
+            },
+            {
+              "binder": "explicit",
+              "name": "common",
+              "type": "∀ (i j : Fin n) (h : i < j), ∃ t ∈ Set.Ioo 0 1, (arc i j h t).1 = 1"
+            },
+            {
+              "binder": "explicit",
+              "name": "avoid",
+              "type": "∀ (i j : Fin n) (h : i < j) (k : Fin n), ∀ t ∈ Set.Ioo 0 1, arc i j h t ≠ (Circle.exp (θ k), r k)",
+              "type_typed": "∀ (i j : Fin n) (h : i < j) (k : Fin n), ∀ t ∈ Set.Ioo 0 1, arc i j h t ≠ ((Circle.exp : ℝ → Circle) (θ k), r k)"
+            },
+            {
+              "binder": "explicit",
+              "name": "simple",
+              "type": "∀ (i j : Fin n) (h : i < j) (k l : Fin n) (g : k < l), i ≠ k ∨ j ≠ l → (Set.range (arc i j h) ∩ Set.range (arc k l g)).Subsingleton"
+            },
+            {
+              "binder": "explicit",
+              "name": "proper",
+              "type": "∀ (i j : Fin n) (h : i < j) (k l : Fin n) (g : k < l), i ≠ k → i ≠ l → j ≠ k → j ≠ l → ∀ (t : ↑unitInterval), arc i j h t ∈ Set.range (arc k l g) → ∃ (U : Set (Circle × ℝ)), IsOpen U ∧ arc i j h t ∈ U ∧ ∀ (a b : ↑unitInterval), a < t → t < b → ∀ (S : Set (Circle × ℝ)), IsPreconnected S → S ⊆ U \\ Set.range (arc k l g) → arc i j h a ∈ S → arc i j h b ∉ S",
+              "type_typed": "∀ (i j : Fin n) (h : i < j) (k l : Fin n) (g : k < l), i ≠ k → i ≠ l → j ≠ k → j ≠ l → ∀ (t : (↑unitInterval : Type)), arc i j h t ∈ Set.range (arc k l g) → ∃ (U : Set (Circle × ℝ)), IsOpen U ∧ arc i j h t ∈ U ∧ ∀ (a b : (↑unitInterval : Type)), a < t → t < b → ∀ (S : Set (Circle × ℝ)), IsPreconnected S → S ⊆ U \\ Set.range (arc k l g) → arc i j h a ∈ S → arc i j h b ∉ S"
+            },
+            {
+              "binder": "explicit",
+              "name": "no_three",
+              "type": "∀ (i j : Fin n) (h : i < j) (k l : Fin n) (g : k < l) (u v : Fin n) (f : u < v), i ≠ k ∨ j ≠ l → i ≠ u ∨ j ≠ v → k ≠ u ∨ l ≠ v → ∀ (a b c : ↑unitInterval), a ∈ Set.Ioo 0 1 → b ∈ Set.Ioo 0 1 → c ∈ Set.Ioo 0 1 → ¬(arc i j h a = arc k l g b ∧ arc k l g b = arc u v f c)",
+              "type_typed": "∀ (i j : Fin n) (h : i < j) (k l : Fin n) (g : k < l) (u v : Fin n) (f : u < v), i ≠ k ∨ j ≠ l → i ≠ u ∨ j ≠ v → k ≠ u ∨ l ≠ v → ∀ (a b c : (↑unitInterval : Type)), a ∈ Set.Ioo 0 1 → b ∈ Set.Ioo 0 1 → c ∈ Set.Ioo 0 1 → ¬(arc i j h a = arc k l g b ∧ arc k l g b = arc u v f c)"
+            }
+          ],
+          "name": "GeneralizedTwistedDrawings.RayDrawing.mk",
+          "type": "{n : ℕ} →\n  (θ r : Fin n → ℝ) →\n    (∀ (i : Fin n), θ i ∈ Set.Ico 0 (2 * Real.pi)) →\n      Monotone θ →\n        (∀ (i : Fin n), 0 < r i) →\n          (arc : (i j : Fin n) → i < j → ↑unitInterval → Circle × ℝ) →\n            (∀ (i j : Fin n) (h : i < j), Continuous (arc i j h)) →\n              (∀ (i j : Fin n) (h : i < j), Function.Injective (arc i j h)) →\n                (∀ (i j : Fin n) (h : i < j), arc i j h 0 = (Circle.exp (θ j), r j)) →\n                  (∀ (i j : Fin n) (h : i < j), arc i j h 1 = (Circle.exp (θ i), r i)) →\n                    (∀ (i j : Fin n) (h : i < j) (t : ↑unitInterval), 0 < (arc i j h t).2) →\n                      (∀ (i j : Fin n) (h : i < j) (s t : ↑unitInterval),\n                          (arc i j h s).1 = (arc i j h t).1 → arc i j h s = arc i j h t) →\n                        (∀ (i j : Fin n) (h : i < j), ∃ t ∈ Set.Ioo 0 1, (arc i j h t).1 = 1) →\n                          (∀ (i j : Fin n) (h : i < j) (k : Fin n),\n                              ∀ t ∈ Set.Ioo 0 1, arc i j h t ≠ (Circle.exp (θ k), r k)) →\n                            (∀ (i j : Fin n) (h : i < j) (k l : Fin n) (g : k < l),\n                                i ≠ k ∨ j ≠ l → (Set.range (arc i j h) ∩ Set.range (arc k l g)).Subsingleton) →\n                              (∀ (i j : Fin n) (h : i < j) (k l : Fin n) (g : k < l),\n                                  i ≠ k →\n                                    i ≠ l →\n                                      j ≠ k →\n                                        j ≠ l →\n                                          ∀ (t : ↑unitInterval),\n                                            arc i j h t ∈ Set.range (arc k l g) →\n                                              ∃ (U : Set (Circle × ℝ)),\n                                                IsOpen U ∧\n                                                  arc i j h t ∈ U ∧\n                                                    ∀ (a b : ↑unitInterval),\n                                                      a < t →\n                                                        t < b →\n                                                          ∀ (S : Set (Circle × ℝ)),\n                                                            IsPreconnected S →\n                                                              S ⊆ U \\ Set.range (arc k l g) →\n                                                                arc i j h a ∈ S → arc i j h b ∉ S) →\n                                (∀ (i j : Fin n) (h : i < j) (k l : Fin n) (g : k < l) (u v : Fin n) (f : u < v),\n                                    i ≠ k ∨ j ≠ l →\n                                      i ≠ u ∨ j ≠ v →\n                                        k ≠ u ∨ l ≠ v →\n                                          ∀ (a b c : ↑unitInterval),\n                                            a ∈ Set.Ioo 0 1 →\n                                              b ∈ Set.Ioo 0 1 →\n                                                c ∈ Set.Ioo 0 1 →\n                                                  ¬(arc i j h a = arc k l g b ∧ arc k l g b = arc u v f c)) →\n                                  GeneralizedTwistedDrawings.RayDrawing n"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "θ",
+          "projection": "GeneralizedTwistedDrawings.RayDrawing.θ",
+          "type": "Fin n → ℝ"
+        },
+        {
+          "binder": "explicit",
+          "name": "r",
+          "projection": "GeneralizedTwistedDrawings.RayDrawing.r",
+          "type": "Fin n → ℝ"
+        },
+        {
+          "binder": "explicit",
+          "name": "angles",
+          "projection": "GeneralizedTwistedDrawings.RayDrawing.angles",
+          "type": "∀ (i : Fin n), θ i ∈ Set.Ico 0 (2 * Real.pi)"
+        },
+        {
+          "binder": "explicit",
+          "name": "ordered",
+          "projection": "GeneralizedTwistedDrawings.RayDrawing.ordered",
+          "type": "Monotone θ"
+        },
+        {
+          "binder": "explicit",
+          "name": "radius",
+          "projection": "GeneralizedTwistedDrawings.RayDrawing.radius",
+          "type": "∀ (i : Fin n), 0 < r i"
+        },
+        {
+          "binder": "explicit",
+          "name": "arc",
+          "projection": "GeneralizedTwistedDrawings.RayDrawing.arc",
+          "type": "(i j : Fin n) → i < j → ↑unitInterval → Circle × ℝ",
+          "type_typed": "(i j : Fin n) → i < j → (↑unitInterval : Type) → Circle × ℝ"
+        },
+        {
+          "binder": "explicit",
+          "name": "cont",
+          "projection": "GeneralizedTwistedDrawings.RayDrawing.cont",
+          "type": "∀ (i j : Fin n) (h : i < j), Continuous (arc i j h)"
+        },
+        {
+          "binder": "explicit",
+          "name": "inj",
+          "projection": "GeneralizedTwistedDrawings.RayDrawing.inj",
+          "type": "∀ (i j : Fin n) (h : i < j), Function.Injective (arc i j h)"
+        },
+        {
+          "binder": "explicit",
+          "name": "start",
+          "projection": "GeneralizedTwistedDrawings.RayDrawing.start",
+          "type": "∀ (i j : Fin n) (h : i < j), arc i j h 0 = (Circle.exp (θ j), r j)",
+          "type_typed": "∀ (i j : Fin n) (h : i < j), arc i j h 0 = ((Circle.exp : ℝ → Circle) (θ j), r j)"
+        },
+        {
+          "binder": "explicit",
+          "name": "finish",
+          "projection": "GeneralizedTwistedDrawings.RayDrawing.finish",
+          "type": "∀ (i j : Fin n) (h : i < j), arc i j h 1 = (Circle.exp (θ i), r i)",
+          "type_typed": "∀ (i j : Fin n) (h : i < j), arc i j h 1 = ((Circle.exp : ℝ → Circle) (θ i), r i)"
+        },
+        {
+          "binder": "explicit",
+          "name": "positive",
+          "projection": "GeneralizedTwistedDrawings.RayDrawing.positive",
+          "type": "∀ (i j : Fin n) (h : i < j) (t : ↑unitInterval), 0 < (arc i j h t).2",
+          "type_typed": "∀ (i j : Fin n) (h : i < j) (t : (↑unitInterval : Type)), 0 < (arc i j h t).2"
+        },
+        {
+          "binder": "explicit",
+          "name": "ray",
+          "projection": "GeneralizedTwistedDrawings.RayDrawing.ray",
+          "type": "∀ (i j : Fin n) (h : i < j) (s t : ↑unitInterval), (arc i j h s).1 = (arc i j h t).1 → arc i j h s = arc i j h t",
+          "type_typed": "∀ (i j : Fin n) (h : i < j) (s t : (↑unitInterval : Type)), (arc i j h s).1 = (arc i j h t).1 → arc i j h s = arc i j h t"
+        },
+        {
+          "binder": "explicit",
+          "name": "common",
+          "projection": "GeneralizedTwistedDrawings.RayDrawing.common",
+          "type": "∀ (i j : Fin n) (h : i < j), ∃ t ∈ Set.Ioo 0 1, (arc i j h t).1 = 1"
+        },
+        {
+          "binder": "explicit",
+          "name": "avoid",
+          "projection": "GeneralizedTwistedDrawings.RayDrawing.avoid",
+          "type": "∀ (i j : Fin n) (h : i < j) (k : Fin n), ∀ t ∈ Set.Ioo 0 1, arc i j h t ≠ (Circle.exp (θ k), r k)",
+          "type_typed": "∀ (i j : Fin n) (h : i < j) (k : Fin n), ∀ t ∈ Set.Ioo 0 1, arc i j h t ≠ ((Circle.exp : ℝ → Circle) (θ k), r k)"
+        },
+        {
+          "binder": "explicit",
+          "name": "simple",
+          "projection": "GeneralizedTwistedDrawings.RayDrawing.simple",
+          "type": "∀ (i j : Fin n) (h : i < j) (k l : Fin n) (g : k < l), i ≠ k ∨ j ≠ l → (Set.range (arc i j h) ∩ Set.range (arc k l g)).Subsingleton"
+        },
+        {
+          "binder": "explicit",
+          "name": "proper",
+          "projection": "GeneralizedTwistedDrawings.RayDrawing.proper",
+          "type": "∀ (i j : Fin n) (h : i < j) (k l : Fin n) (g : k < l), i ≠ k → i ≠ l → j ≠ k → j ≠ l → ∀ (t : ↑unitInterval), arc i j h t ∈ Set.range (arc k l g) → ∃ (U : Set (Circle × ℝ)), IsOpen U ∧ arc i j h t ∈ U ∧ ∀ (a b : ↑unitInterval), a < t → t < b → ∀ (S : Set (Circle × ℝ)), IsPreconnected S → S ⊆ U \\ Set.range (arc k l g) → arc i j h a ∈ S → arc i j h b ∉ S",
+          "type_typed": "∀ (i j : Fin n) (h : i < j) (k l : Fin n) (g : k < l), i ≠ k → i ≠ l → j ≠ k → j ≠ l → ∀ (t : (↑unitInterval : Type)), arc i j h t ∈ Set.range (arc k l g) → ∃ (U : Set (Circle × ℝ)), IsOpen U ∧ arc i j h t ∈ U ∧ ∀ (a b : (↑unitInterval : Type)), a < t → t < b → ∀ (S : Set (Circle × ℝ)), IsPreconnected S → S ⊆ U \\ Set.range (arc k l g) → arc i j h a ∈ S → arc i j h b ∉ S"
+        },
+        {
+          "binder": "explicit",
+          "name": "no_three",
+          "projection": "GeneralizedTwistedDrawings.RayDrawing.no_three",
+          "type": "∀ (i j : Fin n) (h : i < j) (k l : Fin n) (g : k < l) (u v : Fin n) (f : u < v), i ≠ k ∨ j ≠ l → i ≠ u ∨ j ≠ v → k ≠ u ∨ l ≠ v → ∀ (a b c : ↑unitInterval), a ∈ Set.Ioo 0 1 → b ∈ Set.Ioo 0 1 → c ∈ Set.Ioo 0 1 → ¬(arc i j h a = arc k l g b ∧ arc k l g b = arc u v f c)",
+          "type_typed": "∀ (i j : Fin n) (h : i < j) (k l : Fin n) (g : k < l) (u v : Fin n) (f : u < v), i ≠ k ∨ j ≠ l → i ≠ u ∨ j ≠ v → k ≠ u ∨ l ≠ v → ∀ (a b c : (↑unitInterval : Type)), a ∈ Set.Ioo 0 1 → b ∈ Set.Ioo 0 1 → c ∈ Set.Ioo 0 1 → ¬(arc i j h a = arc k l g b ∧ arc k l g b = arc u v f c)"
+        }
+      ],
+      "kind": "structure",
+      "name": "GeneralizedTwistedDrawings.RayDrawing",
+      "type": "ℕ → Type"
+    },
+    {
+      "kind": "def",
+      "name": "GeneralizedTwistedDrawings.RayDrawing.boundary",
+      "type": "{n : ℕ} → GeneralizedTwistedDrawings.RayDrawing n → GeneralizedTwistedDrawings.Pole → Fin n → Prop",
+      "value": "fun {n : ℕ} (A : GeneralizedTwistedDrawings.RayDrawing n) (P : GeneralizedTwistedDrawings.Pole) (v : Fin n) =>\n  have free :=\n    {p : Circle × ℝ |\n      0 < p.2 ∧\n        (∀ (i : Fin n), p ≠ (Circle.exp (A.θ i), A.r i)) ∧ ∀ (i j : Fin n) (h : i < j), p ∉ Set.range (A.arc i j h)};\n  (Circle.exp (A.θ v), A.r v) ∈\n    closure\n      {q : Circle × ℝ |\n        ∃ (p : Circle × ℝ),\n          GeneralizedTwistedDrawings.Pole.casesOn P\n              (0 < p.2 ∧\n                (∀ (i : Fin n), p.2 < A.r i) ∧ ∀ (i j : Fin n) (h : i < j) (t : ↑unitInterval), p.2 < (A.arc i j h t).2)\n              ((∀ (i : Fin n), A.r i < p.2) ∧\n                ∀ (i j : Fin n) (h : i < j) (t : ↑unitInterval), (A.arc i j h t).2 < p.2) ∧\n            JoinedIn free p q}",
+      "value_typed": "fun {n : ℕ} (A : GeneralizedTwistedDrawings.RayDrawing n) (P : GeneralizedTwistedDrawings.Pole) (v : Fin n) =>\n  have free :=\n    {p : Circle × ℝ |\n      0 < p.2 ∧\n        (∀ (i : Fin n), p ≠ ((Circle.exp : ℝ → Circle) (A.θ i), A.r i)) ∧\n          ∀ (i j : Fin n) (h : i < j), p ∉ Set.range (A.arc i j h)};\n  ((Circle.exp : ℝ → Circle) (A.θ v), A.r v) ∈\n    closure\n      {q : Circle × ℝ |\n        ∃ (p : Circle × ℝ),\n          GeneralizedTwistedDrawings.Pole.casesOn P\n              (0 < p.2 ∧\n                (∀ (i : Fin n), p.2 < A.r i) ∧\n                  ∀ (i j : Fin n) (h : i < j) (t : (↑unitInterval : Type)), p.2 < (A.arc i j h t).2)\n              ((∀ (i : Fin n), A.r i < p.2) ∧\n                ∀ (i j : Fin n) (h : i < j) (t : (↑unitInterval : Type)), (A.arc i j h t).2 < p.2) ∧\n            JoinedIn free p q}"
+    },
+    {
+      "kind": "def",
+      "name": "GeneralizedTwistedDrawings.RayDrawing.crosses",
+      "type": "{n : ℕ} → GeneralizedTwistedDrawings.RayDrawing n → Sym2 (Fin n) → Sym2 (Fin n) → Prop",
+      "value": "fun {n : ℕ} (A : GeneralizedTwistedDrawings.RayDrawing n) (e f : Sym2 (Fin n)) =>\n  ∃ (i : Fin n) (j : Fin n) (h : i < j) (k : Fin n) (l : Fin n) (g : k < l),\n    e = s(i, j) ∧\n      f = s(k, l) ∧ i ≠ k ∧ i ≠ l ∧ j ≠ k ∧ j ≠ l ∧ (Set.range (A.arc i j h) ∩ Set.range (A.arc k l g)).Nonempty"
+    },
+    {
+      "kind": "def",
+      "name": "GeneralizedTwistedDrawings.cutDigraphEdge",
+      "type": "{n : ℕ} → GeneralizedTwistedDrawings.CrossSystem n → Fin n → (Fin (n - 1) ↪ Fin n) → Fin (n - 1) → Fin (n - 1) → Prop",
+      "value": "fun {n : ℕ} (C : GeneralizedTwistedDrawings.CrossSystem n) (v : Fin n) (ord : Fin (n - 1) ↪ Fin n)\n    (x y : Fin (n - 1)) =>\n  (∃ (k : Fin (n - 1)), x < k ∧ k < y ∧ C.crosses s(v, ord x) s(ord k, ord y)) ∨\n    ∃ (k : Fin (n - 1)), y < k ∧ k < x ∧ C.crosses s(v, ord x) s(ord y, ord k)",
+      "value_typed": "fun {n : ℕ} (C : GeneralizedTwistedDrawings.CrossSystem n) (v : Fin n) (ord : Fin (n - 1) ↪ Fin n)\n    (x y : Fin (n - 1)) =>\n  (∃ (k : Fin (n - 1)),\n      x < k ∧\n        k < y ∧\n          C.crosses s(v, (ord : Fin (n - 1) → Fin n) x)\n            s((ord : Fin (n - 1) → Fin n) k, (ord : Fin (n - 1) → Fin n) y)) ∨\n    ∃ (k : Fin (n - 1)),\n      y < k ∧\n        k < x ∧\n          C.crosses s(v, (ord : Fin (n - 1) → Fin n) x) s((ord : Fin (n - 1) → Fin n) y, (ord : Fin (n - 1) → Fin n) k)"
+    },
+    {
+      "equations": [
+        {
+          "name": "GeneralizedTwistedDrawings.cycNext.eq_1",
+          "statement": "∀ {n : ℕ} (i : Fin n), GeneralizedTwistedDrawings.cycNext i = if h : (↑i : ℕ) + 1 < n then ⟨(↑i : ℕ) + 1, h⟩ else ⟨0, ⋯⟩"
+        }
+      ],
+      "kind": "def",
+      "name": "GeneralizedTwistedDrawings.cycNext",
+      "type": "{n : ℕ} → Fin n → Fin n",
+      "value": "fun {n : ℕ} (i : Fin n) => if h : ↑i + 1 < n then ⟨↑i + 1, h⟩ else ⟨0, ⋯⟩",
+      "value_typed": "fun {n : ℕ} (i : Fin n) => if h : (↑i : ℕ) + 1 < n then ⟨(↑i : ℕ) + 1, h⟩ else ⟨0, ⋯⟩"
+    },
+    {
+      "kind": "def",
+      "name": "GeneralizedTwistedDrawings.cyclicAfter",
+      "type": "{α : Type u_1} → [DecidableEq α] → List α → α → List α",
+      "value": "fun {α : Type u_1} [DecidableEq α] (l : List α) (v : α) =>\n  have idx := List.idxOf v l;\n  List.drop (idx + 1) l ++ List.take idx l"
+    },
+    {
+      "kind": "def",
+      "name": "GeneralizedTwistedDrawings.edgeDegree",
+      "type": "{n : ℕ} → Finset (Sym2 (Fin n)) → Fin n → ℕ",
+      "value": "fun {n : ℕ} (E : Finset (Sym2 (Fin n))) (v : Fin n) => {u : Fin n | u ≠ v ∧ s(v, u) ∈ E}.card"
+    },
+    {
+      "kind": "def",
+      "name": "GeneralizedTwistedDrawings.standardT5Crosses",
+      "type": "Sym2 (Fin 5) → Sym2 (Fin 5) → Prop",
+      "value": "fun (e₁ e₂ : Sym2 (Fin 5)) =>\n  ∃ (a : Fin 5) (b : Fin 5) (c : Fin 5) (d : Fin 5),\n    a < b ∧ b < c ∧ c < d ∧ (e₁ = s(a, d) ∧ e₂ = s(b, c) ∨ e₁ = s(b, c) ∧ e₂ = s(a, d))"
+    },
+    {
+      "kind": "def",
+      "name": "GeneralizedTwistedDrawings.t5RimOrder",
+      "type": "Fin 5 → Fin 5 → Fin 5 → Fin 5 → Bool → List (Fin 5)",
+      "value": "fun (a b c d : Fin 5) (rev : Bool) => if rev = true then [c, d, b, a] else [a, b, d, c]"
+    },
+    {
+      "kind": "def",
+      "name": "GeneralizedTwistedDrawings.uncrossedNeighbors",
+      "type": "{n : ℕ} → GeneralizedTwistedDrawings.CrossSystem n → Fin n → Finset (Fin n)",
+      "value": "fun {n : ℕ} (C : GeneralizedTwistedDrawings.CrossSystem n) (v : Fin n) =>\n  {w : Fin n | GeneralizedTwistedDrawings.IsUncrossed C v w}"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "GeneralizedTwistedDrawings.IsValidNeighborCut",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "GeneralizedTwistedDrawings.PolarGTDrawing.polar_cut_is_valid_neighbor_cut",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "GeneralizedTwistedDrawings.cutDigraphEdge",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "GeneralizedTwistedDrawings.pole_vertex_uncrossed_edges_combinatorial",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "GeneralizedTwistedDrawings.PolarGTDrawing.polar_cut_is_valid_neighbor_cut",
+      "statement": "∀ {n : ℕ} (D : GeneralizedTwistedDrawings.PolarGTDrawing n) (P : GeneralizedTwistedDrawings.Pole) {v : Fin n}, D.IncidentWithPoleCell P v → ∃ (ord : Fin (n - 1) ↪ Fin n), GeneralizedTwistedDrawings.IsValidNeighborCut D.crossSystem v ord",
+      "statement_sha256": "d3e306c80b6a368af74a6af6c442217dd75a76e1a59f78a8d6c8cc049d8fbbb5"
+    },
+    {
+      "name": "GeneralizedTwistedDrawings.five_vertex_corollary",
+      "statement": "∀ (n : ℕ), 5 ≤ n → ∀ (C : GeneralizedTwistedDrawings.CrossSystem n), GeneralizedTwistedDrawings.LocallyTwisted5 C → (7 ≤ n → ∃ (D : GeneralizedTwistedDrawings.PolarGTDrawing n), GeneralizedTwistedDrawings.CrossingsIso D.crossSystem C) → ∃ (E : Finset (Sym2 (Fin n))) (cyc : Fin n ≃ Fin n), GeneralizedTwistedDrawings.IsPlaneEdgeSet C E ∧ GeneralizedTwistedDrawings.IsHamiltonianCycle E cyc ∧ E.card + 3 = 2 * n",
+      "statement_sha256": "eeb3a56c77e7aadc429974cc70f18a1546ca115b2afafa31fbd59cd587a271f3"
+    },
+    {
+      "name": "GeneralizedTwistedDrawings.five_vertex_corollary_five_and_six",
+      "statement": "∀ (n : ℕ), n = 5 ∨ n = 6 → ∀ (C : GeneralizedTwistedDrawings.CrossSystem n), GeneralizedTwistedDrawings.LocallyTwisted5 C → ∃ (E : Finset (Sym2 (Fin n))) (cyc : Fin n ≃ Fin n), GeneralizedTwistedDrawings.IsPlaneEdgeSet C E ∧ GeneralizedTwistedDrawings.IsHamiltonianCycle E cyc ∧ E.card + 3 = 2 * n",
+      "statement_sha256": "ef81e37190a5fc5cfd924133a5b28cc716e7d83851f9213d1e754e125c2e3342"
+    },
+    {
+      "name": "GeneralizedTwistedDrawings.generalized_twisted_max_plane_edges",
+      "statement": "∀ (n : ℕ), 3 ≤ n → ∀ (D : GeneralizedTwistedDrawings.PolarGTDrawing n), (∀ (E : Finset (Sym2 (Fin n))), GeneralizedTwistedDrawings.IsPlaneEdgeSet D.crossSystem E → E.card + 3 ≤ 2 * n) ∧ ∃ (E : Finset (Sym2 (Fin n))) (cyc : Fin n ≃ Fin n), GeneralizedTwistedDrawings.IsPlaneEdgeSet D.crossSystem E ∧ GeneralizedTwistedDrawings.IsPolygonTriangulation E cyc",
+      "statement_sha256": "18316980f938b88122f2c9b08a885f6a48e02abdc6ae5ba91504d788826b5899"
+    },
+    {
+      "name": "GeneralizedTwistedDrawings.generalized_twisted_pole_triangulation",
+      "statement": "∀ (n : ℕ), 3 ≤ n → ∀ (D : GeneralizedTwistedDrawings.PolarGTDrawing n) (P : GeneralizedTwistedDrawings.Pole), (∃ (v : Fin n), D.IncidentWithPoleCell P v) ∧ ∀ (v : Fin n), D.IncidentWithPoleCell P v → 1 ≤ (GeneralizedTwistedDrawings.uncrossedNeighbors D.crossSystem v).card ∧ (GeneralizedTwistedDrawings.uncrossedNeighbors D.crossSystem v).card ≤ 2 ∧ ∀ (w : Fin n), GeneralizedTwistedDrawings.IsUncrossed D.crossSystem v w → ∃ (E : Finset (Sym2 (Fin n))) (cyc : Fin n ≃ Fin n) (x : Fin n), GeneralizedTwistedDrawings.IsPlaneEdgeSet D.crossSystem E ∧ GeneralizedTwistedDrawings.IsPolygonTriangulation E cyc ∧ GeneralizedTwistedDrawings.edgeDegree E v = 2 ∧ (∃ (i : Fin n), cyc i = v ∧ cyc (GeneralizedTwistedDrawings.cycNext i) = w ∨ cyc i = w ∧ cyc (GeneralizedTwistedDrawings.cycNext i) = v) ∧ (∃ (j : Fin n), cyc j = v ∧ cyc (GeneralizedTwistedDrawings.cycNext j) = x ∨ cyc j = x ∧ cyc (GeneralizedTwistedDrawings.cycNext j) = v) ∧ D.IsPoleTriangularFace P E v w x",
+      "statement_sha256": "c2217dbb13b95f26bdf38cda6c5be6a419f228e0f37139649b8418e339fafe16",
+      "statement_typed": "∀ (n : ℕ), 3 ≤ n → ∀ (D : GeneralizedTwistedDrawings.PolarGTDrawing n) (P : GeneralizedTwistedDrawings.Pole), (∃ (v : Fin n), D.IncidentWithPoleCell P v) ∧ ∀ (v : Fin n), D.IncidentWithPoleCell P v → 1 ≤ (GeneralizedTwistedDrawings.uncrossedNeighbors D.crossSystem v).card ∧ (GeneralizedTwistedDrawings.uncrossedNeighbors D.crossSystem v).card ≤ 2 ∧ ∀ (w : Fin n), GeneralizedTwistedDrawings.IsUncrossed D.crossSystem v w → ∃ (E : Finset (Sym2 (Fin n))) (cyc : Fin n ≃ Fin n) (x : Fin n), GeneralizedTwistedDrawings.IsPlaneEdgeSet D.crossSystem E ∧ GeneralizedTwistedDrawings.IsPolygonTriangulation E cyc ∧ GeneralizedTwistedDrawings.edgeDegree E v = 2 ∧ (∃ (i : Fin n), (cyc : Fin n → Fin n) i = v ∧ (cyc : Fin n → Fin n) (GeneralizedTwistedDrawings.cycNext i) = w ∨ (cyc : Fin n → Fin n) i = w ∧ (cyc : Fin n → Fin n) (GeneralizedTwistedDrawings.cycNext i) = v) ∧ (∃ (j : Fin n), (cyc : Fin n → Fin n) j = v ∧ (cyc : Fin n → Fin n) (GeneralizedTwistedDrawings.cycNext j) = x ∨ (cyc : Fin n → Fin n) j = x ∧ (cyc : Fin n → Fin n) (GeneralizedTwistedDrawings.cycNext j) = v) ∧ D.IsPoleTriangularFace P E v w x"
+    },
+    {
+      "name": "GeneralizedTwistedDrawings.polar_gt_structure",
+      "statement": "∀ (n : ℕ), 3 ≤ n → ∀ (D : GeneralizedTwistedDrawings.PolarGTDrawing n), (∀ (P : GeneralizedTwistedDrawings.Pole), ∃ (v : Fin n), D.IncidentWithPoleCell P v) ∧ (∀ (a b c : Fin n), a < b → b < c → D.TriangleSeparatesPoles a b c) ∧ (∀ (a b c d : Fin n), a < b → b < c → c < d → D.crossSystem.crosses s(a, d) s(b, c) ∧ ¬D.crossSystem.crosses s(a, b) s(c, d) ∧ ¬D.crossSystem.crosses s(a, c) s(b, d) ∨ D.crossSystem.crosses s(a, b) s(c, d) ∧ ¬D.crossSystem.crosses s(a, d) s(b, c) ∧ ¬D.crossSystem.crosses s(a, c) s(b, d)) ∧ GeneralizedTwistedDrawings.LocallyTwisted5 D.crossSystem",
+      "statement_sha256": "4a768557dc4125788066ac29f5352f1289eb13d8de179412f9ebadeff227d51f"
+    },
+    {
+      "name": "GeneralizedTwistedDrawings.pole_vertex_uncrossed_edges_combinatorial",
+      "statement": "∀ (n : ℕ), 3 ≤ n → ∀ (C : GeneralizedTwistedDrawings.CrossSystem n), GeneralizedTwistedDrawings.LocallyTwisted5 C → ∀ (v : Fin n) (ord : Fin (n - 1) ↪ Fin n), GeneralizedTwistedDrawings.IsValidNeighborCut C v ord → (∀ (x : Fin (n - 1)), ¬Relation.TransGen (GeneralizedTwistedDrawings.cutDigraphEdge C v ord) x x) ∧ (∀ (i : Fin (n - 1)), GeneralizedTwistedDrawings.IsUncrossed C v (ord i) ↔ ∀ (j : Fin (n - 1)), ¬GeneralizedTwistedDrawings.cutDigraphEdge C v ord i j) ∧ 1 ≤ (GeneralizedTwistedDrawings.uncrossedNeighbors C v).card ∧ (GeneralizedTwistedDrawings.uncrossedNeighbors C v).card ≤ 2",
+      "statement_sha256": "e79849506d101be9e1611102b8bcca890427f32888bda3d8d1b2c4290bbb4ae1",
+      "statement_typed": "∀ (n : ℕ), 3 ≤ n → ∀ (C : GeneralizedTwistedDrawings.CrossSystem n), GeneralizedTwistedDrawings.LocallyTwisted5 C → ∀ (v : Fin n) (ord : Fin (n - 1) ↪ Fin n), GeneralizedTwistedDrawings.IsValidNeighborCut C v ord → (∀ (x : Fin (n - 1)), ¬Relation.TransGen (GeneralizedTwistedDrawings.cutDigraphEdge C v ord) x x) ∧ (∀ (i : Fin (n - 1)), GeneralizedTwistedDrawings.IsUncrossed C v ((ord : Fin (n - 1) → Fin n) i) ↔ ∀ (j : Fin (n - 1)), ¬GeneralizedTwistedDrawings.cutDigraphEdge C v ord i j) ∧ 1 ≤ (GeneralizedTwistedDrawings.uncrossedNeighbors C v).card ∧ (GeneralizedTwistedDrawings.uncrossedNeighbors C v).card ≤ 2"
+    },
+    {
+      "name": "GeneralizedTwistedDrawings.ray_drawing_polar_input",
+      "statement": "∀ (n : ℕ), 3 ≤ n → ∀ (A : GeneralizedTwistedDrawings.RayDrawing n), ∃ (D : GeneralizedTwistedDrawings.PolarGTDrawing n), D.θ = A.θ ∧ D.r = A.r ∧ (∀ (i j : Fin n) (h : i < j), ∃ (φ : ↑unitInterval ≃ₜ ↑(Set.Icc (A.θ j) (A.θ i + 2 * Real.pi))), StrictMono ⇑φ ∧ ∀ (t : ↑unitInterval), A.arc i j h t = (Circle.exp ↑(φ t), D.edgeR i j h ↑(φ t))) ∧ (∀ (e f : Sym2 (Fin n)), D.edgesCross e f ↔ A.crosses e f) ∧ ∀ (P : GeneralizedTwistedDrawings.Pole) (v : Fin n), A.boundary P v ↔ D.IncidentWithPoleCell P v",
+      "statement_sha256": "07b2a80282b123aa569914299502e2aed5238ced8b0d941ae55c0527118f58ed",
+      "statement_typed": "∀ (n : ℕ), 3 ≤ n → ∀ (A : GeneralizedTwistedDrawings.RayDrawing n), ∃ (D : GeneralizedTwistedDrawings.PolarGTDrawing n), D.θ = A.θ ∧ D.r = A.r ∧ (∀ (i j : Fin n) (h : i < j), ∃ (φ : (↑unitInterval : Type) ≃ₜ (↑(Set.Icc (A.θ j) (A.θ i + 2 * Real.pi)) : Type)), StrictMono (⇑φ : (↑unitInterval : Type) → (↑(Set.Icc (A.θ j) (A.θ i + 2 * Real.pi)) : Type)) ∧ ∀ (t : (↑unitInterval : Type)), A.arc i j h t = ((Circle.exp : ℝ → Circle) (↑((φ : (↑unitInterval : Type) → (↑(Set.Icc (A.θ j) (A.θ i + 2 * Real.pi)) : Type)) t) : ℝ), D.edgeR i j h (↑((φ : (↑unitInterval : Type) → (↑(Set.Icc (A.θ j) (A.θ i + 2 * Real.pi)) : Type)) t) : ℝ))) ∧ (∀ (e f : Sym2 (Fin n)), D.edgesCross e f ↔ A.crosses e f) ∧ ∀ (P : GeneralizedTwistedDrawings.Pole) (v : Fin n), A.boundary P v ↔ D.IncidentWithPoleCell P v"
+    },
+    {
+      "name": "GeneralizedTwistedDrawings.six_vertex_normalized_tables_witness",
+      "statement": "∃ (tables : Finset (Finset (Sym2 (Sym2 (Fin 6))))), tables.card = 132 ∧ (∀ (X : Finset (Sym2 (Sym2 (Fin 6)))), X ∈ tables ↔ GeneralizedTwistedDrawings.IsNormalizedLocallyTwisted6 X) ∧ ∀ X ∈ tables, ∃ (E : Finset (Sym2 (Fin 6))) (cyc : Fin 6 ≃ Fin 6), GeneralizedTwistedDrawings.IsSimpleEdgeSet E ∧ GeneralizedTwistedDrawings.IsHamiltonianCycle E cyc ∧ E.card = 9 ∧ ∀ e₁ ∈ E, ∀ e₂ ∈ E, s(e₁, e₂) ∉ X",
+      "statement_sha256": "6cfb1d6a140de9346601049adcbe586c06042c806e82e5e7f01c70c9da84a6f0"
+    },
+    {
+      "name": "GeneralizedTwistedDrawings.t5_rotations_canonical",
+      "statement": "∃ (R : Fin 5 → List (Fin 5)),\n  R 0 = [1, 2, 3, 4] ∧\n    R 1 = [0, 2, 3, 4] ∧\n      R 2 = [0, 3, 4, 1] ∧\n        R 3 = [0, 4, 2, 1] ∧\n          R 4 = [0, 3, 2, 1] ∧\n            GeneralizedTwistedDrawings.IsConsistentT5Rotation (fun (x : Fin 5) => true) R ∧\n              (GeneralizedTwistedDrawings.IsConsistentT5Rotation (fun (x : Fin 5) => false) fun (v : Fin 5) => (R v).reverse) ∧\n                ∀ (signs : Fin 5 → Bool) (rot : Fin 5 → List (Fin 5)),\n                  GeneralizedTwistedDrawings.IsConsistentT5Rotation signs rot →\n                    ((∀ (u : Fin 5), signs u = false) ∨ ∀ (u : Fin 5), signs u = true) ∧\n                      ∀ (v : Fin 5),\n                        ∃ (k : Fin 4),\n                          have L := if signs v = true then R v else (R v).reverse;\n                          rot v = List.drop (↑k) L ++ List.take (↑k) L",
+      "statement_sha256": "bcebc318686905810e70ce66d390c61ee4240da8eaf6930ad17c59351491e3a2",
+      "statement_typed": "∃ (R : Fin 5 → List (Fin 5)),\n  R 0 = [1, 2, 3, 4] ∧\n    R 1 = [0, 2, 3, 4] ∧\n      R 2 = [0, 3, 4, 1] ∧\n        R 3 = [0, 4, 2, 1] ∧\n          R 4 = [0, 3, 2, 1] ∧\n            GeneralizedTwistedDrawings.IsConsistentT5Rotation (fun (x : Fin 5) => true) R ∧\n              (GeneralizedTwistedDrawings.IsConsistentT5Rotation (fun (x : Fin 5) => false) fun (v : Fin 5) => (R v).reverse) ∧\n                ∀ (signs : Fin 5 → Bool) (rot : Fin 5 → List (Fin 5)),\n                  GeneralizedTwistedDrawings.IsConsistentT5Rotation signs rot →\n                    ((∀ (u : Fin 5), signs u = false) ∨ ∀ (u : Fin 5), signs u = true) ∧\n                      ∀ (v : Fin 5),\n                        ∃ (k : Fin 4),\n                          have L := if signs v = true then R v else (R v).reverse;\n                          rot v = List.drop (↑k : ℕ) L ++ List.take (↑k : ℕ) L"
+    },
+    {
+      "name": "GeneralizedTwistedDrawings.t5_rotations_unique_and_cut_rows",
+      "statement": "(∀ (signs : Fin 5 → Bool) (rot : Fin 5 → List (Fin 5)), GeneralizedTwistedDrawings.IsConsistentT5Rotation signs rot → (∀ (u : Fin 5), signs u = false) ∨ ∀ (u : Fin 5), signs u = true) ∧ (∃ (rot : Fin 5 → List (Fin 5)), GeneralizedTwistedDrawings.IsConsistentT5Rotation (fun (x : Fin 5) => false) rot) ∧ (∃ (rot : Fin 5 → List (Fin 5)), GeneralizedTwistedDrawings.IsConsistentT5Rotation (fun (x : Fin 5) => true) rot) ∧ ∃ (rows : Finset (Fin 5 × List (Fin 5))), rows.card = 12 ∧ (∀ (vp : Fin 5 × List (Fin 5)), vp ∈ rows ↔ GeneralizedTwistedDrawings.IsT5SurvivingCut vp.1 vp.2) ∧ ∀ (v a b c d : Fin 5), (v, [a, b, c, d]) ∈ rows → (GeneralizedTwistedDrawings.standardT5Crosses s(v, a) s(b, d) ↔ GeneralizedTwistedDrawings.standardT5Crosses s(v, a) s(c, d)) ∧ ((GeneralizedTwistedDrawings.standardT5Crosses s(v, a) s(b, c) ↔ GeneralizedTwistedDrawings.standardT5Crosses s(v, b) s(c, d)) → (GeneralizedTwistedDrawings.standardT5Crosses s(v, a) s(b, d) ↔ GeneralizedTwistedDrawings.standardT5Crosses s(v, a) s(b, c))) ∧ ((GeneralizedTwistedDrawings.standardT5Crosses s(v, a) s(b, c) ↔ GeneralizedTwistedDrawings.standardT5Crosses s(v, b) s(c, d)) → GeneralizedTwistedDrawings.standardT5Crosses s(a, d) s(b, c)) ∧ (¬(GeneralizedTwistedDrawings.standardT5Crosses s(v, a) s(b, c) ↔ GeneralizedTwistedDrawings.standardT5Crosses s(v, b) s(c, d)) → GeneralizedTwistedDrawings.standardT5Crosses s(a, b) s(c, d))",
+      "statement_sha256": "9ab13f375da144566c776066ab36642716c9808f34c44462802eba1c900b9d91"
+    }
+  ]
+}

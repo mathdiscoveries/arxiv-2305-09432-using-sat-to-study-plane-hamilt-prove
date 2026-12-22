@@ -1,0 +1,362 @@
+/-
+Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Tyler B. Hughes
+-/
+module
+
+public import GeneralizedTwistedDrawings
+
+#check @GeneralizedTwistedDrawings.PolarGTDrawing.aboveParity_false_of_isPoleTriangularFace_origin
+#print axioms GeneralizedTwistedDrawings.PolarGTDrawing.aboveParity_false_of_isPoleTriangularFace_origin
+
+#check @GeneralizedTwistedDrawings.PolarGTDrawing.aboveParity_flip_along_crossing_edge
+#print axioms GeneralizedTwistedDrawings.PolarGTDrawing.aboveParity_flip_along_crossing_edge
+
+#check @GeneralizedTwistedDrawings.PolarGTDrawing.aboveParity_flip_vertical
+#print axioms GeneralizedTwistedDrawings.PolarGTDrawing.aboveParity_flip_vertical
+
+#check @GeneralizedTwistedDrawings.PolarGTDrawing.adj_edgeR_ne_same_lift
+#print axioms GeneralizedTwistedDrawings.PolarGTDrawing.adj_edgeR_ne_same_lift
+
+#check @GeneralizedTwistedDrawings.PolarGTDrawing.cut_laws_of_ccw_shift
+#print axioms GeneralizedTwistedDrawings.PolarGTDrawing.cut_laws_of_ccw_shift
+
+#check @GeneralizedTwistedDrawings.PolarGTDrawing.deleteVertex_incidentWithPoleCell_origin
+#print axioms GeneralizedTwistedDrawings.PolarGTDrawing.deleteVertex_incidentWithPoleCell_origin
+
+#check @GeneralizedTwistedDrawings.PolarGTDrawing.edge_noncrossing_triangle_aboveParity
+#print axioms GeneralizedTwistedDrawings.PolarGTDrawing.edge_noncrossing_triangle_aboveParity
+
+#check @GeneralizedTwistedDrawings.PolarGTDrawing.eulerian_aboveParity_locally_const_at
+#print axioms GeneralizedTwistedDrawings.PolarGTDrawing.eulerian_aboveParity_locally_const_at
+
+#check @GeneralizedTwistedDrawings.PolarGTDrawing.eulerian_aboveParity_path_const
+#print axioms GeneralizedTwistedDrawings.PolarGTDrawing.eulerian_aboveParity_path_const
+
+#check @GeneralizedTwistedDrawings.PolarGTDrawing.exists_box_avoiding_edgeSet
+#print axioms GeneralizedTwistedDrawings.PolarGTDrawing.exists_box_avoiding_edgeSet
+
+#check @GeneralizedTwistedDrawings.PolarGTDrawing.exists_inPoleRegion_origin
+#print axioms GeneralizedTwistedDrawings.PolarGTDrawing.exists_inPoleRegion_origin
+
+#check @GeneralizedTwistedDrawings.PolarGTDrawing.exists_incidentWithPoleCell
+#print axioms GeneralizedTwistedDrawings.PolarGTDrawing.exists_incidentWithPoleCell
+
+#check @GeneralizedTwistedDrawings.PolarGTDrawing.exists_lowerEnvVertex
+#print axioms GeneralizedTwistedDrawings.PolarGTDrawing.exists_lowerEnvVertex
+
+#check @GeneralizedTwistedDrawings.PolarGTDrawing.exists_vertex_box
+#print axioms GeneralizedTwistedDrawings.PolarGTDrawing.exists_vertex_box
+
+#check @GeneralizedTwistedDrawings.PolarGTDrawing.four_distinct_exact_one_crossing
+#print axioms GeneralizedTwistedDrawings.PolarGTDrawing.four_distinct_exact_one_crossing
+
+#check @GeneralizedTwistedDrawings.PolarGTDrawing.four_vertex_class
+#print axioms GeneralizedTwistedDrawings.PolarGTDrawing.four_vertex_class
+
+#check @GeneralizedTwistedDrawings.PolarGTDrawing.incidentWithPoleCell_origin_of_lowerEnv
+#print axioms GeneralizedTwistedDrawings.PolarGTDrawing.incidentWithPoleCell_origin_of_lowerEnv
+
+#check @GeneralizedTwistedDrawings.PolarGTDrawing.invert_incidentWithPoleCell_origin
+#print axioms GeneralizedTwistedDrawings.PolarGTDrawing.invert_incidentWithPoleCell_origin
+
+#check @GeneralizedTwistedDrawings.PolarGTDrawing.invert_isPoleTriangularFace_origin
+#print axioms GeneralizedTwistedDrawings.PolarGTDrawing.invert_isPoleTriangularFace_origin
+
+#check @GeneralizedTwistedDrawings.PolarGTDrawing.invert_radAt
+#print axioms GeneralizedTwistedDrawings.PolarGTDrawing.invert_radAt
+
+#check @GeneralizedTwistedDrawings.PolarGTDrawing.invert_sameCrossings
+#print axioms GeneralizedTwistedDrawings.PolarGTDrawing.invert_sameCrossings
+
+#check @GeneralizedTwistedDrawings.PolarGTDrawing.isPoleTriangularFace_origin_of_aboveParity
+#print axioms GeneralizedTwistedDrawings.PolarGTDrawing.isPoleTriangularFace_origin_of_aboveParity
+
+#check @GeneralizedTwistedDrawings.PolarGTDrawing.locallyTwisted5
+#print axioms GeneralizedTwistedDrawings.PolarGTDrawing.locallyTwisted5
+
+#check @GeneralizedTwistedDrawings.PolarGTDrawing.no_forbidden_five_false
+#print axioms GeneralizedTwistedDrawings.PolarGTDrawing.no_forbidden_five_false
+
+#check @GeneralizedTwistedDrawings.PolarGTDrawing.no_forbidden_five_true
+#print axioms GeneralizedTwistedDrawings.PolarGTDrawing.no_forbidden_five_true
+
+#check @GeneralizedTwistedDrawings.PolarGTDrawing.onEdge_iff_wrap
+#print axioms GeneralizedTwistedDrawings.PolarGTDrawing.onEdge_iff_wrap
+
+#check @GeneralizedTwistedDrawings.PolarGTDrawing.onVertex_iff_wrap
+#print axioms GeneralizedTwistedDrawings.PolarGTDrawing.onVertex_iff_wrap
+
+#check @GeneralizedTwistedDrawings.PolarGTDrawing.plane_edges_le
+#print axioms GeneralizedTwistedDrawings.PolarGTDrawing.plane_edges_le
+
+#check @GeneralizedTwistedDrawings.PolarGTDrawing.polar_cut_is_valid_neighbor_cut
+#print axioms GeneralizedTwistedDrawings.PolarGTDrawing.polar_cut_is_valid_neighbor_cut
+
+#check @GeneralizedTwistedDrawings.PolarGTDrawing.polar_cut_is_valid_neighbor_cut_origin
+#print axioms GeneralizedTwistedDrawings.PolarGTDrawing.polar_cut_is_valid_neighbor_cut_origin
+
+#check @GeneralizedTwistedDrawings.PolarGTDrawing.triOrient_eq_false_iff
+#print axioms GeneralizedTwistedDrawings.PolarGTDrawing.triOrient_eq_false_iff
+
+#check @GeneralizedTwistedDrawings.PolarGTDrawing.triOrient_eq_true_iff
+#print axioms GeneralizedTwistedDrawings.PolarGTDrawing.triOrient_eq_true_iff
+
+#check @GeneralizedTwistedDrawings.PolarGTDrawing.triOrient_invert
+#print axioms GeneralizedTwistedDrawings.PolarGTDrawing.triOrient_invert
+
+#check @GeneralizedTwistedDrawings.PolarGTDrawing.triangle_aboveParity_at_vertex
+#print axioms GeneralizedTwistedDrawings.PolarGTDrawing.triangle_aboveParity_at_vertex
+
+#check @GeneralizedTwistedDrawings.PolarGTDrawing.triangle_aboveParity_opp_across_crossing
+#print axioms GeneralizedTwistedDrawings.PolarGTDrawing.triangle_aboveParity_opp_across_crossing
+
+#check @GeneralizedTwistedDrawings.PolarGTDrawing.triangle_aboveParity_opp_ordered
+#print axioms GeneralizedTwistedDrawings.PolarGTDrawing.triangle_aboveParity_opp_ordered
+
+#check @GeneralizedTwistedDrawings.PolarGTDrawing.triangle_aboveParity_pole
+#print axioms GeneralizedTwistedDrawings.PolarGTDrawing.triangle_aboveParity_pole
+
+#check @GeneralizedTwistedDrawings.PolarGTDrawing.triangle_eulerian_and_poles_unordered
+#print axioms GeneralizedTwistedDrawings.PolarGTDrawing.triangle_eulerian_and_poles_unordered
+
+#check @GeneralizedTwistedDrawings.PolarGTDrawing.triangle_order_false
+#print axioms GeneralizedTwistedDrawings.PolarGTDrawing.triangle_order_false
+
+#check @GeneralizedTwistedDrawings.PolarGTDrawing.triangle_order_true
+#print axioms GeneralizedTwistedDrawings.PolarGTDrawing.triangle_order_true
+
+#check @GeneralizedTwistedDrawings.PolarGTDrawing.triangle_separates_poles
+#print axioms GeneralizedTwistedDrawings.PolarGTDrawing.triangle_separates_poles
+
+#check @GeneralizedTwistedDrawings.PolarGTDrawing.triangle_side_infinity_path
+#print axioms GeneralizedTwistedDrawings.PolarGTDrawing.triangle_side_infinity_path
+
+#check @GeneralizedTwistedDrawings.PolarGTDrawing.triangle_side_origin_path
+#print axioms GeneralizedTwistedDrawings.PolarGTDrawing.triangle_side_origin_path
+
+#check @GeneralizedTwistedDrawings.PolarGTDrawing.triangle_side_paths_unordered
+#print axioms GeneralizedTwistedDrawings.PolarGTDrawing.triangle_side_paths_unordered
+
+#check @GeneralizedTwistedDrawings.PolarGTDrawing.vertex_not_on_triangle
+#print axioms GeneralizedTwistedDrawings.PolarGTDrawing.vertex_not_on_triangle
+
+#check @GeneralizedTwistedDrawings.concatPath_continuousOn
+#print axioms GeneralizedTwistedDrawings.concatPath_continuousOn
+
+#check @GeneralizedTwistedDrawings.concatPath_forall
+#print axioms GeneralizedTwistedDrawings.concatPath_forall
+
+#check @GeneralizedTwistedDrawings.concatPath_one
+#print axioms GeneralizedTwistedDrawings.concatPath_one
+
+#check @GeneralizedTwistedDrawings.concatPath_zero
+#print axioms GeneralizedTwistedDrawings.concatPath_zero
+
+#check @GeneralizedTwistedDrawings.exists_eq_of_sign_change
+#print axioms GeneralizedTwistedDrawings.exists_eq_of_sign_change
+
+#check @GeneralizedTwistedDrawings.exists_pos_le_all
+#print axioms GeneralizedTwistedDrawings.exists_pos_le_all
+
+#check @GeneralizedTwistedDrawings.five_vertex_corollary
+#print axioms GeneralizedTwistedDrawings.five_vertex_corollary
+
+#check @GeneralizedTwistedDrawings.five_vertex_corollary_five_and_six
+#print axioms GeneralizedTwistedDrawings.five_vertex_corollary_five_and_six
+
+#check @GeneralizedTwistedDrawings.generalized_twisted_max_plane_edges
+#print axioms GeneralizedTwistedDrawings.generalized_twisted_max_plane_edges
+
+#check @GeneralizedTwistedDrawings.generalized_twisted_pole_triangulation
+#print axioms GeneralizedTwistedDrawings.generalized_twisted_pole_triangulation
+
+#check @GeneralizedTwistedDrawings.generalized_twisted_pole_triangulation_origin
+#print axioms GeneralizedTwistedDrawings.generalized_twisted_pole_triangulation_origin
+
+#check @GeneralizedTwistedDrawings.insert_vertex_in_triangulation
+#print axioms GeneralizedTwistedDrawings.insert_vertex_in_triangulation
+
+#check @GeneralizedTwistedDrawings.int_eq_of_Ico_eq_add_mul
+#print axioms GeneralizedTwistedDrawings.int_eq_of_Ico_eq_add_mul
+
+#check @GeneralizedTwistedDrawings.locally_const_Icc
+#print axioms GeneralizedTwistedDrawings.locally_const_Icc
+
+#check @GeneralizedTwistedDrawings.lt_of_ne_of_lt_Ico
+#print axioms GeneralizedTwistedDrawings.lt_of_ne_of_lt_Ico
+
+#check @GeneralizedTwistedDrawings.lt_of_ne_of_lt_Ioc
+#print axioms GeneralizedTwistedDrawings.lt_of_ne_of_lt_Ioc
+
+#check @GeneralizedTwistedDrawings.lt_of_ne_of_lt_left
+#print axioms GeneralizedTwistedDrawings.lt_of_ne_of_lt_left
+
+#check @GeneralizedTwistedDrawings.lt_of_ne_of_lt_right
+#print axioms GeneralizedTwistedDrawings.lt_of_ne_of_lt_right
+
+#check @GeneralizedTwistedDrawings.no_crossing_same_side
+#print axioms GeneralizedTwistedDrawings.no_crossing_same_side
+
+#check @GeneralizedTwistedDrawings.polar_gt_structure
+#print axioms GeneralizedTwistedDrawings.polar_gt_structure
+
+#check @GeneralizedTwistedDrawings.pole_vertex_uncrossed_edges_combinatorial
+#print axioms GeneralizedTwistedDrawings.pole_vertex_uncrossed_edges_combinatorial
+
+#check @GeneralizedTwistedDrawings.segPath_continuousOn
+#print axioms GeneralizedTwistedDrawings.segPath_continuousOn
+
+#check @GeneralizedTwistedDrawings.segPath_one
+#print axioms GeneralizedTwistedDrawings.segPath_one
+
+#check @GeneralizedTwistedDrawings.segPath_zero
+#print axioms GeneralizedTwistedDrawings.segPath_zero
+
+#check @GeneralizedTwistedDrawings.six_vertex_normalized_tables_witness
+#print axioms GeneralizedTwistedDrawings.six_vertex_normalized_tables_witness
+
+#check @GeneralizedTwistedDrawings.t5_rotations_canonical
+#print axioms GeneralizedTwistedDrawings.t5_rotations_canonical
+
+#check @GeneralizedTwistedDrawings.t5_rotations_unique_and_cut_rows
+#print axioms GeneralizedTwistedDrawings.t5_rotations_unique_and_cut_rows
+
+#check @GeneralizedTwistedDrawings.triangle_eulerian
+#print axioms GeneralizedTwistedDrawings.triangle_eulerian
+
+#check @GeneralizedTwistedDrawings.wrapAngle_add_int_mul
+#print axioms GeneralizedTwistedDrawings.wrapAngle_add_int_mul
+
+#check @GeneralizedTwistedDrawings.wrapAngle_eq_self
+#print axioms GeneralizedTwistedDrawings.wrapAngle_eq_self
+
+#check @GeneralizedTwistedDrawings.wrapAngle_mem_Ico
+#print axioms GeneralizedTwistedDrawings.wrapAngle_mem_Ico
+
+#check @GeneralizedTwistedDrawings.wrapAngle_sub_int_mul
+#print axioms GeneralizedTwistedDrawings.wrapAngle_sub_int_mul
+
+#check @GeneralizedTwistedDrawings.ray_drawing_polar_input
+#print axioms GeneralizedTwistedDrawings.ray_drawing_polar_input
+
+#check @GeneralizedTwistedDrawings.RayDrawing.access
+#print axioms GeneralizedTwistedDrawings.RayDrawing.access
+
+#check @GeneralizedTwistedDrawings.RayDrawing.anglePos
+#print axioms GeneralizedTwistedDrawings.RayDrawing.anglePos
+
+#check @GeneralizedTwistedDrawings.RayDrawing.boundaryIff
+#print axioms GeneralizedTwistedDrawings.RayDrawing.boundaryIff
+
+#check @GeneralizedTwistedDrawings.RayDrawing.branchCont
+#print axioms GeneralizedTwistedDrawings.RayDrawing.branchCont
+
+#check @GeneralizedTwistedDrawings.RayDrawing.branchEnd
+#print axioms GeneralizedTwistedDrawings.RayDrawing.branchEnd
+
+#check @GeneralizedTwistedDrawings.RayDrawing.branchMem
+#print axioms GeneralizedTwistedDrawings.RayDrawing.branchMem
+
+#check @GeneralizedTwistedDrawings.RayDrawing.canonical
+#print axioms GeneralizedTwistedDrawings.RayDrawing.canonical
+
+#check @GeneralizedTwistedDrawings.RayDrawing.crossIff
+#print axioms GeneralizedTwistedDrawings.RayDrawing.crossIff
+
+#check @GeneralizedTwistedDrawings.RayDrawing.dirInj
+#print axioms GeneralizedTwistedDrawings.RayDrawing.dirInj
+
+#check @GeneralizedTwistedDrawings.RayDrawing.downCont
+#print axioms GeneralizedTwistedDrawings.RayDrawing.downCont
+
+#check @GeneralizedTwistedDrawings.RayDrawing.edgeIff
+#print axioms GeneralizedTwistedDrawings.RayDrawing.edgeIff
+
+#check @GeneralizedTwistedDrawings.RayDrawing.endpoint
+#print axioms GeneralizedTwistedDrawings.RayDrawing.endpoint
+
+#check @GeneralizedTwistedDrawings.RayDrawing.freeIff
+#print axioms GeneralizedTwistedDrawings.RayDrawing.freeIff
+
+#check @GeneralizedTwistedDrawings.RayDrawing.freeOf
+#print axioms GeneralizedTwistedDrawings.RayDrawing.freeOf
+
+#check @GeneralizedTwistedDrawings.RayDrawing.graph
+#print axioms GeneralizedTwistedDrawings.RayDrawing.graph
+
+#check @GeneralizedTwistedDrawings.RayDrawing.icoExp
+#print axioms GeneralizedTwistedDrawings.RayDrawing.icoExp
+
+#check @GeneralizedTwistedDrawings.RayDrawing.inner
+#print axioms GeneralizedTwistedDrawings.RayDrawing.inner
+
+#check @GeneralizedTwistedDrawings.RayDrawing.interior
+#print axioms GeneralizedTwistedDrawings.RayDrawing.interior
+
+#check @GeneralizedTwistedDrawings.RayDrawing.interpolate
+#print axioms GeneralizedTwistedDrawings.RayDrawing.interpolate
+
+#check @GeneralizedTwistedDrawings.RayDrawing.liftAccess
+#print axioms GeneralizedTwistedDrawings.RayDrawing.liftAccess
+
+#check @GeneralizedTwistedDrawings.RayDrawing.localBox
+#print axioms GeneralizedTwistedDrawings.RayDrawing.localBox
+
+#check @GeneralizedTwistedDrawings.RayDrawing.meet
+#print axioms GeneralizedTwistedDrawings.RayDrawing.meet
+
+#check @GeneralizedTwistedDrawings.RayDrawing.mix0
+#print axioms GeneralizedTwistedDrawings.RayDrawing.mix0
+
+#check @GeneralizedTwistedDrawings.RayDrawing.mix1
+#print axioms GeneralizedTwistedDrawings.RayDrawing.mix1
+
+#check @GeneralizedTwistedDrawings.RayDrawing.mixMem
+#print axioms GeneralizedTwistedDrawings.RayDrawing.mixMem
+
+#check @GeneralizedTwistedDrawings.RayDrawing.onCanon
+#print axioms GeneralizedTwistedDrawings.RayDrawing.onCanon
+
+#check @GeneralizedTwistedDrawings.RayDrawing.paramExists
+#print axioms GeneralizedTwistedDrawings.RayDrawing.paramExists
+
+#check @GeneralizedTwistedDrawings.RayDrawing.poleIff
+#print axioms GeneralizedTwistedDrawings.RayDrawing.poleIff
+
+#check @GeneralizedTwistedDrawings.RayDrawing.projectAccess
+#print axioms GeneralizedTwistedDrawings.RayDrawing.projectAccess
+
+#check @GeneralizedTwistedDrawings.RayDrawing.properShift
+#print axioms GeneralizedTwistedDrawings.RayDrawing.properShift
+
+#check @GeneralizedTwistedDrawings.RayDrawing.radCont
+#print axioms GeneralizedTwistedDrawings.RayDrawing.radCont
+
+#check @GeneralizedTwistedDrawings.RayDrawing.regionIff
+#print axioms GeneralizedTwistedDrawings.RayDrawing.regionIff
+
+#check @GeneralizedTwistedDrawings.RayDrawing.reprArc
+#print axioms GeneralizedTwistedDrawings.RayDrawing.reprArc
+
+#check @GeneralizedTwistedDrawings.RayDrawing.sector
+#print axioms GeneralizedTwistedDrawings.RayDrawing.sector
+
+#check @GeneralizedTwistedDrawings.RayDrawing.span
+#print axioms GeneralizedTwistedDrawings.RayDrawing.span
+
+#check @GeneralizedTwistedDrawings.RayDrawing.strict
+#print axioms GeneralizedTwistedDrawings.RayDrawing.strict
+
+#check @GeneralizedTwistedDrawings.RayDrawing.timeLt
+#print axioms GeneralizedTwistedDrawings.RayDrawing.timeLt
+
+#check @GeneralizedTwistedDrawings.RayDrawing.uniqueR
+#print axioms GeneralizedTwistedDrawings.RayDrawing.uniqueR
+
+#check @GeneralizedTwistedDrawings.RayDrawing.vertexIff
+#print axioms GeneralizedTwistedDrawings.RayDrawing.vertexIff
+
+#check @GeneralizedTwistedDrawings.RayDrawing.weight
+#print axioms GeneralizedTwistedDrawings.RayDrawing.weight

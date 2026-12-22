@@ -1,0 +1,74 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "b105d06875a3e3bf629b858c33451f9e13932461c3b0faed1f17c50f514c189b",
+    "lake-manifest.json": "f899076bd03cb72b79210580349ee8f631eb10193b4dc4a649afa786d6d9b82f",
+    "lakefile.toml": "7ca07fd5c3255c263417c8e19416752fed04d94e9dd79257d1cdbfb52c4e02ef",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "e29bc95ec3e534070a5dab8a5ae046eaf698608e433788c0ddf4b267cb494857",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "GeneralizedTwistedDrawings.IsValidNeighborCut",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "GeneralizedTwistedDrawings.PolarGTDrawing.polar_cut_is_valid_neighbor_cut",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "GeneralizedTwistedDrawings.cutDigraphEdge",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "GeneralizedTwistedDrawings.pole_vertex_uncrossed_edges_combinatorial",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      }
+    ],
+    "nonvacuity": {
+      "GeneralizedTwistedDrawings.PolarGTDrawing.polar_cut_is_valid_neighbor_cut": "∃ (n : ℕ) (D : GeneralizedTwistedDrawings.PolarGTDrawing n) (P : GeneralizedTwistedDrawings.Pole) (v : Fin n) (_ : D.IncidentWithPoleCell P v), True",
+      "GeneralizedTwistedDrawings.five_vertex_corollary": "∃ (n : ℕ) (_ : 5 ≤ n) (C : GeneralizedTwistedDrawings.CrossSystem n) (_ : GeneralizedTwistedDrawings.LocallyTwisted5 C) (_ : 7 ≤ n → ∃ (D : GeneralizedTwistedDrawings.PolarGTDrawing n), GeneralizedTwistedDrawings.CrossingsIso D.crossSystem C), True",
+      "GeneralizedTwistedDrawings.five_vertex_corollary_five_and_six": "∃ (n : ℕ) (_ : n = 5 ∨ n = 6) (C : GeneralizedTwistedDrawings.CrossSystem n) (_ : GeneralizedTwistedDrawings.LocallyTwisted5 C), True",
+      "GeneralizedTwistedDrawings.generalized_twisted_max_plane_edges": "∃ (n : ℕ) (_ : 3 ≤ n) (D : GeneralizedTwistedDrawings.PolarGTDrawing n), True",
+      "GeneralizedTwistedDrawings.generalized_twisted_pole_triangulation": "∃ (n : ℕ) (_ : 3 ≤ n) (D : GeneralizedTwistedDrawings.PolarGTDrawing n) (P : GeneralizedTwistedDrawings.Pole), True",
+      "GeneralizedTwistedDrawings.polar_gt_structure": "∃ (n : ℕ) (_ : 3 ≤ n) (D : GeneralizedTwistedDrawings.PolarGTDrawing n), True",
+      "GeneralizedTwistedDrawings.pole_vertex_uncrossed_edges_combinatorial": "∃ (n : ℕ) (_ : 3 ≤ n) (C : GeneralizedTwistedDrawings.CrossSystem n) (_ : GeneralizedTwistedDrawings.LocallyTwisted5 C) (v : Fin n) (ord : Fin (n - 1) ↪ Fin n) (_ : GeneralizedTwistedDrawings.IsValidNeighborCut C v ord), True",
+      "GeneralizedTwistedDrawings.ray_drawing_polar_input": "∃ (n : ℕ) (_ : 3 ≤ n) (A : GeneralizedTwistedDrawings.RayDrawing n), True",
+      "GeneralizedTwistedDrawings.six_vertex_normalized_tables_witness": "True",
+      "GeneralizedTwistedDrawings.t5_rotations_canonical": "True",
+      "GeneralizedTwistedDrawings.t5_rotations_unique_and_cut_rows": "True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "GeneralizedTwistedDrawings.PolarGTDrawing.polar_cut_is_valid_neighbor_cut": "d3e306c80b6a368af74a6af6c442217dd75a76e1a59f78a8d6c8cc049d8fbbb5",
+      "GeneralizedTwistedDrawings.five_vertex_corollary": "eeb3a56c77e7aadc429974cc70f18a1546ca115b2afafa31fbd59cd587a271f3",
+      "GeneralizedTwistedDrawings.five_vertex_corollary_five_and_six": "ef81e37190a5fc5cfd924133a5b28cc716e7d83851f9213d1e754e125c2e3342",
+      "GeneralizedTwistedDrawings.generalized_twisted_max_plane_edges": "18316980f938b88122f2c9b08a885f6a48e02abdc6ae5ba91504d788826b5899",
+      "GeneralizedTwistedDrawings.generalized_twisted_pole_triangulation": "c2217dbb13b95f26bdf38cda6c5be6a419f228e0f37139649b8418e339fafe16",
+      "GeneralizedTwistedDrawings.polar_gt_structure": "4a768557dc4125788066ac29f5352f1289eb13d8de179412f9ebadeff227d51f",
+      "GeneralizedTwistedDrawings.pole_vertex_uncrossed_edges_combinatorial": "e79849506d101be9e1611102b8bcca890427f32888bda3d8d1b2c4290bbb4ae1",
+      "GeneralizedTwistedDrawings.ray_drawing_polar_input": "07b2a80282b123aa569914299502e2aed5238ced8b0d941ae55c0527118f58ed",
+      "GeneralizedTwistedDrawings.six_vertex_normalized_tables_witness": "6cfb1d6a140de9346601049adcbe586c06042c806e82e5e7f01c70c9da84a6f0",
+      "GeneralizedTwistedDrawings.t5_rotations_canonical": "bcebc318686905810e70ce66d390c61ee4240da8eaf6930ad17c59351491e3a2",
+      "GeneralizedTwistedDrawings.t5_rotations_unique_and_cut_rows": "9ab13f375da144566c776066ab36642716c9808f34c44462802eba1c900b9d91"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "GeneralizedTwistedDrawings"
+}

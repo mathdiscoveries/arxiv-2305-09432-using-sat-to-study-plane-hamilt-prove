@@ -1,0 +1,217 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Plane Hamiltonian Subdrawings in Generalized Twisted Drawings"
+  description: "For generalized twisted drawings of K_n with n >= 3, the maximum number of plane edges is 2n - 3. A Hamiltonian polygon triangulation attains the bound. A prescribed uncrossed edge at a pole-cell vertex can lie on the boundary cycle, with the vertex of degree two. This gives the even-order case of the cycle conjecture of Aichholzer et al. The 11 compared Lean 4 statements include the passage from continuous arcs in direction and radius coordinates to polar graphs, preserving crossings and pole-cell incidence. For simple drawings with every five vertices twisted, the existence result is unconditional for n = 5, 6. For n >= 7 it takes polar realizability as a hypothesis supplied for simple drawings by the rotation equivalence and the five-set characterization. The audit counts 11 of 13 claims as exact in Lean. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/arxiv-2305-09432-using-sat-to-study-plane-hamilt-prove"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.CO", "cs.CG"]
+  msc2020: ["05C10", "05C45", "52C10", "68R10"]
+
+sources:
+  - title: "Bergold et al.'s 2n-3 edge conjecture holds for generalized twisted drawings"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/arxiv-2305-09432-using-sat-to-study-plane-hamilt-prove"
+    type: paper
+    location: "https://mathdiscoveries.org/results/arxiv-2305-09432-using-sat-to-study-plane-hamilt-prove"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "Companion research page formalizing all 11 compared theorems (4 core, 7 auxiliary) on plane Hamiltonian subdrawings of size 2n-3 in generalized twisted drawings. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "Using SAT to study plane Hamiltonian substructures in simple drawings"
+    authors:
+      - "Helena Bergold"
+      - "Stefan Felsner"
+      - "Meghana M. Reddy"
+      - "Manfred Scheucher"
+    id: "https://arxiv.org/abs/2305.09432"
+    type: paper
+    location: "arXiv:2305.09432v1 (2023)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Primary open-access originating paper posing Conjecture 1 (plane Hamiltonian subdrawing on 2n-3 edges in every simple drawing of K_n)."
+  - title: "Twisted Ways to Find Plane Structures in Simple Drawings of Complete Graphs"
+    authors:
+      - "Oswin Aichholzer"
+      - "Alfredo García"
+      - "Javier Tejel"
+      - "Birgit Vogtenhuber"
+      - "Alexandra Weinberger"
+    id: "https://arxiv.org/abs/2203.06143"
+    type: paper
+    location: "arXiv:2203.06143v1; Discrete Comput. Geom. (2024), doi:10.1007/s00454-023-00610-0"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Generalized twisted drawings, the odd order cycle theorem, and Conjecture 19 in the preprint, Open Problem 2 in the journal."
+  - title: "Characterizing and Recognizing Twistedness"
+    authors:
+      - "Oswin Aichholzer"
+      - "Alfredo García"
+      - "Javier Tejel"
+      - "Birgit Vogtenhuber"
+      - "Alexandra Weinberger"
+    id: "https://arxiv.org/abs/2508.16178"
+    type: paper
+    location: "arXiv:2508.16178v1 (2025)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "The rotation equivalence on p. 2 and Theorem 1 give the realization with matching crossings for simple drawings when n >= 7."
+  - title: "Empty Triangles in Generalized Twisted Drawings of K_n"
+    authors:
+      - "Alfredo García"
+      - "Javier Tejel"
+      - "Birgit Vogtenhuber"
+      - "Alexandra Weinberger"
+    id: "https://arxiv.org/abs/2208.05819"
+    type: paper
+    location: "arXiv:2208.05819v1 (2022)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Open-access background source on structural properties of generalized twisted drawings (Lemma 1; reproved directly from polar drawing axioms in PolarGeometry.lean)."
+  - title: "Plane Hamiltonian Cycles in Convex Drawings"
+    authors:
+      - "Helena Bergold"
+      - "Stefan Felsner"
+      - "Meghana M. Reddy"
+      - "Joachim Orthaber"
+      - "Manfred Scheucher"
+    id: "https://arxiv.org/abs/2403.12898"
+    type: paper
+    location: "arXiv:2403.12898v2; Discrete Comput. Geom. (2025), doi:10.1007/s00454-025-00752-3"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Related work proving 2n-3-edge plane Hamiltonian subdrawings for convex drawings of K_n; metadata and abstract checked during prior-work screening, full text not read."
+  - title: "Separable Drawings: Extendability and Crossing-Free Hamiltonian Cycles"
+    authors:
+      - "Oswin Aichholzer"
+      - "Joachim Orthaber"
+      - "Birgit Vogtenhuber"
+    id: "https://arxiv.org/abs/2410.09922"
+    type: paper
+    location: "arXiv:2410.09922v2; J. Graph Algorithms Appl. 29(3) (2025), doi:10.7155/jgaa.v29i3.3004"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Related work on crossing-free Hamiltonian cycles in separable drawings; metadata and abstract checked during prior-work screening, full text not read."
+  - title: "Investigating Simple Drawings of K_n using SAT"
+    authors:
+      - "Helena Bergold"
+      - "Manfred Scheucher"
+    id: "https://arxiv.org/abs/2504.02650"
+    type: paper
+    location: "arXiv:2504.02650v1 (2025)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Section 5.1, Theorems 5.2 and 5.6, verifies the generalized twisted cycle statement through order 13 and the strengthened conjecture through order 9 for all simple drawings."
+  - title: "Towards Crossing-Free Hamiltonian Cycles in Simple Drawings of Complete Graphs"
+    authors:
+      - "Oswin Aichholzer"
+      - "Joachim Orthaber"
+      - "Birgit Vogtenhuber"
+    id: "https://arxiv.org/abs/2303.15610"
+    type: paper
+    location: "arXiv:2303.15610v2; Computing in Geometry and Topology 3(2) (2024), doi:10.57717/cgt.v3i2.47"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Related work on crossing-free Hamiltonian cycles in restricted simple drawings and the twisted-drawing nesting convention (Section 2)."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Proved in pure-kernel Lean 4 + Mathlib with standard axioms only (zero
+    sorry in Solution.lean and the GeneralizedTwistedDrawings library, zero
+    native_decide; Challenge.lean intentionally holds 11 Palomar Comparator
+    sorry placeholders). Coverage by this package's Palomar comparison: all 11
+    compared theorems (4 core theorems and 7 supporting auxiliary theorems) in
+    Challenge.lean are proved in Solution.lean and backed by
+    GeneralizedTwistedDrawings/*.lean and GeneralizedTwistedDrawings/Verify.lean
+    across all 118 explicitly listed #print axioms queries. Ten of the eleven
+    compared theorems (including the entire generalized twisted drawing
+    2n - 3 polygon-triangulation theorem, the m <= 2n - 3 optimality upper
+    bound, the ray-to-polar conversion and six structural/combinatorial auxiliary theorems, and the
+    n = 5, 6 five-vertex corollary) have zero external hypotheses; only the
+    n >= 7 branch of five_vertex_corollary is parameterized by the external
+    realization hypothesis hReal (Aichholzer et al.,
+    arXiv:2508.16178v1, Theorem 1 and the rotation equivalence on p. 2). Conjecture 1 of Bergold et al.
+    (arXiv:2305.09432v1) for unrestricted simple drawings of K_n remains open
+    and is outside the scope of this formalization.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine and cloud build VM"
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the repository; automated AI systems carried out mathematical discovery and Lean 4 specification and proof formalization. Independent Palomar Comparator verification of Solution.lean against Challenge.lean will take place as a future step in the Palomar submission pipeline after submission."
+    - method: agent
+      models: []
+      framework: "AI systems (statement-fidelity audit)"
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "remote inference"
+      prompting_notes: "Automated statement-fidelity review mapped all 11 formal Lean 4 theorem statements and all 36 project-local definitions in Challenge.lean against their informal claims, paired with affirmative/negative definition checks and hypothesis-satisfiability witnesses in GeneralizedTwistedDrawings/Sanity.lean."
+  spend_usd: "not tracked"
+  notes: "AI systems produced the proofs, formalization and automated reviews. No human mathematician has yet refereed the proof. Palomar has not yet run its independent comparison."
+
+fidelity:
+  divergences: "None on the 10 unconditional compared declarations; five_vertex_corollary (Core 3b) parameterizes its n >= 7 branch by the external realization hypothesis hReal (arXiv:2508.16178v1, Theorem 1 and the rotation equivalence on p. 2), while leaving n = 5 and n = 6 unconditional."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI systems (automated statement-fidelity assessment)"
+  notes: >-
+    Exposes 11 compared theorem specifications in Challenge.lean (which
+    intentionally holds Palomar Comparator sorry placeholders) proved in
+    Solution.lean and the audited GeneralizedTwistedDrawings library modules
+    listed in GeneralizedTwistedDrawings/Verify.lean (zero sorry in
+    Solution.lean and the audited library, zero native_decide, standard axioms
+    only); comparator.json restricts all 11 compared theorems to the standard
+    axioms. An automated statement-fidelity assessment mapped all 11 formal Lean
+    theorem statements and all 36 project-local definitions against their
+    informal mathematical statements, backed by
+    GeneralizedTwistedDrawings/Sanity.lean. No human mathematician has yet
+    refereed the proof.
+
+alignment:
+  namespace: "GeneralizedTwistedDrawings"
+  theorems:
+    - name: "generalized_twisted_pole_triangulation"
+      informal: "For every n >= 3, every generalized twisted drawing D of K_n in polar ray-monotone representation, and either pole P in {origin, infinity}, there exists a vertex incident with the pole cell of P; every vertex v incident with the pole cell of P has 1 or 2 uncrossed incident edges; and for every uncrossed edge vw at v, there exists a plane polygon-triangulation subdrawing E (2n - 3 edges, Hamiltonian cycle cyc) with deg_E(v) = 2, vw and vx on cyc, and vwx forming a triangular face of E containing P."
+    - name: "generalized_twisted_max_plane_edges"
+      informal: "For every n >= 3 and every generalized twisted drawing D of K_n, every plane edge set E satisfies |E| <= 2n - 3, and there exists a plane polygon-triangulation subdrawing attaining |E| = 2n - 3."
+    - name: "five_vertex_corollary_five_and_six"
+      informal: "For n in {5, 6}, every locally-T_5 simple crossing system C on Fin n admits a crossing-free Hamiltonian subdrawing with 2n - 3 edges."
+    - name: "five_vertex_corollary"
+      informal: "For every n >= 5 and every locally-T_5 crossing system C on Fin n, given for n >= 7 a generalized twisted drawing D weakly isomorphic to C (CrossingsIso D.crossSystem C; supplied for simple drawings by arXiv:2508.16178v1, Theorem 1 together with crossing determination by rotation systems), C admits a crossing-free Hamiltonian subdrawing with 2n - 3 edges."
+    - name: "t5_rotations_unique_and_cut_rows"
+      informal: "On Fin 5 with standard T_5 crossings, precisely the two constant sign choices are consistent, and exactly 12 surviving cut rows satisfying the middle-crossing equality and crossing characterization."
+    - name: "polar_gt_structure"
+      informal: "For every n >= 3 and every PolarGTDrawing D of K_n, each pole cell is incident with at least one vertex, every triangle separates the two poles, every 4-subset has a unique crossing, and D.crossSystem is locally T_5."
+    - name: "pole_vertex_uncrossed_edges_combinatorial"
+      informal: "For every n >= 3, every locally-T_5 crossing system C, and every vertex v with a valid neighbor cut ord, the cut digraph is acyclic, its sinks correspond bijectively to uncrossed edges at v, and v has 1 or 2 uncrossed incident edges."
+    - name: "six_vertex_normalized_tables_witness"
+      informal: "There are exactly 132 normalized locally-T_5 crossing tables on Fin 6, and every one admits a 9-edge crossing-free Hamiltonian subdrawing."
+    - name: "ray_drawing_polar_input"
+      informal: "For n >= 3, a simple ray-monotone drawing in direction and distance coordinates with a common interior ray has a polar representation with unchanged vertex data, increasing homeomorphisms parametrizing the radial graphs, the same crossing pairs and the same pole-cell boundary incidences."
+    - name: "t5_rotations_canonical"
+      informal: "The canonical rotations 1234, 0234, 0341, 0421, 0321 and their simultaneous reversals are consistent. They exhaust the consistent systems up to independent cyclic shifts."
+    - name: "PolarGTDrawing.polar_cut_is_valid_neighbor_cut"
+      informal: "At a vertex incident with the cell of either pole, a polar generalized twisted drawing admits a valid neighbor cut."
+
+acknowledgements: "Built on Lean 4 and Mathlib. Prior work includes Bergold, Felsner, Reddy, and Scheucher (arXiv:2305.09432v1), Bergold, Felsner, Reddy, Orthaber, and Scheucher (arXiv:2403.12898v2), Bergold and Scheucher (arXiv:2504.02650v1), Aichholzer, García, Tejel, Vogtenhuber, and Weinberger (arXiv:2203.06143v1; arXiv:2508.16178v1), García, Tejel, Vogtenhuber, and Weinberger (arXiv:2208.05819v1), and Aichholzer, Orthaber, and Vogtenhuber (arXiv:2303.15610v2; arXiv:2410.09922v2)."

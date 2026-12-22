@@ -1,0 +1,15 @@
+{
+  "roles": {
+    "GeneralizedTwistedDrawings.generalized_twisted_pole_triangulation": "core",
+    "GeneralizedTwistedDrawings.generalized_twisted_max_plane_edges": "core",
+    "GeneralizedTwistedDrawings.five_vertex_corollary_five_and_six": "core",
+    "GeneralizedTwistedDrawings.five_vertex_corollary": "core",
+    "GeneralizedTwistedDrawings.t5_rotations_unique_and_cut_rows": "supporting",
+    "GeneralizedTwistedDrawings.polar_gt_structure": "supporting",
+    "GeneralizedTwistedDrawings.pole_vertex_uncrossed_edges_combinatorial": "supporting",
+    "GeneralizedTwistedDrawings.six_vertex_normalized_tables_witness": "supporting",
+    "GeneralizedTwistedDrawings.ray_drawing_polar_input": "supporting",
+    "GeneralizedTwistedDrawings.t5_rotations_canonical": "supporting",
+    "GeneralizedTwistedDrawings.PolarGTDrawing.polar_cut_is_valid_neighbor_cut": "supporting"
+  }
+}
