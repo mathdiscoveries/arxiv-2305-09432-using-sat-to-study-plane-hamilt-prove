@@ -17,7 +17,7 @@ For every `n ≥ 3` and every generalized twisted drawing `D` of `K_n` (in its p
 
 Conjecture 1 of Bergold et al. (`arXiv:2305.09432v1`) for unrestricted simple drawings of `K_n` remains open and is outside the scope of this formalization.
 
-The fidelity audit counts 11 of 13 claims as exact in Lean, including 4 of 5 main claims. The two remaining entries concern the transfer from five-set crossings to actual rotations and the unconditional corollary for simple drawings. The 11 comparisons include the conditional version of that corollary.
+Lean proves 10 of the 13 claims in full, including 3 of 5 main claims. One more main claim, the five-vertex corollary (`C3b`), is proved given, for `n ≥ 7`, a generalized twisted drawing with the same crossing pairs, which the unrefereed preprint arXiv:2508.16178v1 supplies for simple drawings. The two remaining entries concern the transfer from five-set crossings to actual rotations and the unconditional corollary for simple drawings. The 11 comparisons include the conditional version of that corollary.
 
 ## Compared Theorems (`Challenge.lean` vs. `Solution.lean`)
 
