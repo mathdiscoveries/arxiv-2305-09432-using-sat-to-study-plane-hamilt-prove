@@ -1,0 +1,22 @@
+# Programs of the paper
+
+These are the programs of the paper, with the files they read and write. The Lean proofs are in the folder above.
+
+| Program | What it does | Named in | Time |
+| --- | --- | --- | --- |
+| `paper/compute.py` | Hermetic finite checks for the generalized twisted drawings paper. | Sections 1, 4, 5, 8, 9, 10 | 1 s |
+| `paper/figures/make_figures.py` | Standalone figure script for the generalized twisted drawings paper. | not named in the text | 22 s |
+
+## How to run
+
+Go to the folder of a program and start it there with `python3`. The programs with a time were run so, in a fresh copy without their recorded output. They ended without an error and gave the recorded text files again byte for byte. Pictures were not compared: they, their file sizes and their checksums depend on the drawing library.
+They need Python 3 and matplotlib.
+
+These files belong to the edition 2026-12-24-v5 of the paper.
+
+## Checksums
+
+`SHA256SUMS` lists every file here; check with `shasum -a 256 -c SHA256SUMS`. These files are copies that differ from the originals the paper was built with:
+
+- `numbers.json`: the name of the file format is neutral and notes of the build are left out. SHA-256 of the original: `f1440a3b298184c6c3607d6046f8297f9992e9bc95536de1854324b37a3e94f8`; of this copy: `075c3c8f30be96c1af3874e9e71efcb488f8fbfbda7369d2a446cff7c3b961e2`.
+- `ouropen_emit.py`: internal names in comments and messages are neutral, and the output always goes beside the script. SHA-256 of the original: `f5a947a8a647e84e2a21dee47c8337de977d36fbbb3e87255c241f7c8753f99d`; of this copy: `941c61859267edf4387ad4a1dba83687dce4241a965b7f071ce4a191ed51f254`.

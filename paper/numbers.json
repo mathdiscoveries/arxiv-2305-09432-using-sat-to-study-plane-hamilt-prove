@@ -1,0 +1,369 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "t5_consistent_are_constant",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "t5_rotation_unique_per_orientation",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "t5_reversal_pair",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "t5_no_cut_at_middle_label",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cut_row_0_1234_RRRRN",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cut_row_0_3214_LRRRS",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cut_row_0_4123_LLLRS",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cut_row_0_4321_LLLLN",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cut_row_1_0432_RRRLS",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cut_row_1_2340_RLLLS",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cut_row_3_2104_RLLLS",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cut_row_3_4012_RRRLS",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cut_row_4_0123_LLLLN",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cut_row_4_0321_LLLRS",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cut_row_4_1230_LRRRS",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cut_row_4_3210_RRRRN",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "law_no_directed_triangle",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "six_orderings",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "six_all_witnessed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "geo_polar_drawings",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "box1_square_path_witness",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {
+    "t5_cut_table": "0 & \\texttt{1234} & \\texttt{RRRR} & N \\\\\n0 & \\texttt{3214} & \\texttt{LRRR} & S \\\\\n0 & \\texttt{4123} & \\texttt{LLLR} & S \\\\\n0 & \\texttt{4321} & \\texttt{LLLL} & N \\\\\n1 & \\texttt{0432} & \\texttt{RRRL} & S \\\\\n1 & \\texttt{2340} & \\texttt{RLLL} & S \\\\\n3 & \\texttt{2104} & \\texttt{RLLL} & S \\\\\n3 & \\texttt{4012} & \\texttt{RRRL} & S \\\\\n4 & \\texttt{0123} & \\texttt{LLLL} & N \\\\\n4 & \\texttt{0321} & \\texttt{LLLR} & S \\\\\n4 & \\texttt{1230} & \\texttt{LRRR} & S \\\\\n4 & \\texttt{3210} & \\texttt{RRRR} & N \\\\",
+    "t5_rotations": "\\texttt{1432},\\quad \\texttt{0432},\\quad \\texttt{0143},\\quad \\texttt{0124},\\quad \\texttt{0123}"
+  },
+  "values": {
+    "box1_max_n": {
+      "auxiliary": false,
+      "key": "box1_max_n",
+      "note": "largest n tested by Box 1",
+      "ratio": null,
+      "raw": "31",
+      "tex": "31",
+      "word": "thirty-one"
+    },
+    "cut_words": {
+      "auxiliary": false,
+      "key": "cut_words",
+      "note": "distinct surviving words",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "geo_max": {
+      "auxiliary": false,
+      "key": "geo_max",
+      "note": "largest order of the polar check",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "geo_min": {
+      "auxiliary": false,
+      "key": "geo_min",
+      "note": "smallest order of the polar check",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "hero_crossings": {
+      "auxiliary": false,
+      "key": "hero_crossings",
+      "note": "crossings of T_7",
+      "ratio": null,
+      "raw": "35",
+      "tex": "35",
+      "word": "thirty-five"
+    },
+    "hero_edges": {
+      "auxiliary": false,
+      "key": "hero_edges",
+      "note": "edges of K_7",
+      "ratio": null,
+      "raw": "21",
+      "tex": "21",
+      "word": "twenty-one"
+    },
+    "hero_n": {
+      "auxiliary": false,
+      "key": "hero_n",
+      "note": "order of the K_7 example in Section 9, drawn in panel (a) of the graphical abstract",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "hero_plane": {
+      "auxiliary": false,
+      "key": "hero_plane",
+      "note": "2n-3 at n = 7",
+      "ratio": null,
+      "raw": "11",
+      "tex": "11",
+      "word": "eleven"
+    },
+    "law_assignments": {
+      "auxiliary": false,
+      "key": "law_assignments",
+      "note": "L/R assignments",
+      "ratio": null,
+      "raw": "64",
+      "tex": "64",
+      "word": "sixty-four"
+    },
+    "law_local": {
+      "auxiliary": false,
+      "key": "law_local",
+      "note": "assignments allowed by the table",
+      "ratio": null,
+      "raw": "22",
+      "tex": "22",
+      "word": "twenty-two"
+    },
+    "law_pairs": {
+      "auxiliary": false,
+      "key": "law_pairs",
+      "note": "nonconsecutive pairs among five",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "law_realized": {
+      "auxiliary": false,
+      "key": "law_realized",
+      "note": "assignments giving T_5",
+      "ratio": null,
+      "raw": "20",
+      "tex": "20",
+      "word": "twenty"
+    },
+    "six_cycles": {
+      "auxiliary": false,
+      "key": "six_cycles",
+      "note": "Hamiltonian cycles from 0 up to reversal",
+      "ratio": null,
+      "raw": "60",
+      "tex": "60",
+      "word": "sixty"
+    },
+    "six_extra_triples": {
+      "auxiliary": false,
+      "key": "six_extra_triples",
+      "note": "three-edge subsets of the outside edges",
+      "ratio": null,
+      "raw": "84",
+      "tex": "84",
+      "word": "eighty-four"
+    },
+    "six_five_sets": {
+      "auxiliary": false,
+      "key": "six_five_sets",
+      "note": "five-sets besides the normalized one",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "six_orderings": {
+      "auxiliary": false,
+      "key": "six_orderings",
+      "note": "orderings up to reversal",
+      "ratio": null,
+      "raw": "60",
+      "tex": "60",
+      "word": "sixty"
+    },
+    "six_outside_edges": {
+      "auxiliary": false,
+      "key": "six_outside_edges",
+      "note": "edges off a 6-cycle",
+      "ratio": null,
+      "raw": "9",
+      "tex": "9",
+      "word": "nine"
+    },
+    "six_tables": {
+      "auxiliary": false,
+      "key": "six_tables",
+      "note": "normalized six-vertex tables",
+      "ratio": null,
+      "raw": "132",
+      "tex": "132",
+      "word": "one hundred thirty-two"
+    },
+    "six_target_edges": {
+      "auxiliary": false,
+      "key": "six_target_edges",
+      "note": "2n-3 at n = 6",
+      "ratio": null,
+      "raw": "9",
+      "tex": "9",
+      "word": "nine"
+    },
+    "six_witnessed": {
+      "auxiliary": false,
+      "key": "six_witnessed",
+      "note": "tables with a witness",
+      "ratio": null,
+      "raw": "132",
+      "tex": "132",
+      "word": "one hundred thirty-two"
+    },
+    "t5_consistent": {
+      "auxiliary": false,
+      "key": "t5_consistent",
+      "note": "consistent assignments",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "t5_cut_candidates": {
+      "auxiliary": false,
+      "key": "t5_cut_candidates",
+      "note": "cyclic shifts of both orientations at five vertices",
+      "ratio": null,
+      "raw": "40",
+      "tex": "40",
+      "word": "forty"
+    },
+    "t5_cut_centers": {
+      "auxiliary": false,
+      "key": "t5_cut_centers",
+      "note": "labels with a cut",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "t5_cut_rows": {
+      "auxiliary": false,
+      "key": "t5_cut_rows",
+      "note": "surviving linear cuts",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "t5_cut_rows_n": {
+      "auxiliary": false,
+      "key": "t5_cut_rows_n",
+      "note": "rows with crossing N",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "t5_cut_rows_s": {
+      "auxiliary": false,
+      "key": "t5_cut_rows_s",
+      "note": "rows with crossing S",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "t5_four_sets": {
+      "auxiliary": false,
+      "key": "t5_four_sets",
+      "note": "four-sets of T_5",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "t5_sign_vectors": {
+      "auxiliary": false,
+      "key": "t5_sign_vectors",
+      "note": "rim orientation assignments",
+      "ratio": null,
+      "raw": "32",
+      "tex": "32",
+      "word": "thirty-two"
+    }
+  }
+}
