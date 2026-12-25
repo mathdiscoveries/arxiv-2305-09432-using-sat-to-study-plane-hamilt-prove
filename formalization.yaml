@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "Plane Hamiltonian Subdrawings in Generalized Twisted Drawings"
-  description: "For generalized twisted drawings of K_n with n >= 3, the maximum number of plane edges is 2n - 3. A Hamiltonian polygon triangulation attains the bound. A prescribed uncrossed edge at a pole-cell vertex can lie on the boundary cycle, with the vertex of degree two. This gives the even-order case of the cycle conjecture of Aichholzer et al. The 11 compared Lean 4 statements include the passage from continuous arcs in direction and radius coordinates to polar graphs, preserving crossings and pole-cell incidence. For simple drawings with every five vertices twisted, the existence result is unconditional for n = 5, 6. For n >= 7 it takes polar realizability as a hypothesis supplied for simple drawings by the rotation equivalence and the five-set characterization. Lean proves 10 of 13 claims in full and one more given, for n >= 7, a generalized twisted drawing with the same crossing pairs (arXiv:2508.16178v1, unrefereed). Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/arxiv-2305-09432-using-sat-to-study-plane-hamilt-prove"
+  description: "For generalized twisted drawings of K_n with n >= 3, the maximum number of plane edges is 2n - 3. A Hamiltonian polygon triangulation attains the bound. A prescribed uncrossed edge at a pole-cell vertex can lie on the boundary cycle, with the vertex of degree two. This gives the even-order case of the cycle conjecture of Aichholzer et al. The 11 compared Lean 4 statements include the passage from continuous arcs in direction and radius coordinates to polar graphs, preserving crossings and pole-cell incidence. For simple drawings with every five vertices twisted, the existence result is unconditional for n = 5, 6. For n >= 7 it takes polar realizability as a hypothesis supplied for simple drawings by the rotation equivalence and the five-set characterization. Lean proves 10 of 13 claims in full and one more given, for n >= 7, a generalized twisted drawing with the same crossing pairs (for simple drawings see arXiv:2508.16178v1, published in GD 2025). Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/arxiv-2305-09432-using-sat-to-study-plane-hamilt-prove"
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -12,7 +12,7 @@ project:
 
 classification:
   arxiv: ["math.CO", "cs.CG"]
-  msc2020: ["05C10", "05C45", "52C10", "68R10"]
+  msc2020: ["05C10", "05C62", "05C45", "68R10"]
 
 sources:
   - title: "Bergold et al.'s 2n-3 edge conjecture holds for generalized twisted drawings"
@@ -58,7 +58,7 @@ sources:
       - "Alexandra Weinberger"
     id: "https://arxiv.org/abs/2508.16178"
     type: paper
-    location: "arXiv:2508.16178v1 (2025)"
+    location: "arXiv:2508.16178v1; GD 2025, LIPIcs 357, 25:1-25:17, doi:10.4230/LIPIcs.GD.2025.25"
     relationship: background
     author_endorsement: not-contacted
     note: "The rotation equivalence on p. 2 and Theorem 1 give the realization with matching crossings for simple drawings when n >= 7."
@@ -83,10 +83,10 @@ sources:
       - "Manfred Scheucher"
     id: "https://arxiv.org/abs/2403.12898"
     type: paper
-    location: "arXiv:2403.12898v2; Discrete Comput. Geom. (2025), doi:10.1007/s00454-025-00752-3"
+    location: "arXiv:2403.12898v2; Discrete Comput. Geom. 76 (2026), 670-697, doi:10.1007/s00454-025-00752-3"
     relationship: background
     author_endorsement: not-contacted
-    note: "Related work proving 2n-3-edge plane Hamiltonian subdrawings for convex drawings of K_n; metadata and abstract checked during prior-work screening, full text not read."
+    note: "Related work proving 2n-3-edge plane Hamiltonian subdrawings for convex drawings of K_n; abstract and introduction read in arXiv v2."
   - title: "Separable Drawings: Extendability and Crossing-Free Hamiltonian Cycles"
     authors:
       - "Oswin Aichholzer"
@@ -94,10 +94,10 @@ sources:
       - "Birgit Vogtenhuber"
     id: "https://arxiv.org/abs/2410.09922"
     type: paper
-    location: "arXiv:2410.09922v2; J. Graph Algorithms Appl. 29(3) (2025), doi:10.7155/jgaa.v29i3.3004"
+    location: "arXiv:2410.09922v2; J. Graph Algorithms Appl. 29(3) (2026), 79-109, doi:10.7155/jgaa.v29i3.3004"
     relationship: background
     author_endorsement: not-contacted
-    note: "Related work on crossing-free Hamiltonian cycles in separable drawings; metadata and abstract checked during prior-work screening, full text not read."
+    note: "Related work on crossing-free Hamiltonian cycles in separable drawings; Theorem 10 proves the 2n-3 statement for them, and the twisted drawing of K_5 is not separable. Both statements read in the published version."
   - title: "Investigating Simple Drawings of K_n using SAT"
     authors:
       - "Helena Bergold"
@@ -119,6 +119,26 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Related work on crossing-free Hamiltonian cycles in restricted simple drawings and the twisted-drawing nesting convention (Section 2)."
+  - title: "A Note on Maximal Plane Subgraphs of the Complete Twisted Graph Containing Perfect Matchings"
+    authors:
+      - "Elsa Omaña-Pulido"
+      - "Eduardo Rivera-Campo"
+    id: "https://arxiv.org/abs/2507.02711"
+    type: paper
+    location: "arXiv:2507.02711v2; Boletín de la Sociedad Matemática Mexicana 32(2) (2026), article 84, doi:10.1007/s40590-026-00916-y"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Lemma 2 of the preprint describes all maximal plane subgraphs of the twisted drawing T_n, which gives 2n-3 edges for each. For T_n itself the count is not new."
+  - title: "What Induces Plane Structures in Complete Graph Drawings?"
+    authors:
+      - "Alexandra Weinberger"
+      - "Ji Zeng"
+    id: "https://arxiv.org/abs/2603.05208"
+    type: paper
+    location: "arXiv:2603.05208v1 (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "States Rafla's cycle statement as a conjecture in March 2026. Its theorems concern plane structures under weaker crossing rules."
 
 related_formalizations: []
 
@@ -137,7 +157,7 @@ status:
     bound, the ray-to-polar conversion and six structural/combinatorial auxiliary theorems, and the
     n = 5, 6 five-vertex corollary) have zero external hypotheses; only the
     n >= 7 branch of five_vertex_corollary is parameterized by the external
-    realization hypothesis hReal (Aichholzer et al.,
+    realization hypothesis hReal (for simple drawings from Aichholzer et al.,
     arXiv:2508.16178v1, Theorem 1 and the rotation equivalence on p. 2). Conjecture 1 of Bergold et al.
     (arXiv:2305.09432v1) for unrestricted simple drawings of K_n remains open
     and is outside the scope of this formalization.
@@ -169,7 +189,7 @@ automation:
   notes: "AI systems produced the proofs, formalization and automated reviews. No human mathematician has yet refereed the proof. Palomar has not yet run its independent comparison."
 
 fidelity:
-  divergences: "None on the 10 unconditional compared declarations; five_vertex_corollary (Core 3b) parameterizes its n >= 7 branch by the external realization hypothesis hReal (arXiv:2508.16178v1, Theorem 1 and the rotation equivalence on p. 2), while leaving n = 5 and n = 6 unconditional."
+  divergences: "None on the 10 unconditional compared declarations; five_vertex_corollary (Core 3b) parameterizes its n >= 7 branch by the external realization hypothesis hReal (for simple drawings from arXiv:2508.16178v1, Theorem 1 and the rotation equivalence on p. 2), while leaving n = 5 and n = 6 unconditional."
 
 review:
   status: agent-reviewed

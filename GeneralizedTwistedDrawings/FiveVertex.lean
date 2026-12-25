@@ -1523,8 +1523,10 @@ theorem five_vertex_corollary_five_and_six (n : ℕ) (hn : n = 5 ∨ n = 6)
     ∃ (E : Finset (Sym2 (Fin n))) (cyc : Fin n ≃ Fin n),
       IsPlaneEdgeSet C E ∧ IsHamiltonianCycle E cyc ∧ E.card + 3 = 2 * n := by
   rcases hn with rfl | rfl
-  · -- Case n = 5: use the single T_5 embedding and the 7-edge plane triangulation
-    -- {01, 02, 03, 13, 14, 24, 34} with 5-cycle 0-2-4-1-3-0.
+  · -- Case n = 5: use the single T_5 embedding and the seven pairwise noncrossing edges
+    -- {01, 02, 03, 13, 14, 24, 34}, which contain the 5-cycle 0-2-4-1-3-0.
+    -- The two remaining edges 01 and 34 alternate along this cycle, so the set is
+    -- a plane Hamiltonian witness and not a polygon triangulation.
     obtain ⟨f, _, hftw⟩ := hC Finset.univ (by decide)
     let π : Fin 5 ≃ Fin 5 := Equiv.ofBijective f (Finite.injective_iff_bijective.mp f.injective)
     let E0 : Finset (Sym2 (Fin 5)) :=

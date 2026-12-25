@@ -722,7 +722,7 @@ private lemma PolarGTDrawing.triangle_side_origin_corridor_true {n : ℕ} (D : P
       (concatPath_forall (P := fun q => ¬ D.OnEdgeSet T q) hγ3_av hγ4_av)⟩
 
 /-- Every point `p` with `0 < p.2`, `¬ OnEdgeSet T p`, and `edgeSetAboveParity T p = true` can be
-    connected to `InPoleRegion .origin` by an explicit piecewise-smooth path avoiding `T`. -/
+    connected to `InPoleRegion .origin` by an explicit continuous path avoiding `T`. -/
 theorem PolarGTDrawing.triangle_side_origin_path {n : ℕ} (D : PolarGTDrawing n)
     {a b c : Fin n} (hab : a < b) (hbc : b < c)
     {p : ℝ × ℝ} (hp_pos : 0 < p.2)

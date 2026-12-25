@@ -1,7 +1,8 @@
 {
   "status": "PASS",
   "verify_file": "GeneralizedTwistedDrawings/Verify.lean",
-  "print_axioms_statements": 118,
+  "declarations_verified": 118,
+  "axioms_stdout_sha256": "fb1dac6458b36f43904010df6ad32c6fbaac9ccd1da3158039488ca7a810dfee",
   "kernel_bound": true,
   "spec_footguns": [
     {
@@ -114,1440 +115,6 @@
       }
     ]
   },
-  "target": "GeneralizedTwistedDrawings",
-  "spec_file": "Challenge.lean",
-  "sanity_file": "GeneralizedTwistedDrawings/Sanity.lean",
-  "source_files": 22,
-  "sources_sha256": "c7907ad1fb4b387f9774ee60a2eb509690c076085194edd6533e347b5819c3ff",
-  "per_file_sha256": {
-    "GeneralizedTwistedDrawings.lean": "f3458951921380e49c4eeb9da29a7f7428cb7f97cae4d4e8949c78355231fa04",
-    "GeneralizedTwistedDrawings/Defs.lean": "2d687c5d1f20c5c102f1c5adcacbba0820f87b9e1c47626d235a6ac7621a40fd",
-    "GeneralizedTwistedDrawings/EulerBound.lean": "c55a12464a860006b0c21a485bd5b2b102f729f0e9d048705405f7acebd742a2",
-    "GeneralizedTwistedDrawings/FiveVertex.lean": "53892237293d841f97df45c7ccdc6a1e6486c82e8e745beba6afb75f00be81d9",
-    "GeneralizedTwistedDrawings/Induction.lean": "ad37947be88279c09ad39fedfd18bb16ca0d304f641b25e110d998bc63ef920f",
-    "GeneralizedTwistedDrawings/Main.lean": "8dd2fa23c7efb0eb6707796217ca84eaffefb624162119eae84df279058b9534",
-    "GeneralizedTwistedDrawings/PolarCut.lean": "0d5f6646767602766c804813ad00ce36ceeba3f2846d08fc0375ce5767a26fb5",
-    "GeneralizedTwistedDrawings/PolarGeometry.lean": "c8f60b04e6b830da2dabfecd92bbdb0542d6bb5639c77529dea21fc74d93ebb5",
-    "GeneralizedTwistedDrawings/RayAccess.lean": "d90e26ac8d1ecef6455e9d89867e32d30b0dbd3e26fe4514f71072ce6b8ebf54",
-    "GeneralizedTwistedDrawings/RayBox.lean": "3a4d69853a976fbb9c10f108c4576f73aeeaa5ed5866485262c5f4c355fc7e39",
-    "GeneralizedTwistedDrawings/RayGraph.lean": "1efab3fd9919d9df50f23692cb911b9c7327f60ebb6f696e20d743e60ccba13b",
-    "GeneralizedTwistedDrawings/RayInput.lean": "282142de7e01f49a0bdc1e1e65a2a8b56580f3cb9536a9e63054803fc86916b9",
-    "GeneralizedTwistedDrawings/RayLift.lean": "d5c52ab6d1dc1b099045f690da2ca465e36426ce6c49fc6babc4e38b5b12874a",
-    "GeneralizedTwistedDrawings/RayPolar.lean": "c253507578b8a3663744ba8c70e1e9d7d094856ebfbb6021f093c617e87b348d",
-    "GeneralizedTwistedDrawings/RayProof.lean": "c014830844ace29b10e994abb162e9b24e309a667ef7e912a649060138e1c650",
-    "GeneralizedTwistedDrawings/RayProper.lean": "fc21b3c78e4cc29dc8523bc90571d5f6a3d8876842ce938ce72db3701817f388",
-    "GeneralizedTwistedDrawings/RaySector.lean": "90e08d48c102ff2dcc8f86e1ba9a83efec9a685d8c1d67e992d82d99aa078c4f",
-    "GeneralizedTwistedDrawings/RayTransfer.lean": "451cdedc27e214f75ce35ffafb4d6a5508264e15379e1d00126c918b51118146",
-    "GeneralizedTwistedDrawings/Sanity.lean": "ad70b9af94a4735f62922dea9bfaf179fb589cc19f98cdab7dfd30864afd618e",
-    "GeneralizedTwistedDrawings/TwistedFive.lean": "7a7e7d10c2aeb9f5f754277d5d7e4ef970cc99fd0092f8d2ee4f287bbce29d50",
-    "GeneralizedTwistedDrawings/UncrossedEdge.lean": "d6deb32dbe0fc19fee63ee4f02408910e1676e8419878dcbc0db159524e839d0",
-    "GeneralizedTwistedDrawings/Verify.lean": "14989588bcff2dd89983996d5472c67feaa2daa91e0a7b380dd299b384f1674c"
-  },
-  "inputs_sha256": {
-    "GeneralizedTwistedDrawings/Verify.lean": "14989588bcff2dd89983996d5472c67feaa2daa91e0a7b380dd299b384f1674c",
-    "GeneralizedTwistedDrawings.lean": "f3458951921380e49c4eeb9da29a7f7428cb7f97cae4d4e8949c78355231fa04",
-    "GeneralizedTwistedDrawings/Defs.lean": "2d687c5d1f20c5c102f1c5adcacbba0820f87b9e1c47626d235a6ac7621a40fd",
-    "GeneralizedTwistedDrawings/EulerBound.lean": "c55a12464a860006b0c21a485bd5b2b102f729f0e9d048705405f7acebd742a2",
-    "GeneralizedTwistedDrawings/FiveVertex.lean": "53892237293d841f97df45c7ccdc6a1e6486c82e8e745beba6afb75f00be81d9",
-    "GeneralizedTwistedDrawings/Induction.lean": "ad37947be88279c09ad39fedfd18bb16ca0d304f641b25e110d998bc63ef920f",
-    "GeneralizedTwistedDrawings/Main.lean": "8dd2fa23c7efb0eb6707796217ca84eaffefb624162119eae84df279058b9534",
-    "GeneralizedTwistedDrawings/PolarCut.lean": "0d5f6646767602766c804813ad00ce36ceeba3f2846d08fc0375ce5767a26fb5",
-    "GeneralizedTwistedDrawings/PolarGeometry.lean": "c8f60b04e6b830da2dabfecd92bbdb0542d6bb5639c77529dea21fc74d93ebb5",
-    "GeneralizedTwistedDrawings/RayAccess.lean": "d90e26ac8d1ecef6455e9d89867e32d30b0dbd3e26fe4514f71072ce6b8ebf54",
-    "GeneralizedTwistedDrawings/RayBox.lean": "3a4d69853a976fbb9c10f108c4576f73aeeaa5ed5866485262c5f4c355fc7e39",
-    "GeneralizedTwistedDrawings/RayGraph.lean": "1efab3fd9919d9df50f23692cb911b9c7327f60ebb6f696e20d743e60ccba13b",
-    "GeneralizedTwistedDrawings/RayInput.lean": "282142de7e01f49a0bdc1e1e65a2a8b56580f3cb9536a9e63054803fc86916b9",
-    "GeneralizedTwistedDrawings/RayLift.lean": "d5c52ab6d1dc1b099045f690da2ca465e36426ce6c49fc6babc4e38b5b12874a",
-    "GeneralizedTwistedDrawings/RayPolar.lean": "c253507578b8a3663744ba8c70e1e9d7d094856ebfbb6021f093c617e87b348d",
-    "GeneralizedTwistedDrawings/RayProof.lean": "c014830844ace29b10e994abb162e9b24e309a667ef7e912a649060138e1c650",
-    "GeneralizedTwistedDrawings/RayProper.lean": "fc21b3c78e4cc29dc8523bc90571d5f6a3d8876842ce938ce72db3701817f388",
-    "GeneralizedTwistedDrawings/RaySector.lean": "90e08d48c102ff2dcc8f86e1ba9a83efec9a685d8c1d67e992d82d99aa078c4f",
-    "GeneralizedTwistedDrawings/RayTransfer.lean": "451cdedc27e214f75ce35ffafb4d6a5508264e15379e1d00126c918b51118146",
-    "GeneralizedTwistedDrawings/TwistedFive.lean": "7a7e7d10c2aeb9f5f754277d5d7e4ef970cc99fd0092f8d2ee4f287bbce29d50",
-    "GeneralizedTwistedDrawings/UncrossedEdge.lean": "d6deb32dbe0fc19fee63ee4f02408910e1676e8419878dcbc0db159524e839d0",
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "f899076bd03cb72b79210580349ee8f631eb10193b4dc4a649afa786d6d9b82f"
-  },
-  "per_file_code_signatures": {
-    "GeneralizedTwistedDrawings.lean": {
-      "code_sha256": "76e17aa9b2c95896ad6da2516f7d63e0819853d1b8ab487f80ba6f1553656d92",
-      "code_lines": 11,
-      "doc_slots": [],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "GeneralizedTwistedDrawings/Defs.lean": {
-      "code_sha256": "c3ec652d6e2e1d319d7a5e556db18928b4b1630fadf8cf197e48620595d1abe3",
-      "code_lines": 213,
-      "doc_slots": [
-        [
-          7,
-          false,
-          "mod_doc"
-        ],
-        [
-          7,
-          false,
-          "decl_doc"
-        ],
-        [
-          9,
-          false,
-          "decl_doc"
-        ],
-        [
-          14,
-          false,
-          "decl_doc"
-        ],
-        [
-          16,
-          false,
-          "decl_doc"
-        ],
-        [
-          20,
-          false,
-          "decl_doc"
-        ],
-        [
-          22,
-          false,
-          "decl_doc"
-        ],
-        [
-          24,
-          false,
-          "decl_doc"
-        ],
-        [
-          26,
-          false,
-          "decl_doc"
-        ],
-        [
-          30,
-          false,
-          "decl_doc"
-        ],
-        [
-          32,
-          false,
-          "decl_doc"
-        ],
-        [
-          34,
-          false,
-          "decl_doc"
-        ],
-        [
-          36,
-          false,
-          "decl_doc"
-        ],
-        [
-          40,
-          false,
-          "decl_doc"
-        ],
-        [
-          91,
-          false,
-          "decl_doc"
-        ],
-        [
-          94,
-          false,
-          "decl_doc"
-        ],
-        [
-          102,
-          false,
-          "decl_doc"
-        ],
-        [
-          118,
-          false,
-          "decl_doc"
-        ],
-        [
-          120,
-          false,
-          "decl_doc"
-        ],
-        [
-          124,
-          false,
-          "decl_doc"
-        ],
-        [
-          127,
-          false,
-          "decl_doc"
-        ],
-        [
-          129,
-          false,
-          "decl_doc"
-        ],
-        [
-          137,
-          false,
-          "decl_doc"
-        ],
-        [
-          144,
-          false,
-          "decl_doc"
-        ],
-        [
-          151,
-          false,
-          "decl_doc"
-        ],
-        [
-          164,
-          false,
-          "decl_doc"
-        ],
-        [
-          167,
-          false,
-          "mod_doc"
-        ],
-        [
-          167,
-          false,
-          "decl_doc"
-        ],
-        [
-          170,
-          false,
-          "decl_doc"
-        ],
-        [
-          173,
-          false,
-          "decl_doc"
-        ],
-        [
-          175,
-          false,
-          "decl_doc"
-        ],
-        [
-          183,
-          false,
-          "decl_doc"
-        ],
-        [
-          189,
-          false,
-          "decl_doc"
-        ],
-        [
-          204,
-          false,
-          "decl_doc"
-        ],
-        [
-          208,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "GeneralizedTwistedDrawings/EulerBound.lean": {
-      "code_sha256": "a4a549909a7617ce59d6527eac1c6fa342b086ba972dfc62b03e1006ad34e12b",
-      "code_lines": 2667,
-      "doc_slots": [
-        [
-          12,
-          false,
-          "mod_doc"
-        ],
-        [
-          12,
-          false,
-          "mod_doc"
-        ],
-        [
-          12,
-          false,
-          "decl_doc"
-        ],
-        [
-          84,
-          false,
-          "decl_doc"
-        ],
-        [
-          89,
-          false,
-          "decl_doc"
-        ],
-        [
-          96,
-          false,
-          "decl_doc"
-        ],
-        [
-          99,
-          false,
-          "decl_doc"
-        ],
-        [
-          143,
-          false,
-          "decl_doc"
-        ],
-        [
-          164,
-          false,
-          "decl_doc"
-        ],
-        [
-          271,
-          false,
-          "decl_doc"
-        ],
-        [
-          423,
-          false,
-          "mod_doc"
-        ],
-        [
-          423,
-          false,
-          "decl_doc"
-        ],
-        [
-          443,
-          false,
-          "decl_doc"
-        ],
-        [
-          495,
-          false,
-          "decl_doc"
-        ],
-        [
-          501,
-          false,
-          "decl_doc"
-        ],
-        [
-          504,
-          false,
-          "decl_doc"
-        ],
-        [
-          523,
-          false,
-          "decl_doc"
-        ],
-        [
-          633,
-          false,
-          "decl_doc"
-        ],
-        [
-          672,
-          false,
-          "decl_doc"
-        ],
-        [
-          740,
-          false,
-          "decl_doc"
-        ],
-        [
-          750,
-          false,
-          "decl_doc"
-        ],
-        [
-          828,
-          false,
-          "decl_doc"
-        ],
-        [
-          947,
-          false,
-          "mod_doc"
-        ],
-        [
-          947,
-          false,
-          "decl_doc"
-        ],
-        [
-          1009,
-          false,
-          "decl_doc"
-        ],
-        [
-          1268,
-          false,
-          "decl_doc"
-        ],
-        [
-          1280,
-          false,
-          "decl_doc"
-        ],
-        [
-          1298,
-          false,
-          "decl_doc"
-        ],
-        [
-          1301,
-          false,
-          "decl_doc"
-        ],
-        [
-          1319,
-          false,
-          "decl_doc"
-        ],
-        [
-          1365,
-          false,
-          "decl_doc"
-        ],
-        [
-          1467,
-          false,
-          "decl_doc"
-        ],
-        [
-          1777,
-          false,
-          "decl_doc"
-        ],
-        [
-          1857,
-          false,
-          "decl_doc"
-        ],
-        [
-          1889,
-          false,
-          "mod_doc"
-        ],
-        [
-          1889,
-          false,
-          "decl_doc"
-        ],
-        [
-          1895,
-          false,
-          "decl_doc"
-        ],
-        [
-          1901,
-          false,
-          "decl_doc"
-        ],
-        [
-          1980,
-          false,
-          "decl_doc"
-        ],
-        [
-          1985,
-          false,
-          "decl_doc"
-        ],
-        [
-          1990,
-          false,
-          "decl_doc"
-        ],
-        [
-          2044,
-          false,
-          "decl_doc"
-        ],
-        [
-          2065,
-          false,
-          "decl_doc"
-        ],
-        [
-          2194,
-          false,
-          "decl_doc"
-        ],
-        [
-          2249,
-          false,
-          "decl_doc"
-        ],
-        [
-          2440,
-          false,
-          "decl_doc"
-        ],
-        [
-          2491,
-          false,
-          "mod_doc"
-        ],
-        [
-          2491,
-          false,
-          "decl_doc"
-        ],
-        [
-          2652,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "GeneralizedTwistedDrawings/FiveVertex.lean": {
-      "code_sha256": "567f6cd0529e2f9aac03d058754cc6b4632b3d6456311644e0b0e95400b8a390",
-      "code_lines": 1640,
-      "doc_slots": [
-        [
-          8,
-          false,
-          "mod_doc"
-        ],
-        [
-          1415,
-          false,
-          "decl_doc"
-        ],
-        [
-          1441,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "GeneralizedTwistedDrawings/Induction.lean": {
-      "code_sha256": "1088f5b25fdd067746f37aa7ecbb3a82724a32cd7fbf08d4154459a3f464588f",
-      "code_lines": 2425,
-      "doc_slots": [
-        [
-          14,
-          false,
-          "mod_doc"
-        ],
-        [
-          14,
-          false,
-          "mod_doc"
-        ],
-        [
-          14,
-          false,
-          "decl_doc"
-        ],
-        [
-          54,
-          false,
-          "decl_doc"
-        ],
-        [
-          62,
-          false,
-          "decl_doc"
-        ],
-        [
-          131,
-          false,
-          "mod_doc"
-        ],
-        [
-          131,
-          false,
-          "decl_doc"
-        ],
-        [
-          196,
-          false,
-          "decl_doc"
-        ],
-        [
-          431,
-          false,
-          "decl_doc"
-        ],
-        [
-          680,
-          false,
-          "decl_doc"
-        ],
-        [
-          1039,
-          false,
-          "decl_doc"
-        ],
-        [
-          1169,
-          false,
-          "decl_doc"
-        ],
-        [
-          1214,
-          false,
-          "mod_doc"
-        ],
-        [
-          1251,
-          false,
-          "decl_doc"
-        ],
-        [
-          1268,
-          false,
-          "decl_doc"
-        ],
-        [
-          1284,
-          false,
-          "decl_doc"
-        ],
-        [
-          1307,
-          false,
-          "decl_doc"
-        ],
-        [
-          1450,
-          false,
-          "decl_doc"
-        ],
-        [
-          1643,
-          false,
-          "decl_doc"
-        ],
-        [
-          1881,
-          false,
-          "mod_doc"
-        ],
-        [
-          1881,
-          false,
-          "decl_doc"
-        ],
-        [
-          1981,
-          false,
-          "decl_doc"
-        ],
-        [
-          2392,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "GeneralizedTwistedDrawings/Main.lean": {
-      "code_sha256": "d0c5da23ae4a8737b012de04c2509216a1ea3cc5ccd20195c336766e6a96538f",
-      "code_lines": 41,
-      "doc_slots": [
-        [
-          5,
-          false,
-          "mod_doc"
-        ],
-        [
-          5,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "GeneralizedTwistedDrawings/PolarCut.lean": {
-      "code_sha256": "d36e3e0477433f322dd30dd6577d5c700e6e00219b71bd8b2ce6d114632f87e4",
-      "code_lines": 3419,
-      "doc_slots": [
-        [
-          14,
-          false,
-          "decl_doc"
-        ],
-        [
-          116,
-          false,
-          "mod_doc"
-        ],
-        [
-          116,
-          false,
-          "mod_doc"
-        ],
-        [
-          116,
-          false,
-          "decl_doc"
-        ],
-        [
-          234,
-          false,
-          "decl_doc"
-        ],
-        [
-          280,
-          false,
-          "decl_doc"
-        ],
-        [
-          449,
-          false,
-          "mod_doc"
-        ],
-        [
-          449,
-          false,
-          "decl_doc"
-        ],
-        [
-          500,
-          false,
-          "decl_doc"
-        ],
-        [
-          630,
-          false,
-          "decl_doc"
-        ],
-        [
-          708,
-          false,
-          "decl_doc"
-        ],
-        [
-          896,
-          false,
-          "decl_doc"
-        ],
-        [
-          1173,
-          false,
-          "mod_doc"
-        ],
-        [
-          1266,
-          false,
-          "decl_doc"
-        ],
-        [
-          1344,
-          false,
-          "decl_doc"
-        ],
-        [
-          1454,
-          false,
-          "decl_doc"
-        ],
-        [
-          1515,
-          false,
-          "decl_doc"
-        ],
-        [
-          1750,
-          false,
-          "decl_doc"
-        ],
-        [
-          1989,
-          false,
-          "mod_doc"
-        ],
-        [
-          1989,
-          false,
-          "decl_doc"
-        ],
-        [
-          2153,
-          false,
-          "decl_doc"
-        ],
-        [
-          2312,
-          false,
-          "decl_doc"
-        ],
-        [
-          2317,
-          false,
-          "decl_doc"
-        ],
-        [
-          2474,
-          false,
-          "decl_doc"
-        ],
-        [
-          2746,
-          false,
-          "decl_doc"
-        ],
-        [
-          2949,
-          false,
-          "decl_doc"
-        ],
-        [
-          3405,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "GeneralizedTwistedDrawings/PolarGeometry.lean": {
-      "code_sha256": "6451e856ac6eaf097234e66aa884bc28272856b4a9d3e5d33a9653ff797d2076",
-      "code_lines": 2714,
-      "doc_slots": [
-        [
-          11,
-          false,
-          "mod_doc"
-        ],
-        [
-          11,
-          false,
-          "mod_doc"
-        ],
-        [
-          11,
-          false,
-          "decl_doc"
-        ],
-        [
-          125,
-          false,
-          "mod_doc"
-        ],
-        [
-          125,
-          false,
-          "decl_doc"
-        ],
-        [
-          351,
-          false,
-          "decl_doc"
-        ],
-        [
-          401,
-          false,
-          "mod_doc"
-        ],
-        [
-          498,
-          false,
-          "decl_doc"
-        ],
-        [
-          531,
-          false,
-          "decl_doc"
-        ],
-        [
-          559,
-          false,
-          "decl_doc"
-        ],
-        [
-          606,
-          false,
-          "decl_doc"
-        ],
-        [
-          630,
-          false,
-          "mod_doc"
-        ],
-        [
-          630,
-          false,
-          "decl_doc"
-        ],
-        [
-          632,
-          false,
-          "decl_doc"
-        ],
-        [
-          653,
-          false,
-          "decl_doc"
-        ],
-        [
-          667,
-          false,
-          "decl_doc"
-        ],
-        [
-          683,
-          false,
-          "decl_doc"
-        ],
-        [
-          724,
-          false,
-          "decl_doc"
-        ],
-        [
-          740,
-          false,
-          "decl_doc"
-        ],
-        [
-          1032,
-          false,
-          "decl_doc"
-        ],
-        [
-          1057,
-          false,
-          "decl_doc"
-        ],
-        [
-          1095,
-          false,
-          "decl_doc"
-        ],
-        [
-          1107,
-          false,
-          "mod_doc"
-        ],
-        [
-          1188,
-          false,
-          "decl_doc"
-        ],
-        [
-          1454,
-          false,
-          "mod_doc"
-        ],
-        [
-          1454,
-          false,
-          "decl_doc"
-        ],
-        [
-          1457,
-          false,
-          "decl_doc"
-        ],
-        [
-          1465,
-          false,
-          "decl_doc"
-        ],
-        [
-          1468,
-          false,
-          "decl_doc"
-        ],
-        [
-          1514,
-          false,
-          "decl_doc"
-        ],
-        [
-          1525,
-          false,
-          "decl_doc"
-        ],
-        [
-          2182,
-          false,
-          "decl_doc"
-        ],
-        [
-          2197,
-          false,
-          "decl_doc"
-        ],
-        [
-          2259,
-          false,
-          "decl_doc"
-        ],
-        [
-          2382,
-          false,
-          "decl_doc"
-        ],
-        [
-          2393,
-          false,
-          "mod_doc"
-        ],
-        [
-          2393,
-          false,
-          "decl_doc"
-        ],
-        [
-          2396,
-          false,
-          "decl_doc"
-        ],
-        [
-          2413,
-          false,
-          "decl_doc"
-        ],
-        [
-          2612,
-          false,
-          "decl_doc"
-        ],
-        [
-          2635,
-          false,
-          "decl_doc"
-        ],
-        [
-          2683,
-          false,
-          "decl_doc"
-        ],
-        [
-          2694,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "GeneralizedTwistedDrawings/RayAccess.lean": {
-      "code_sha256": "d1381a777ac48f8f0d82edacc744955285f375d70dac11fafcf88544e3875bb2",
-      "code_lines": 84,
-      "doc_slots": [],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "GeneralizedTwistedDrawings/RayBox.lean": {
-      "code_sha256": "31c54096a66480a7daddb6d18a0d7ac2caaa6ecd311bc2a1acd0dadd5fbbcfb6",
-      "code_lines": 85,
-      "doc_slots": [],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "GeneralizedTwistedDrawings/RayGraph.lean": {
-      "code_sha256": "2626afba596c21e8dafcad92935545dfdb0a9b6405780660a44979a191652691",
-      "code_lines": 94,
-      "doc_slots": [],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "GeneralizedTwistedDrawings/RayInput.lean": {
-      "code_sha256": "46e14bd5aa837c938c883d08e0c7788c6d399cf87fd8cab47ca71bbbbcc3960b",
-      "code_lines": 48,
-      "doc_slots": [
-        [
-          6,
-          false,
-          "decl_doc"
-        ],
-        [
-          34,
-          false,
-          "decl_doc"
-        ],
-        [
-          38,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "GeneralizedTwistedDrawings/RayLift.lean": {
-      "code_sha256": "21674037796abb98534af3ae6e96b8f9316a2460384b1adc4ca2944df074f342",
-      "code_lines": 110,
-      "doc_slots": [],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "GeneralizedTwistedDrawings/RayPolar.lean": {
-      "code_sha256": "497d68e63474806fa9b6de263de8f8b8f33f652b92ea0c4d9fbb1f90311f7cce",
-      "code_lines": 100,
-      "doc_slots": [],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "GeneralizedTwistedDrawings/RayProof.lean": {
-      "code_sha256": "c2ca4f86e981c0f12e056397de50430219788cc8c54870e65749fcdf06f0c82d",
-      "code_lines": 37,
-      "doc_slots": [
-        [
-          27,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "GeneralizedTwistedDrawings/RayProper.lean": {
-      "code_sha256": "d135ff1fa9dc55bae5f0c168b3594dff2810e4b786e9751a2327ed7cceccb348",
-      "code_lines": 81,
-      "doc_slots": [],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "GeneralizedTwistedDrawings/RaySector.lean": {
-      "code_sha256": "a7f6b8bfbf0f6a382403e1c19ebbd1bd0700a2b9c6b728fe233985fec4e6866f",
-      "code_lines": 116,
-      "doc_slots": [
-        [
-          46,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "GeneralizedTwistedDrawings/RayTransfer.lean": {
-      "code_sha256": "e376a2fad4a42685886209dc763dd8c3bd9537c4a8270394f69f49540de9d31d",
-      "code_lines": 107,
-      "doc_slots": [],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "GeneralizedTwistedDrawings/Sanity.lean": {
-      "code_sha256": "b4e1cd96df7ac73b7d8abdedffc3f06521b4ae053719fb91f58a6baaf84a5dd1",
-      "code_lines": 717,
-      "doc_slots": [
-        [
-          10,
-          false,
-          "mod_doc"
-        ],
-        [
-          10,
-          false,
-          "mod_doc"
-        ],
-        [
-          10,
-          false,
-          "decl_doc"
-        ],
-        [
-          15,
-          false,
-          "decl_doc"
-        ],
-        [
-          52,
-          false,
-          "decl_doc"
-        ],
-        [
-          102,
-          false,
-          "decl_doc"
-        ],
-        [
-          141,
-          false,
-          "decl_doc"
-        ],
-        [
-          219,
-          false,
-          "mod_doc"
-        ],
-        [
-          351,
-          false,
-          "mod_doc"
-        ],
-        [
-          354,
-          false,
-          "decl_doc"
-        ],
-        [
-          357,
-          false,
-          "decl_doc"
-        ],
-        [
-          360,
-          false,
-          "decl_doc"
-        ],
-        [
-          363,
-          false,
-          "decl_doc"
-        ],
-        [
-          367,
-          false,
-          "decl_doc"
-        ],
-        [
-          370,
-          false,
-          "decl_doc"
-        ],
-        [
-          374,
-          false,
-          "mod_doc"
-        ],
-        [
-          673,
-          false,
-          "mod_doc"
-        ],
-        [
-          673,
-          false,
-          "decl_doc"
-        ],
-        [
-          690,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "GeneralizedTwistedDrawings/TwistedFive.lean": {
-      "code_sha256": "cad638f7b76e0d18be3b8b30113172dbae4a0fa964a9e10c945cb6d1be0fbcef",
-      "code_lines": 483,
-      "doc_slots": [
-        [
-          6,
-          false,
-          "mod_doc"
-        ],
-        [
-          166,
-          false,
-          "decl_doc"
-        ],
-        [
-          172,
-          false,
-          "decl_doc"
-        ],
-        [
-          282,
-          false,
-          "decl_doc"
-        ],
-        [
-          348,
-          false,
-          "decl_doc"
-        ],
-        [
-          449,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "GeneralizedTwistedDrawings/UncrossedEdge.lean": {
-      "code_sha256": "48fcfaf8962957131385f1c30c37288feb1fa14f09ddae28e858ea99590af40e",
-      "code_lines": 936,
-      "doc_slots": [
-        [
-          7,
-          false,
-          "mod_doc"
-        ],
-        [
-          450,
-          false,
-          "decl_doc"
-        ],
-        [
-          890,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "GeneralizedTwistedDrawings/Verify.lean": {
-      "code_sha256": "04cdba7548549bf4778d1230b419eaba25fa9b2b5e64fc64a6c85ed355f0e520",
-      "code_lines": 238,
-      "doc_slots": [],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    }
-  },
-  "config_sha256": {
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "f899076bd03cb72b79210580349ee8f631eb10193b4dc4a649afa786d6d9b82f",
-    "lakefile.toml": "7ca07fd5c3255c263417c8e19416752fed04d94e9dd79257d1cdbfb52c4e02ef"
-  },
-  "allow_native_decide": false,
-  "audit": {
-    "ok": true
-  },
-  "sanity": {
-    "ok": true,
-    "file": "Sanity.lean",
-    "spec_file": "Challenge.lean",
-    "theorems": [
-      "GeneralizedTwistedDrawings.Sanity.test_cycNext_neg",
-      "GeneralizedTwistedDrawings.Sanity.test_IsSimpleEdgeSet_pos",
-      "GeneralizedTwistedDrawings.Sanity.test_edgesCross_neg",
-      "GeneralizedTwistedDrawings.Sanity.test_boundary_neg",
-      "GeneralizedTwistedDrawings.Sanity.test_RayDrawing_neg",
-      "GeneralizedTwistedDrawings.Sanity.test_Pole_neg",
-      "GeneralizedTwistedDrawings.Sanity.test_IsValidNeighborCut_neg",
-      "GeneralizedTwistedDrawings.Sanity.t5CS_locallyTwisted5",
-      "GeneralizedTwistedDrawings.Sanity.test_OnDrawing_neg",
-      "GeneralizedTwistedDrawings.Sanity.test_IsPolygonTriangulation_neg",
-      "GeneralizedTwistedDrawings.Sanity.RayTriangle.bounds",
-      "GeneralizedTwistedDrawings.Sanity.test_crossSystem_pos",
-      "GeneralizedTwistedDrawings.Sanity.RayTriangle.gap",
-      "GeneralizedTwistedDrawings.Sanity.test_InPoleRegion_pos",
-      "GeneralizedTwistedDrawings.Sanity.test_OnEdgeSet_neg",
-      "GeneralizedTwistedDrawings.Sanity.generalized_twisted_pole_triangulation_hyp_sat",
-      "GeneralizedTwistedDrawings.Sanity.test_TriangleSeparatesPoles_neg",
-      "GeneralizedTwistedDrawings.Sanity.test_OnDrawing_pos",
-      "GeneralizedTwistedDrawings.Sanity.test_cutDigraphEdge_pos",
-      "GeneralizedTwistedDrawings.Sanity.test_IsPlaneEdgeSet_pos",
-      "GeneralizedTwistedDrawings.Sanity.test_IsConsistentT5Rotation_pos",
-      "GeneralizedTwistedDrawings.Sanity.test_radAt_pos",
-      "GeneralizedTwistedDrawings.Sanity.test_OnEdgeSet_pos",
-      "GeneralizedTwistedDrawings.Sanity.test_uncrossedNeighbors_neg",
-      "GeneralizedTwistedDrawings.Sanity.test_LocallyTwisted5_neg",
-      "GeneralizedTwistedDrawings.Sanity.test_CrossSystem_neg",
-      "GeneralizedTwistedDrawings.Sanity.test_standardT5Crosses_neg",
-      "GeneralizedTwistedDrawings.Sanity.RayTriangle.canonical",
-      "GeneralizedTwistedDrawings.Sanity.test_IsSimpleEdgeSet_neg",
-      "GeneralizedTwistedDrawings.Sanity.RayTriangle.finish",
-      "GeneralizedTwistedDrawings.Sanity.test_crossSystem_neg",
-      "GeneralizedTwistedDrawings.Sanity.test_InPoleRegion_infinity_neg",
-      "GeneralizedTwistedDrawings.Sanity.test_boundary_pos",
-      "GeneralizedTwistedDrawings.Sanity.test_edgeDegree_neg",
-      "GeneralizedTwistedDrawings.Sanity.test_CrossingsIso_pos",
-      "GeneralizedTwistedDrawings.Sanity.test_OnEdge_pos",
-      "GeneralizedTwistedDrawings.Sanity.test_IsTwisted4On_pos",
-      "GeneralizedTwistedDrawings.Sanity.test_IsTwisted4On_neg",
-      "GeneralizedTwistedDrawings.Sanity.test_crosses_pos",
-      "GeneralizedTwistedDrawings.Sanity.RayTriangle.interior",
-      "GeneralizedTwistedDrawings.Sanity.test_PolarGTDrawing_pos",
-      "GeneralizedTwistedDrawings.Sanity.test_OnVertex_pos",
-      "GeneralizedTwistedDrawings.Sanity.test_InPoleRegion_origin_neg",
-      "GeneralizedTwistedDrawings.Sanity.test_IsPoleTriangularFace_neg",
-      "GeneralizedTwistedDrawings.Sanity.pole_vertex_uncrossed_edges_combinatorial_hyp_sat",
-      "GeneralizedTwistedDrawings.Sanity.test_t5RimOrder_pos",
-      "GeneralizedTwistedDrawings.Sanity.test_IsNormalizedLocallyTwisted6_pos",
-      "GeneralizedTwistedDrawings.Sanity.test_IsHamiltonianCycle_pos",
-      "GeneralizedTwistedDrawings.Sanity.test_IsNormalizedLocallyTwisted6_neg",
-      "GeneralizedTwistedDrawings.Sanity.test_LocallyTwisted5_pos",
-      "GeneralizedTwistedDrawings.Sanity.five_vertex_corollary_hyp_sat",
-      "GeneralizedTwistedDrawings.Sanity.test_cyclicAfter_pos",
-      "GeneralizedTwistedDrawings.Sanity.test_IsPoleTriangularFace_pos",
-      "GeneralizedTwistedDrawings.Sanity.test_IsConsistentT5Rotation_neg",
-      "GeneralizedTwistedDrawings.Sanity.test_CrossSystem_pos",
-      "GeneralizedTwistedDrawings.Sanity.t5CS_validNeighborCut0",
-      "GeneralizedTwistedDrawings.Sanity.five_vertex_corollary_five_and_six_hyp_sat",
-      "GeneralizedTwistedDrawings.Sanity.test_TriangleSeparatesPoles_pos",
-      "GeneralizedTwistedDrawings.Sanity.test_edgeDegree_pos",
-      "GeneralizedTwistedDrawings.Sanity.generalized_twisted_max_plane_edges_hyp_sat",
-      "GeneralizedTwistedDrawings.Sanity.test_cutDigraphEdge_neg",
-      "GeneralizedTwistedDrawings.Sanity.test_radAt_neg",
-      "GeneralizedTwistedDrawings.Sanity.RayTriangle.dir",
-      "GeneralizedTwistedDrawings.Sanity.test_crosses_neg",
-      "GeneralizedTwistedDrawings.Sanity.test_IncidentWithPoleCell_neg",
-      "GeneralizedTwistedDrawings.Sanity.test_IsUncrossed_neg",
-      "GeneralizedTwistedDrawings.Sanity.RayTriangle.meet",
-      "GeneralizedTwistedDrawings.Sanity.test_CrossingsIso_neg",
-      "GeneralizedTwistedDrawings.Sanity.test_standardT5Crosses_pos",
-      "GeneralizedTwistedDrawings.Sanity.test_IsPolygonTriangulation_pos",
-      "GeneralizedTwistedDrawings.Sanity.test_IsHamiltonianCycle_neg",
-      "GeneralizedTwistedDrawings.Sanity.polar_cut_is_valid_neighbor_cut_hyp_sat",
-      "GeneralizedTwistedDrawings.Sanity.test_IsT5SurvivingCut_pos",
-      "GeneralizedTwistedDrawings.Sanity.test_IsValidNeighborCut_pos",
-      "GeneralizedTwistedDrawings.Sanity.test_OnVertex_neg",
-      "GeneralizedTwistedDrawings.Sanity.RayTriangle.start",
-      "GeneralizedTwistedDrawings.Sanity.test_PolarGTDrawing_neg",
-      "GeneralizedTwistedDrawings.Sanity.test_t5RimOrder_neg",
-      "GeneralizedTwistedDrawings.Sanity.ray_drawing_polar_input_hyp_sat",
-      "GeneralizedTwistedDrawings.Sanity.test_edgesCross_pos",
-      "GeneralizedTwistedDrawings.Sanity.test_Pole_pos",
-      "GeneralizedTwistedDrawings.Sanity.test_IncidentWithPoleCell_pos",
-      "GeneralizedTwistedDrawings.Sanity.test_OnEdge_neg",
-      "GeneralizedTwistedDrawings.Sanity.test_RayDrawing_pos",
-      "GeneralizedTwistedDrawings.Sanity.test_uncrossedNeighbors_pos",
-      "GeneralizedTwistedDrawings.Sanity.test_IsT5SurvivingCut_neg",
-      "GeneralizedTwistedDrawings.Sanity.test_cycNext_pos",
-      "GeneralizedTwistedDrawings.Sanity.polar_gt_structure_hyp_sat",
-      "GeneralizedTwistedDrawings.Sanity.test_IsPlaneEdgeSet_neg",
-      "GeneralizedTwistedDrawings.Sanity.test_IsUncrossed_pos",
-      "GeneralizedTwistedDrawings.Sanity.test_cyclicAfter_neg"
-    ],
-    "nonvacuous_witnesses": 8,
-    "positive_tests": 44,
-    "negative_tests": 36,
-    "errors": []
-  },
-  "declarations_verified": 118,
-  "axioms_stdout_sha256": "fb1dac6458b36f43904010df6ad32c6fbaac9ccd1da3158039488ca7a810dfee",
-  "axioms_out": "GeneralizedTwistedDrawings/axioms.out",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -1798,9 +365,10 @@
       "GeneralizedTwistedDrawings.wrapAngle._proof_1 (GeneralizedTwistedDrawings.PolarGeometry)"
     ],
     "custom_definition_count": 124,
-    "spec_comparator_checked": 62,
+    "spec_comparator_checked": 73,
     "spec_comparator_theorems_checked": 11,
-    "spec_comparator_definitions_checked": 51,
+    "spec_comparator_definitions_checked": 62,
+    "spec_helpers_compared": [],
     "spec_mismatches": []
   },
   "kernel_fidelity": {
@@ -3461,5 +2029,1437 @@
         "GeneralizedTwistedDrawings.Sanity.test_uncrossedNeighbors_neg"
       ]
     }
-  }
+  },
+  "target": "GeneralizedTwistedDrawings",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "GeneralizedTwistedDrawings/Sanity.lean",
+  "source_files": 22,
+  "sources_sha256": "3988a3b6deee4ab1567959660bcd338b65452c90c437590a11387219ef6f403a",
+  "per_file_sha256": {
+    "GeneralizedTwistedDrawings.lean": "f3458951921380e49c4eeb9da29a7f7428cb7f97cae4d4e8949c78355231fa04",
+    "GeneralizedTwistedDrawings/Defs.lean": "2d687c5d1f20c5c102f1c5adcacbba0820f87b9e1c47626d235a6ac7621a40fd",
+    "GeneralizedTwistedDrawings/EulerBound.lean": "c55a12464a860006b0c21a485bd5b2b102f729f0e9d048705405f7acebd742a2",
+    "GeneralizedTwistedDrawings/FiveVertex.lean": "571d9d7adb17c3ee4c211b110549794a83cfbedab98a374623b61211ce48247e",
+    "GeneralizedTwistedDrawings/Induction.lean": "7f17d7294686f57a5ce100080c9c452460d25f8d6d9ce46d8fb1a50bf7aad566",
+    "GeneralizedTwistedDrawings/Main.lean": "8dd2fa23c7efb0eb6707796217ca84eaffefb624162119eae84df279058b9534",
+    "GeneralizedTwistedDrawings/PolarCut.lean": "0d5f6646767602766c804813ad00ce36ceeba3f2846d08fc0375ce5767a26fb5",
+    "GeneralizedTwistedDrawings/PolarGeometry.lean": "c8f60b04e6b830da2dabfecd92bbdb0542d6bb5639c77529dea21fc74d93ebb5",
+    "GeneralizedTwistedDrawings/RayAccess.lean": "d90e26ac8d1ecef6455e9d89867e32d30b0dbd3e26fe4514f71072ce6b8ebf54",
+    "GeneralizedTwistedDrawings/RayBox.lean": "3a4d69853a976fbb9c10f108c4576f73aeeaa5ed5866485262c5f4c355fc7e39",
+    "GeneralizedTwistedDrawings/RayGraph.lean": "1efab3fd9919d9df50f23692cb911b9c7327f60ebb6f696e20d743e60ccba13b",
+    "GeneralizedTwistedDrawings/RayInput.lean": "282142de7e01f49a0bdc1e1e65a2a8b56580f3cb9536a9e63054803fc86916b9",
+    "GeneralizedTwistedDrawings/RayLift.lean": "d5c52ab6d1dc1b099045f690da2ca465e36426ce6c49fc6babc4e38b5b12874a",
+    "GeneralizedTwistedDrawings/RayPolar.lean": "c253507578b8a3663744ba8c70e1e9d7d094856ebfbb6021f093c617e87b348d",
+    "GeneralizedTwistedDrawings/RayProof.lean": "c014830844ace29b10e994abb162e9b24e309a667ef7e912a649060138e1c650",
+    "GeneralizedTwistedDrawings/RayProper.lean": "fc21b3c78e4cc29dc8523bc90571d5f6a3d8876842ce938ce72db3701817f388",
+    "GeneralizedTwistedDrawings/RaySector.lean": "90e08d48c102ff2dcc8f86e1ba9a83efec9a685d8c1d67e992d82d99aa078c4f",
+    "GeneralizedTwistedDrawings/RayTransfer.lean": "451cdedc27e214f75ce35ffafb4d6a5508264e15379e1d00126c918b51118146",
+    "GeneralizedTwistedDrawings/Sanity.lean": "ad70b9af94a4735f62922dea9bfaf179fb589cc19f98cdab7dfd30864afd618e",
+    "GeneralizedTwistedDrawings/TwistedFive.lean": "7a7e7d10c2aeb9f5f754277d5d7e4ef970cc99fd0092f8d2ee4f287bbce29d50",
+    "GeneralizedTwistedDrawings/UncrossedEdge.lean": "d6deb32dbe0fc19fee63ee4f02408910e1676e8419878dcbc0db159524e839d0",
+    "GeneralizedTwistedDrawings/Verify.lean": "14989588bcff2dd89983996d5472c67feaa2daa91e0a7b380dd299b384f1674c"
+  },
+  "inputs_sha256": {
+    "GeneralizedTwistedDrawings/Verify.lean": "14989588bcff2dd89983996d5472c67feaa2daa91e0a7b380dd299b384f1674c",
+    "GeneralizedTwistedDrawings.lean": "f3458951921380e49c4eeb9da29a7f7428cb7f97cae4d4e8949c78355231fa04",
+    "GeneralizedTwistedDrawings/Defs.lean": "2d687c5d1f20c5c102f1c5adcacbba0820f87b9e1c47626d235a6ac7621a40fd",
+    "GeneralizedTwistedDrawings/EulerBound.lean": "c55a12464a860006b0c21a485bd5b2b102f729f0e9d048705405f7acebd742a2",
+    "GeneralizedTwistedDrawings/FiveVertex.lean": "571d9d7adb17c3ee4c211b110549794a83cfbedab98a374623b61211ce48247e",
+    "GeneralizedTwistedDrawings/Induction.lean": "7f17d7294686f57a5ce100080c9c452460d25f8d6d9ce46d8fb1a50bf7aad566",
+    "GeneralizedTwistedDrawings/Main.lean": "8dd2fa23c7efb0eb6707796217ca84eaffefb624162119eae84df279058b9534",
+    "GeneralizedTwistedDrawings/PolarCut.lean": "0d5f6646767602766c804813ad00ce36ceeba3f2846d08fc0375ce5767a26fb5",
+    "GeneralizedTwistedDrawings/PolarGeometry.lean": "c8f60b04e6b830da2dabfecd92bbdb0542d6bb5639c77529dea21fc74d93ebb5",
+    "GeneralizedTwistedDrawings/RayAccess.lean": "d90e26ac8d1ecef6455e9d89867e32d30b0dbd3e26fe4514f71072ce6b8ebf54",
+    "GeneralizedTwistedDrawings/RayBox.lean": "3a4d69853a976fbb9c10f108c4576f73aeeaa5ed5866485262c5f4c355fc7e39",
+    "GeneralizedTwistedDrawings/RayGraph.lean": "1efab3fd9919d9df50f23692cb911b9c7327f60ebb6f696e20d743e60ccba13b",
+    "GeneralizedTwistedDrawings/RayInput.lean": "282142de7e01f49a0bdc1e1e65a2a8b56580f3cb9536a9e63054803fc86916b9",
+    "GeneralizedTwistedDrawings/RayLift.lean": "d5c52ab6d1dc1b099045f690da2ca465e36426ce6c49fc6babc4e38b5b12874a",
+    "GeneralizedTwistedDrawings/RayPolar.lean": "c253507578b8a3663744ba8c70e1e9d7d094856ebfbb6021f093c617e87b348d",
+    "GeneralizedTwistedDrawings/RayProof.lean": "c014830844ace29b10e994abb162e9b24e309a667ef7e912a649060138e1c650",
+    "GeneralizedTwistedDrawings/RayProper.lean": "fc21b3c78e4cc29dc8523bc90571d5f6a3d8876842ce938ce72db3701817f388",
+    "GeneralizedTwistedDrawings/RaySector.lean": "90e08d48c102ff2dcc8f86e1ba9a83efec9a685d8c1d67e992d82d99aa078c4f",
+    "GeneralizedTwistedDrawings/RayTransfer.lean": "451cdedc27e214f75ce35ffafb4d6a5508264e15379e1d00126c918b51118146",
+    "GeneralizedTwistedDrawings/TwistedFive.lean": "7a7e7d10c2aeb9f5f754277d5d7e4ef970cc99fd0092f8d2ee4f287bbce29d50",
+    "GeneralizedTwistedDrawings/UncrossedEdge.lean": "d6deb32dbe0fc19fee63ee4f02408910e1676e8419878dcbc0db159524e839d0",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "f899076bd03cb72b79210580349ee8f631eb10193b4dc4a649afa786d6d9b82f"
+  },
+  "per_file_code_signatures": {
+    "GeneralizedTwistedDrawings.lean": {
+      "code_sha256": "76e17aa9b2c95896ad6da2516f7d63e0819853d1b8ab487f80ba6f1553656d92",
+      "code_lines": 11,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "GeneralizedTwistedDrawings/Defs.lean": {
+      "code_sha256": "c3ec652d6e2e1d319d7a5e556db18928b4b1630fadf8cf197e48620595d1abe3",
+      "code_lines": 213,
+      "doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ],
+        [
+          94,
+          false,
+          "decl_doc"
+        ],
+        [
+          102,
+          false,
+          "decl_doc"
+        ],
+        [
+          118,
+          false,
+          "decl_doc"
+        ],
+        [
+          120,
+          false,
+          "decl_doc"
+        ],
+        [
+          124,
+          false,
+          "decl_doc"
+        ],
+        [
+          127,
+          false,
+          "decl_doc"
+        ],
+        [
+          129,
+          false,
+          "decl_doc"
+        ],
+        [
+          137,
+          false,
+          "decl_doc"
+        ],
+        [
+          144,
+          false,
+          "decl_doc"
+        ],
+        [
+          151,
+          false,
+          "decl_doc"
+        ],
+        [
+          164,
+          false,
+          "decl_doc"
+        ],
+        [
+          167,
+          false,
+          "mod_doc"
+        ],
+        [
+          167,
+          false,
+          "decl_doc"
+        ],
+        [
+          170,
+          false,
+          "decl_doc"
+        ],
+        [
+          173,
+          false,
+          "decl_doc"
+        ],
+        [
+          175,
+          false,
+          "decl_doc"
+        ],
+        [
+          183,
+          false,
+          "decl_doc"
+        ],
+        [
+          189,
+          false,
+          "decl_doc"
+        ],
+        [
+          204,
+          false,
+          "decl_doc"
+        ],
+        [
+          208,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "GeneralizedTwistedDrawings/EulerBound.lean": {
+      "code_sha256": "a4a549909a7617ce59d6527eac1c6fa342b086ba972dfc62b03e1006ad34e12b",
+      "code_lines": 2667,
+      "doc_slots": [
+        [
+          12,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          84,
+          false,
+          "decl_doc"
+        ],
+        [
+          89,
+          false,
+          "decl_doc"
+        ],
+        [
+          96,
+          false,
+          "decl_doc"
+        ],
+        [
+          99,
+          false,
+          "decl_doc"
+        ],
+        [
+          143,
+          false,
+          "decl_doc"
+        ],
+        [
+          164,
+          false,
+          "decl_doc"
+        ],
+        [
+          271,
+          false,
+          "decl_doc"
+        ],
+        [
+          423,
+          false,
+          "mod_doc"
+        ],
+        [
+          423,
+          false,
+          "decl_doc"
+        ],
+        [
+          443,
+          false,
+          "decl_doc"
+        ],
+        [
+          495,
+          false,
+          "decl_doc"
+        ],
+        [
+          501,
+          false,
+          "decl_doc"
+        ],
+        [
+          504,
+          false,
+          "decl_doc"
+        ],
+        [
+          523,
+          false,
+          "decl_doc"
+        ],
+        [
+          633,
+          false,
+          "decl_doc"
+        ],
+        [
+          672,
+          false,
+          "decl_doc"
+        ],
+        [
+          740,
+          false,
+          "decl_doc"
+        ],
+        [
+          750,
+          false,
+          "decl_doc"
+        ],
+        [
+          828,
+          false,
+          "decl_doc"
+        ],
+        [
+          947,
+          false,
+          "mod_doc"
+        ],
+        [
+          947,
+          false,
+          "decl_doc"
+        ],
+        [
+          1009,
+          false,
+          "decl_doc"
+        ],
+        [
+          1268,
+          false,
+          "decl_doc"
+        ],
+        [
+          1280,
+          false,
+          "decl_doc"
+        ],
+        [
+          1298,
+          false,
+          "decl_doc"
+        ],
+        [
+          1301,
+          false,
+          "decl_doc"
+        ],
+        [
+          1319,
+          false,
+          "decl_doc"
+        ],
+        [
+          1365,
+          false,
+          "decl_doc"
+        ],
+        [
+          1467,
+          false,
+          "decl_doc"
+        ],
+        [
+          1777,
+          false,
+          "decl_doc"
+        ],
+        [
+          1857,
+          false,
+          "decl_doc"
+        ],
+        [
+          1889,
+          false,
+          "mod_doc"
+        ],
+        [
+          1889,
+          false,
+          "decl_doc"
+        ],
+        [
+          1895,
+          false,
+          "decl_doc"
+        ],
+        [
+          1901,
+          false,
+          "decl_doc"
+        ],
+        [
+          1980,
+          false,
+          "decl_doc"
+        ],
+        [
+          1985,
+          false,
+          "decl_doc"
+        ],
+        [
+          1990,
+          false,
+          "decl_doc"
+        ],
+        [
+          2044,
+          false,
+          "decl_doc"
+        ],
+        [
+          2065,
+          false,
+          "decl_doc"
+        ],
+        [
+          2194,
+          false,
+          "decl_doc"
+        ],
+        [
+          2249,
+          false,
+          "decl_doc"
+        ],
+        [
+          2440,
+          false,
+          "decl_doc"
+        ],
+        [
+          2491,
+          false,
+          "mod_doc"
+        ],
+        [
+          2491,
+          false,
+          "decl_doc"
+        ],
+        [
+          2652,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "GeneralizedTwistedDrawings/FiveVertex.lean": {
+      "code_sha256": "567f6cd0529e2f9aac03d058754cc6b4632b3d6456311644e0b0e95400b8a390",
+      "code_lines": 1640,
+      "doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          1415,
+          false,
+          "decl_doc"
+        ],
+        [
+          1441,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "GeneralizedTwistedDrawings/Induction.lean": {
+      "code_sha256": "1088f5b25fdd067746f37aa7ecbb3a82724a32cd7fbf08d4154459a3f464588f",
+      "code_lines": 2425,
+      "doc_slots": [
+        [
+          14,
+          false,
+          "mod_doc"
+        ],
+        [
+          14,
+          false,
+          "mod_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          62,
+          false,
+          "decl_doc"
+        ],
+        [
+          131,
+          false,
+          "mod_doc"
+        ],
+        [
+          131,
+          false,
+          "decl_doc"
+        ],
+        [
+          196,
+          false,
+          "decl_doc"
+        ],
+        [
+          431,
+          false,
+          "decl_doc"
+        ],
+        [
+          680,
+          false,
+          "decl_doc"
+        ],
+        [
+          1039,
+          false,
+          "decl_doc"
+        ],
+        [
+          1169,
+          false,
+          "decl_doc"
+        ],
+        [
+          1214,
+          false,
+          "mod_doc"
+        ],
+        [
+          1251,
+          false,
+          "decl_doc"
+        ],
+        [
+          1268,
+          false,
+          "decl_doc"
+        ],
+        [
+          1284,
+          false,
+          "decl_doc"
+        ],
+        [
+          1307,
+          false,
+          "decl_doc"
+        ],
+        [
+          1450,
+          false,
+          "decl_doc"
+        ],
+        [
+          1643,
+          false,
+          "decl_doc"
+        ],
+        [
+          1881,
+          false,
+          "mod_doc"
+        ],
+        [
+          1881,
+          false,
+          "decl_doc"
+        ],
+        [
+          1981,
+          false,
+          "decl_doc"
+        ],
+        [
+          2392,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "GeneralizedTwistedDrawings/Main.lean": {
+      "code_sha256": "d0c5da23ae4a8737b012de04c2509216a1ea3cc5ccd20195c336766e6a96538f",
+      "code_lines": 41,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "GeneralizedTwistedDrawings/PolarCut.lean": {
+      "code_sha256": "d36e3e0477433f322dd30dd6577d5c700e6e00219b71bd8b2ce6d114632f87e4",
+      "code_lines": 3419,
+      "doc_slots": [
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          116,
+          false,
+          "mod_doc"
+        ],
+        [
+          116,
+          false,
+          "mod_doc"
+        ],
+        [
+          116,
+          false,
+          "decl_doc"
+        ],
+        [
+          234,
+          false,
+          "decl_doc"
+        ],
+        [
+          280,
+          false,
+          "decl_doc"
+        ],
+        [
+          449,
+          false,
+          "mod_doc"
+        ],
+        [
+          449,
+          false,
+          "decl_doc"
+        ],
+        [
+          500,
+          false,
+          "decl_doc"
+        ],
+        [
+          630,
+          false,
+          "decl_doc"
+        ],
+        [
+          708,
+          false,
+          "decl_doc"
+        ],
+        [
+          896,
+          false,
+          "decl_doc"
+        ],
+        [
+          1173,
+          false,
+          "mod_doc"
+        ],
+        [
+          1266,
+          false,
+          "decl_doc"
+        ],
+        [
+          1344,
+          false,
+          "decl_doc"
+        ],
+        [
+          1454,
+          false,
+          "decl_doc"
+        ],
+        [
+          1515,
+          false,
+          "decl_doc"
+        ],
+        [
+          1750,
+          false,
+          "decl_doc"
+        ],
+        [
+          1989,
+          false,
+          "mod_doc"
+        ],
+        [
+          1989,
+          false,
+          "decl_doc"
+        ],
+        [
+          2153,
+          false,
+          "decl_doc"
+        ],
+        [
+          2312,
+          false,
+          "decl_doc"
+        ],
+        [
+          2317,
+          false,
+          "decl_doc"
+        ],
+        [
+          2474,
+          false,
+          "decl_doc"
+        ],
+        [
+          2746,
+          false,
+          "decl_doc"
+        ],
+        [
+          2949,
+          false,
+          "decl_doc"
+        ],
+        [
+          3405,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "GeneralizedTwistedDrawings/PolarGeometry.lean": {
+      "code_sha256": "6451e856ac6eaf097234e66aa884bc28272856b4a9d3e5d33a9653ff797d2076",
+      "code_lines": 2714,
+      "doc_slots": [
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          125,
+          false,
+          "mod_doc"
+        ],
+        [
+          125,
+          false,
+          "decl_doc"
+        ],
+        [
+          351,
+          false,
+          "decl_doc"
+        ],
+        [
+          401,
+          false,
+          "mod_doc"
+        ],
+        [
+          498,
+          false,
+          "decl_doc"
+        ],
+        [
+          531,
+          false,
+          "decl_doc"
+        ],
+        [
+          559,
+          false,
+          "decl_doc"
+        ],
+        [
+          606,
+          false,
+          "decl_doc"
+        ],
+        [
+          630,
+          false,
+          "mod_doc"
+        ],
+        [
+          630,
+          false,
+          "decl_doc"
+        ],
+        [
+          632,
+          false,
+          "decl_doc"
+        ],
+        [
+          653,
+          false,
+          "decl_doc"
+        ],
+        [
+          667,
+          false,
+          "decl_doc"
+        ],
+        [
+          683,
+          false,
+          "decl_doc"
+        ],
+        [
+          724,
+          false,
+          "decl_doc"
+        ],
+        [
+          740,
+          false,
+          "decl_doc"
+        ],
+        [
+          1032,
+          false,
+          "decl_doc"
+        ],
+        [
+          1057,
+          false,
+          "decl_doc"
+        ],
+        [
+          1095,
+          false,
+          "decl_doc"
+        ],
+        [
+          1107,
+          false,
+          "mod_doc"
+        ],
+        [
+          1188,
+          false,
+          "decl_doc"
+        ],
+        [
+          1454,
+          false,
+          "mod_doc"
+        ],
+        [
+          1454,
+          false,
+          "decl_doc"
+        ],
+        [
+          1457,
+          false,
+          "decl_doc"
+        ],
+        [
+          1465,
+          false,
+          "decl_doc"
+        ],
+        [
+          1468,
+          false,
+          "decl_doc"
+        ],
+        [
+          1514,
+          false,
+          "decl_doc"
+        ],
+        [
+          1525,
+          false,
+          "decl_doc"
+        ],
+        [
+          2182,
+          false,
+          "decl_doc"
+        ],
+        [
+          2197,
+          false,
+          "decl_doc"
+        ],
+        [
+          2259,
+          false,
+          "decl_doc"
+        ],
+        [
+          2382,
+          false,
+          "decl_doc"
+        ],
+        [
+          2393,
+          false,
+          "mod_doc"
+        ],
+        [
+          2393,
+          false,
+          "decl_doc"
+        ],
+        [
+          2396,
+          false,
+          "decl_doc"
+        ],
+        [
+          2413,
+          false,
+          "decl_doc"
+        ],
+        [
+          2612,
+          false,
+          "decl_doc"
+        ],
+        [
+          2635,
+          false,
+          "decl_doc"
+        ],
+        [
+          2683,
+          false,
+          "decl_doc"
+        ],
+        [
+          2694,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "GeneralizedTwistedDrawings/RayAccess.lean": {
+      "code_sha256": "d1381a777ac48f8f0d82edacc744955285f375d70dac11fafcf88544e3875bb2",
+      "code_lines": 84,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "GeneralizedTwistedDrawings/RayBox.lean": {
+      "code_sha256": "31c54096a66480a7daddb6d18a0d7ac2caaa6ecd311bc2a1acd0dadd5fbbcfb6",
+      "code_lines": 85,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "GeneralizedTwistedDrawings/RayGraph.lean": {
+      "code_sha256": "2626afba596c21e8dafcad92935545dfdb0a9b6405780660a44979a191652691",
+      "code_lines": 94,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "GeneralizedTwistedDrawings/RayInput.lean": {
+      "code_sha256": "46e14bd5aa837c938c883d08e0c7788c6d399cf87fd8cab47ca71bbbbcc3960b",
+      "code_lines": 48,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "GeneralizedTwistedDrawings/RayLift.lean": {
+      "code_sha256": "21674037796abb98534af3ae6e96b8f9316a2460384b1adc4ca2944df074f342",
+      "code_lines": 110,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "GeneralizedTwistedDrawings/RayPolar.lean": {
+      "code_sha256": "497d68e63474806fa9b6de263de8f8b8f33f652b92ea0c4d9fbb1f90311f7cce",
+      "code_lines": 100,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "GeneralizedTwistedDrawings/RayProof.lean": {
+      "code_sha256": "c2ca4f86e981c0f12e056397de50430219788cc8c54870e65749fcdf06f0c82d",
+      "code_lines": 37,
+      "doc_slots": [
+        [
+          27,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "GeneralizedTwistedDrawings/RayProper.lean": {
+      "code_sha256": "d135ff1fa9dc55bae5f0c168b3594dff2810e4b786e9751a2327ed7cceccb348",
+      "code_lines": 81,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "GeneralizedTwistedDrawings/RaySector.lean": {
+      "code_sha256": "a7f6b8bfbf0f6a382403e1c19ebbd1bd0700a2b9c6b728fe233985fec4e6866f",
+      "code_lines": 116,
+      "doc_slots": [
+        [
+          46,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "GeneralizedTwistedDrawings/RayTransfer.lean": {
+      "code_sha256": "e376a2fad4a42685886209dc763dd8c3bd9537c4a8270394f69f49540de9d31d",
+      "code_lines": 107,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "GeneralizedTwistedDrawings/Sanity.lean": {
+      "code_sha256": "b4e1cd96df7ac73b7d8abdedffc3f06521b4ae053719fb91f58a6baaf84a5dd1",
+      "code_lines": 717,
+      "doc_slots": [
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          102,
+          false,
+          "decl_doc"
+        ],
+        [
+          141,
+          false,
+          "decl_doc"
+        ],
+        [
+          219,
+          false,
+          "mod_doc"
+        ],
+        [
+          351,
+          false,
+          "mod_doc"
+        ],
+        [
+          354,
+          false,
+          "decl_doc"
+        ],
+        [
+          357,
+          false,
+          "decl_doc"
+        ],
+        [
+          360,
+          false,
+          "decl_doc"
+        ],
+        [
+          363,
+          false,
+          "decl_doc"
+        ],
+        [
+          367,
+          false,
+          "decl_doc"
+        ],
+        [
+          370,
+          false,
+          "decl_doc"
+        ],
+        [
+          374,
+          false,
+          "mod_doc"
+        ],
+        [
+          673,
+          false,
+          "mod_doc"
+        ],
+        [
+          673,
+          false,
+          "decl_doc"
+        ],
+        [
+          690,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "GeneralizedTwistedDrawings/TwistedFive.lean": {
+      "code_sha256": "cad638f7b76e0d18be3b8b30113172dbae4a0fa964a9e10c945cb6d1be0fbcef",
+      "code_lines": 483,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          166,
+          false,
+          "decl_doc"
+        ],
+        [
+          172,
+          false,
+          "decl_doc"
+        ],
+        [
+          282,
+          false,
+          "decl_doc"
+        ],
+        [
+          348,
+          false,
+          "decl_doc"
+        ],
+        [
+          449,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "GeneralizedTwistedDrawings/UncrossedEdge.lean": {
+      "code_sha256": "48fcfaf8962957131385f1c30c37288feb1fa14f09ddae28e858ea99590af40e",
+      "code_lines": 936,
+      "doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          450,
+          false,
+          "decl_doc"
+        ],
+        [
+          890,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "GeneralizedTwistedDrawings/Verify.lean": {
+      "code_sha256": "04cdba7548549bf4778d1230b419eaba25fa9b2b5e64fc64a6c85ed355f0e520",
+      "code_lines": 238,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "f899076bd03cb72b79210580349ee8f631eb10193b4dc4a649afa786d6d9b82f",
+    "lakefile.toml": "7ca07fd5c3255c263417c8e19416752fed04d94e9dd79257d1cdbfb52c4e02ef"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "GeneralizedTwistedDrawings.Sanity.test_cycNext_neg",
+      "GeneralizedTwistedDrawings.Sanity.test_IsSimpleEdgeSet_pos",
+      "GeneralizedTwistedDrawings.Sanity.test_edgesCross_neg",
+      "GeneralizedTwistedDrawings.Sanity.test_boundary_neg",
+      "GeneralizedTwistedDrawings.Sanity.test_RayDrawing_neg",
+      "GeneralizedTwistedDrawings.Sanity.test_Pole_neg",
+      "GeneralizedTwistedDrawings.Sanity.test_IsValidNeighborCut_neg",
+      "GeneralizedTwistedDrawings.Sanity.t5CS_locallyTwisted5",
+      "GeneralizedTwistedDrawings.Sanity.test_OnDrawing_neg",
+      "GeneralizedTwistedDrawings.Sanity.test_IsPolygonTriangulation_neg",
+      "GeneralizedTwistedDrawings.Sanity.RayTriangle.bounds",
+      "GeneralizedTwistedDrawings.Sanity.test_crossSystem_pos",
+      "GeneralizedTwistedDrawings.Sanity.RayTriangle.gap",
+      "GeneralizedTwistedDrawings.Sanity.test_InPoleRegion_pos",
+      "GeneralizedTwistedDrawings.Sanity.test_OnEdgeSet_neg",
+      "GeneralizedTwistedDrawings.Sanity.generalized_twisted_pole_triangulation_hyp_sat",
+      "GeneralizedTwistedDrawings.Sanity.test_TriangleSeparatesPoles_neg",
+      "GeneralizedTwistedDrawings.Sanity.test_OnDrawing_pos",
+      "GeneralizedTwistedDrawings.Sanity.test_cutDigraphEdge_pos",
+      "GeneralizedTwistedDrawings.Sanity.test_IsPlaneEdgeSet_pos",
+      "GeneralizedTwistedDrawings.Sanity.test_IsConsistentT5Rotation_pos",
+      "GeneralizedTwistedDrawings.Sanity.test_radAt_pos",
+      "GeneralizedTwistedDrawings.Sanity.test_OnEdgeSet_pos",
+      "GeneralizedTwistedDrawings.Sanity.test_uncrossedNeighbors_neg",
+      "GeneralizedTwistedDrawings.Sanity.test_LocallyTwisted5_neg",
+      "GeneralizedTwistedDrawings.Sanity.test_CrossSystem_neg",
+      "GeneralizedTwistedDrawings.Sanity.test_standardT5Crosses_neg",
+      "GeneralizedTwistedDrawings.Sanity.RayTriangle.canonical",
+      "GeneralizedTwistedDrawings.Sanity.test_IsSimpleEdgeSet_neg",
+      "GeneralizedTwistedDrawings.Sanity.RayTriangle.finish",
+      "GeneralizedTwistedDrawings.Sanity.test_crossSystem_neg",
+      "GeneralizedTwistedDrawings.Sanity.test_InPoleRegion_infinity_neg",
+      "GeneralizedTwistedDrawings.Sanity.test_boundary_pos",
+      "GeneralizedTwistedDrawings.Sanity.test_edgeDegree_neg",
+      "GeneralizedTwistedDrawings.Sanity.test_CrossingsIso_pos",
+      "GeneralizedTwistedDrawings.Sanity.test_OnEdge_pos",
+      "GeneralizedTwistedDrawings.Sanity.test_IsTwisted4On_pos",
+      "GeneralizedTwistedDrawings.Sanity.test_IsTwisted4On_neg",
+      "GeneralizedTwistedDrawings.Sanity.test_crosses_pos",
+      "GeneralizedTwistedDrawings.Sanity.RayTriangle.interior",
+      "GeneralizedTwistedDrawings.Sanity.test_PolarGTDrawing_pos",
+      "GeneralizedTwistedDrawings.Sanity.test_OnVertex_pos",
+      "GeneralizedTwistedDrawings.Sanity.test_InPoleRegion_origin_neg",
+      "GeneralizedTwistedDrawings.Sanity.test_IsPoleTriangularFace_neg",
+      "GeneralizedTwistedDrawings.Sanity.pole_vertex_uncrossed_edges_combinatorial_hyp_sat",
+      "GeneralizedTwistedDrawings.Sanity.test_t5RimOrder_pos",
+      "GeneralizedTwistedDrawings.Sanity.test_IsNormalizedLocallyTwisted6_pos",
+      "GeneralizedTwistedDrawings.Sanity.test_IsHamiltonianCycle_pos",
+      "GeneralizedTwistedDrawings.Sanity.test_IsNormalizedLocallyTwisted6_neg",
+      "GeneralizedTwistedDrawings.Sanity.test_LocallyTwisted5_pos",
+      "GeneralizedTwistedDrawings.Sanity.five_vertex_corollary_hyp_sat",
+      "GeneralizedTwistedDrawings.Sanity.test_cyclicAfter_pos",
+      "GeneralizedTwistedDrawings.Sanity.test_IsPoleTriangularFace_pos",
+      "GeneralizedTwistedDrawings.Sanity.test_IsConsistentT5Rotation_neg",
+      "GeneralizedTwistedDrawings.Sanity.test_CrossSystem_pos",
+      "GeneralizedTwistedDrawings.Sanity.t5CS_validNeighborCut0",
+      "GeneralizedTwistedDrawings.Sanity.five_vertex_corollary_five_and_six_hyp_sat",
+      "GeneralizedTwistedDrawings.Sanity.test_TriangleSeparatesPoles_pos",
+      "GeneralizedTwistedDrawings.Sanity.test_edgeDegree_pos",
+      "GeneralizedTwistedDrawings.Sanity.generalized_twisted_max_plane_edges_hyp_sat",
+      "GeneralizedTwistedDrawings.Sanity.test_cutDigraphEdge_neg",
+      "GeneralizedTwistedDrawings.Sanity.test_radAt_neg",
+      "GeneralizedTwistedDrawings.Sanity.RayTriangle.dir",
+      "GeneralizedTwistedDrawings.Sanity.test_crosses_neg",
+      "GeneralizedTwistedDrawings.Sanity.test_IncidentWithPoleCell_neg",
+      "GeneralizedTwistedDrawings.Sanity.test_IsUncrossed_neg",
+      "GeneralizedTwistedDrawings.Sanity.RayTriangle.meet",
+      "GeneralizedTwistedDrawings.Sanity.test_CrossingsIso_neg",
+      "GeneralizedTwistedDrawings.Sanity.test_standardT5Crosses_pos",
+      "GeneralizedTwistedDrawings.Sanity.test_IsPolygonTriangulation_pos",
+      "GeneralizedTwistedDrawings.Sanity.test_IsHamiltonianCycle_neg",
+      "GeneralizedTwistedDrawings.Sanity.polar_cut_is_valid_neighbor_cut_hyp_sat",
+      "GeneralizedTwistedDrawings.Sanity.test_IsT5SurvivingCut_pos",
+      "GeneralizedTwistedDrawings.Sanity.test_IsValidNeighborCut_pos",
+      "GeneralizedTwistedDrawings.Sanity.test_OnVertex_neg",
+      "GeneralizedTwistedDrawings.Sanity.RayTriangle.start",
+      "GeneralizedTwistedDrawings.Sanity.test_PolarGTDrawing_neg",
+      "GeneralizedTwistedDrawings.Sanity.test_t5RimOrder_neg",
+      "GeneralizedTwistedDrawings.Sanity.ray_drawing_polar_input_hyp_sat",
+      "GeneralizedTwistedDrawings.Sanity.test_edgesCross_pos",
+      "GeneralizedTwistedDrawings.Sanity.test_Pole_pos",
+      "GeneralizedTwistedDrawings.Sanity.test_IncidentWithPoleCell_pos",
+      "GeneralizedTwistedDrawings.Sanity.test_OnEdge_neg",
+      "GeneralizedTwistedDrawings.Sanity.test_RayDrawing_pos",
+      "GeneralizedTwistedDrawings.Sanity.test_uncrossedNeighbors_pos",
+      "GeneralizedTwistedDrawings.Sanity.test_IsT5SurvivingCut_neg",
+      "GeneralizedTwistedDrawings.Sanity.test_cycNext_pos",
+      "GeneralizedTwistedDrawings.Sanity.polar_gt_structure_hyp_sat",
+      "GeneralizedTwistedDrawings.Sanity.test_IsPlaneEdgeSet_neg",
+      "GeneralizedTwistedDrawings.Sanity.test_IsUncrossed_pos",
+      "GeneralizedTwistedDrawings.Sanity.test_cyclicAfter_neg"
+    ],
+    "nonvacuous_witnesses": 8,
+    "positive_tests": 44,
+    "negative_tests": 36,
+    "errors": []
+  },
+  "axioms_out": "GeneralizedTwistedDrawings/axioms.out"
 }

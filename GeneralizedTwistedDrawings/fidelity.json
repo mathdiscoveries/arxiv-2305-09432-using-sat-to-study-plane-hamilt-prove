@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "GeneralizedTwistedDrawings",
   "discipline": "pure-math",
-  "sources_sha256": "c7907ad1fb4b387f9774ee60a2eb509690c076085194edd6533e347b5819c3ff",
+  "sources_sha256": "3988a3b6deee4ab1567959660bcd338b65452c90c437590a11387219ef6f403a",
   "verdict": "PASS",
   "blocking_reds": 0,
   "scope": {
@@ -183,6 +183,5 @@
       "kind": "nat_truncating_sub",
       "justification": "Natural subtraction n - 1 occurs only with a vertex v : Fin n in scope, so n >= 1 and the subtraction is exact. Fin (n - 1) has one position for each vertex other than v."
     }
-  ],
-  "shipped_source_files": 22
+  ]
 }
