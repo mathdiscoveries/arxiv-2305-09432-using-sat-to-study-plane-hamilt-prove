@@ -46,9 +46,9 @@ sources:
     id: "https://arxiv.org/abs/2203.06143"
     type: paper
     location: "arXiv:2203.06143v1; Discrete Comput. Geom. (2024), doi:10.1007/s00454-023-00610-0"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: not-contacted
-    note: "Generalized twisted drawings, the odd order cycle theorem, and Conjecture 19 in the preprint, Open Problem 2 in the journal."
+    note: "Introduces generalized twisted drawings and states the cycle question as Conjecture 19 in the preprint, Open Problem 2 in the journal. Theorem 1.5 gives the plane Hamiltonian cycle for odd n and a plane Hamiltonian path for every n. generalized_twisted_pole_triangulation (C1) gives a plane Hamiltonian cycle for every n >= 3, odd n included, by another argument, from the rotation at a vertex incident with a pole cell. The even case answers the question."
   - title: "Characterizing and Recognizing Twistedness"
     authors:
       - "Oswin Aichholzer"
@@ -59,9 +59,9 @@ sources:
     id: "https://arxiv.org/abs/2508.16178"
     type: paper
     location: "arXiv:2508.16178v1; GD 2025, LIPIcs 357, 25:1-25:17, doi:10.4230/LIPIcs.GD.2025.25"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "The rotation equivalence on p. 2 and Theorem 1 give the realization with matching crossings for simple drawings when n >= 7."
+    note: "The paragraph after Theorem 1 on p. 3 gives the fact that every five-vertex restriction of a generalized twisted drawing is the twisted drawing T_5. The written proof uses it, and the last part of polar_gt_structure (A2) proves it in Lean from the polar model. Theorem 1 itself is not proved here. With the rotation equivalence on p. 2 it gives the realization with matching crossings for simple drawings when n >= 7, which five_vertex_corollary (C3b) takes as a hypothesis."
   - title: "Empty Triangles in Generalized Twisted Drawings of K_n"
     authors:
       - "Alfredo García"
@@ -71,9 +71,9 @@ sources:
     id: "https://arxiv.org/abs/2208.05819"
     type: paper
     location: "arXiv:2208.05819v1 (2022)"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Open-access background source on structural properties of generalized twisted drawings (Lemma 1; reproved directly from polar drawing axioms in PolarGeometry.lean)."
+    note: "Lemma 1 gives structural properties of generalized twisted drawings, which the written proof uses: each pole cell is incident with a vertex, every triangle separates the poles, and any four vertices have a crossing. polar_gt_structure (A2) proves these again directly from the polar drawing axioms, in PolarGeometry.lean."
   - title: "Plane Hamiltonian Cycles in Convex Drawings"
     authors:
       - "Helena Bergold"
@@ -105,9 +105,9 @@ sources:
     id: "https://arxiv.org/abs/2504.02650"
     type: paper
     location: "arXiv:2504.02650v1 (2025)"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: not-contacted
-    note: "Section 5.1, Theorems 5.2 and 5.6, verifies the generalized twisted cycle statement through order 13 and the strengthened conjecture through order 9 for all simple drawings."
+    note: "Section 5.1, Theorem 5.2, verifies by SAT computations that generalized twisted drawings have a plane Hamiltonian cycle through n = 13, and Theorem 5.6 verifies the stronger statement with 2n - 3 edges through n = 9 for all simple drawings. generalized_twisted_pole_triangulation (C1) and generalized_twisted_max_plane_edges (C2) prove both statements for generalized twisted drawings at every n >= 3, without these computations. For other simple drawings Theorem 5.6 is not proved here."
   - title: "Towards Crossing-Free Hamiltonian Cycles in Simple Drawings of Complete Graphs"
     authors:
       - "Oswin Aichholzer"
@@ -126,9 +126,9 @@ sources:
     id: "https://arxiv.org/abs/2507.02711"
     type: paper
     location: "arXiv:2507.02711v2; Boletín de la Sociedad Matemática Mexicana 32(2) (2026), article 84, doi:10.1007/s40590-026-00916-y"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Lemma 2 of the preprint describes all maximal plane subgraphs of the twisted drawing T_n, which gives 2n-3 edges for each. For T_n itself the count is not new."
+    note: "Lemma 2 of the preprint describes all maximal plane subgraphs of the twisted drawing T_n, which gives 2n-3 edges for each, so for T_n itself the count is not new. generalized_twisted_max_plane_edges (C2) extends the maximum 2n-3 to all generalized twisted drawings. The description of the maximal subgraphs is not stated in Lean."
   - title: "What Induces Plane Structures in Complete Graph Drawings?"
     authors:
       - "Alexandra Weinberger"
