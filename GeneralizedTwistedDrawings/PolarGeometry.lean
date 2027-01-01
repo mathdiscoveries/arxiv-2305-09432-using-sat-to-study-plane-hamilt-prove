@@ -21,7 +21,7 @@ namespace GeneralizedTwistedDrawings
 /-!
 # Polar Geometry of Generalized Twisted Drawings (Inputs 1–2)
 
-Proves `polar_gt_structure` (Auxiliary 2) and exports reusable geometric tools for Sections 3–4:
+Proves `polar_gt_structure` (Auxiliary 2) and exports tools for `PolarCut.lean` and `Induction.lean`:
 - Universal-cover canonical angle wrapping `wrapAngle` and radial inversion `PolarGTDrawing.invert`.
 - Vertex deletion `PolarGTDrawing.deleteVertex`.
 - Triangle orientation `triOrient` and strict radial ordering on `[θ c, θ a + 2π]` via 1D IVT.

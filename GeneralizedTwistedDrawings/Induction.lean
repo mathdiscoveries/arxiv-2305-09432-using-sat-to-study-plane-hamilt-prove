@@ -24,10 +24,10 @@ namespace GeneralizedTwistedDrawings
 /-!
 # Section 3: Triangle Side Path-Connectedness and Inductive Pole-Triangulation Theorem
 
-Proves `generalized_twisted_pole_triangulation` (Core 1) and exports the triangle side
-path-connectedness theorems (`triangle_side_origin_path`, `triangle_side_infinity_path`), which
-are reused in Section 4 (`EulerBound.lean`) to prove that at most two faces of any connected plane
-subdrawing can be triangular.
+Proves `generalized_twisted_pole_triangulation` (Core 1). The triangle side path-connectedness
+theorems (`triangle_side_origin_path`, `triangle_side_infinity_path`) are used within this file for
+that proof. `EulerBound.lean` uses Core 1 only for attainment of `2n - 3`, and proves that at most
+two faces are triangular by its own slab-gap parity argument.
 -/
 
 /-! ## 1. Path Combinators and Inversion for `IsPoleTriangularFace` -/

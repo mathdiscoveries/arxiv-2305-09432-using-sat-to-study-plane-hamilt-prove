@@ -1,6 +1,6 @@
 {
   "schema": "reader-checksums-v1",
-  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, `dossier_code_sha256` equals the normalized Lean code SHA-256 of the shipped file under the rule above, and matches `receipt.json` `per_file_code_signatures[path].code_sha256` for audited proof-library files listed in that map (specification files such as `Challenge.lean` are not listed in `per_file_code_signatures` and are verified directly by normalizing the shipped file). In verification receipts and fidelity manifests, `sources_sha256` hashes the shipped `.lean` source files, whereas `source_doc_sha256` (when present) hashes the shipped `source_doc` file itself. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, `dossier_code_sha256` equals the normalized Lean code SHA-256 of the shipped file under the rule above, and matches `receipt.json` `per_file_code_signatures[path].code_sha256` for audited proof-library files listed in that map (specification files such as `Challenge.lean` are not listed in `per_file_code_signatures` and are verified directly by normalizing the shipped file). In verification receipts and fidelity manifests, `sources_sha256` hashes the shipped `.lean` source files, whereas `source_doc_sha256` (when present) hashes the shipped `source_doc` file itself. The two digests of such a file belong to two stages. Audited: `dossier_sha256` is the digest at an earlier audit, before the comments were edited. Shipped: `reader_sha256` is the digest in the commit that holds this list, and `per_file_sha256` in `receipt.json`, which was issued again after those edits, gives the same one for each file it lists. The signature of the Lean code, `dossier_code_sha256`, is the same at both stages. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
   "files": [
     {
       "path": ".zenodo.json",
@@ -9,6 +9,360 @@
       "reader_sha256": "ec8e56a5fc79b6eefaeaf1fc7fab5a63b0a943c6f731b2182daa50bccda302f5",
       "reader_lines": 99,
       "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "GeneralizedTwistedDrawings/Induction.lean",
+      "source_sha256": "16766b431f7a4e36d39a3235707d556023894bb665766782e1f83257df760826",
+      "source_lines": 2553,
+      "reader_sha256": "16766b431f7a4e36d39a3235707d556023894bb665766782e1f83257df760826",
+      "reader_lines": 2553,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "7f17d7294686f57a5ce100080c9c452460d25f8d6d9ce46d8fb1a50bf7aad566",
+      "dossier_code_sha256": "1088f5b25fdd067746f37aa7ecbb3a82724a32cd7fbf08d4154459a3f464588f",
+      "dossier_doc_slots": [
+        [
+          14,
+          false,
+          "mod_doc"
+        ],
+        [
+          14,
+          false,
+          "mod_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          62,
+          false,
+          "decl_doc"
+        ],
+        [
+          131,
+          false,
+          "mod_doc"
+        ],
+        [
+          131,
+          false,
+          "decl_doc"
+        ],
+        [
+          196,
+          false,
+          "decl_doc"
+        ],
+        [
+          431,
+          false,
+          "decl_doc"
+        ],
+        [
+          680,
+          false,
+          "decl_doc"
+        ],
+        [
+          1039,
+          false,
+          "decl_doc"
+        ],
+        [
+          1169,
+          false,
+          "decl_doc"
+        ],
+        [
+          1214,
+          false,
+          "mod_doc"
+        ],
+        [
+          1251,
+          false,
+          "decl_doc"
+        ],
+        [
+          1268,
+          false,
+          "decl_doc"
+        ],
+        [
+          1284,
+          false,
+          "decl_doc"
+        ],
+        [
+          1307,
+          false,
+          "decl_doc"
+        ],
+        [
+          1450,
+          false,
+          "decl_doc"
+        ],
+        [
+          1643,
+          false,
+          "decl_doc"
+        ],
+        [
+          1881,
+          false,
+          "mod_doc"
+        ],
+        [
+          1881,
+          false,
+          "decl_doc"
+        ],
+        [
+          1981,
+          false,
+          "decl_doc"
+        ],
+        [
+          2392,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "GeneralizedTwistedDrawings/PolarGeometry.lean",
+      "source_sha256": "db030b34d0cd07e0e00423b7af6c723eaa8caa7fd8006510ea11565b68c39fae",
+      "source_lines": 2903,
+      "reader_sha256": "db030b34d0cd07e0e00423b7af6c723eaa8caa7fd8006510ea11565b68c39fae",
+      "reader_lines": 2903,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "c8f60b04e6b830da2dabfecd92bbdb0542d6bb5639c77529dea21fc74d93ebb5",
+      "dossier_code_sha256": "6451e856ac6eaf097234e66aa884bc28272856b4a9d3e5d33a9653ff797d2076",
+      "dossier_doc_slots": [
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          125,
+          false,
+          "mod_doc"
+        ],
+        [
+          125,
+          false,
+          "decl_doc"
+        ],
+        [
+          351,
+          false,
+          "decl_doc"
+        ],
+        [
+          401,
+          false,
+          "mod_doc"
+        ],
+        [
+          498,
+          false,
+          "decl_doc"
+        ],
+        [
+          531,
+          false,
+          "decl_doc"
+        ],
+        [
+          559,
+          false,
+          "decl_doc"
+        ],
+        [
+          606,
+          false,
+          "decl_doc"
+        ],
+        [
+          630,
+          false,
+          "mod_doc"
+        ],
+        [
+          630,
+          false,
+          "decl_doc"
+        ],
+        [
+          632,
+          false,
+          "decl_doc"
+        ],
+        [
+          653,
+          false,
+          "decl_doc"
+        ],
+        [
+          667,
+          false,
+          "decl_doc"
+        ],
+        [
+          683,
+          false,
+          "decl_doc"
+        ],
+        [
+          724,
+          false,
+          "decl_doc"
+        ],
+        [
+          740,
+          false,
+          "decl_doc"
+        ],
+        [
+          1032,
+          false,
+          "decl_doc"
+        ],
+        [
+          1057,
+          false,
+          "decl_doc"
+        ],
+        [
+          1095,
+          false,
+          "decl_doc"
+        ],
+        [
+          1107,
+          false,
+          "mod_doc"
+        ],
+        [
+          1188,
+          false,
+          "decl_doc"
+        ],
+        [
+          1454,
+          false,
+          "mod_doc"
+        ],
+        [
+          1454,
+          false,
+          "decl_doc"
+        ],
+        [
+          1457,
+          false,
+          "decl_doc"
+        ],
+        [
+          1465,
+          false,
+          "decl_doc"
+        ],
+        [
+          1468,
+          false,
+          "decl_doc"
+        ],
+        [
+          1514,
+          false,
+          "decl_doc"
+        ],
+        [
+          1525,
+          false,
+          "decl_doc"
+        ],
+        [
+          2182,
+          false,
+          "decl_doc"
+        ],
+        [
+          2197,
+          false,
+          "decl_doc"
+        ],
+        [
+          2259,
+          false,
+          "decl_doc"
+        ],
+        [
+          2382,
+          false,
+          "decl_doc"
+        ],
+        [
+          2393,
+          false,
+          "mod_doc"
+        ],
+        [
+          2393,
+          false,
+          "decl_doc"
+        ],
+        [
+          2396,
+          false,
+          "decl_doc"
+        ],
+        [
+          2413,
+          false,
+          "decl_doc"
+        ],
+        [
+          2612,
+          false,
+          "decl_doc"
+        ],
+        [
+          2635,
+          false,
+          "decl_doc"
+        ],
+        [
+          2683,
+          false,
+          "decl_doc"
+        ],
+        [
+          2694,
+          false,
+          "decl_doc"
+        ]
+      ]
     },
     {
       "path": "GeneralizedTwistedDrawings/fidelity-packet-record.json",
@@ -20,18 +374,18 @@
     },
     {
       "path": "GeneralizedTwistedDrawings/fidelity.json",
-      "source_sha256": "447aba48e88a220f7a065b4758950a7cea0941bc2f4c027d22fcf499c91296c9",
-      "source_lines": 258,
-      "reader_sha256": "7f242c7025b5f726c4c9514969b09429ca2dff1649b848f05323236b670a6b25",
-      "reader_lines": 187,
+      "source_sha256": "187f12246f8f324a43d4ce97b7832da4e301dc64399d64552cb42ab0a904055b",
+      "source_lines": 220,
+      "reader_sha256": "86ceaab79606f570309126e43bd4b32ba33160a372d553675e9ab2348e998b28",
+      "reader_lines": 197,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "GeneralizedTwistedDrawings/receipt.json",
-      "source_sha256": "5c2874bab0697c4d444c584bce1c215eff03a11f558eb22626551d34085aaddc",
-      "source_lines": 3986,
-      "reader_sha256": "08b4a3daa1d3dcb8be295c106304d700ec83c735630a9e29c22c4fc4451b3a02",
-      "reader_lines": 3465,
+      "source_sha256": "0fe07050b272655513b7d3009c380dd891b5e8afd4bd45fe7bd531b5464e61a8",
+      "source_lines": 3981,
+      "reader_sha256": "7e612aea76c110b0b2a4b3cb3cb94972ffd1a9b5ec10c60fbca0618f20f353ad",
+      "reader_lines": 3466,
       "summary": "standalone reader metadata export"
     },
     {
@@ -44,7 +398,7 @@
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "bc8831c55f30602a4fe4ff2788b1b0fcbffb70afb804b0481b352310138b3f28",
+      "source_sha256": "0ea1f6f99b95c09cd513d6bfddafeaead8b104c84ae5714e77b151c7a9e452a8",
       "source_lines": 237,
       "reader_sha256": "d965ceeef85f668e4def2d8dbc51bc540707aaefb9655bc6af97139301c71cb1",
       "reader_lines": 237,
