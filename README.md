@@ -1,4 +1,4 @@
-# GeneralizedTwistedDrawings: Plane Hamiltonian Subdrawings in Generalized Twisted Drawings
+# Plane Hamiltonian cycles in generalized twisted drawings
 
 Pure-kernel Lean 4 formalization (`v4.35.0`, Mathlib `v4.35.0`, targeted imports) proving that Conjecture 1 of Helena Bergold, Stefan Felsner, Meghana M. Reddy, and Manfred Scheucher (*Using SAT to study plane Hamiltonian substructures in simple drawings*, [arXiv:2305.09432v1](https://arxiv.org/abs/2305.09432)) holds for all generalized twisted drawings of `K_n` (`n ≥ 3`), and resolving Open Problem 2 of Oswin Aichholzer, Alfredo García, Javier Tejel, Birgit Vogtenhuber, and Alexandra Weinberger (*Twisted Ways to Find Plane Structures in Simple Drawings of Complete Graphs*, [arXiv:2203.06143v1](https://arxiv.org/abs/2203.06143); *Discrete Comput. Geom.* 2024, `doi:10.1007/s00454-023-00610-0`) for all even `n ≥ 4`.
 

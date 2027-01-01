@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Plane Hamiltonian Subdrawings in Generalized Twisted Drawings"
+  name: "Plane Hamiltonian cycles in generalized twisted drawings"
   description: "For generalized twisted drawings of K_n with n >= 3, the maximum number of plane edges is 2n - 3. A Hamiltonian polygon triangulation attains the bound. A prescribed uncrossed edge at a pole-cell vertex can lie on the boundary cycle, with the vertex of degree two. This gives the even-order case of the cycle conjecture of Aichholzer et al. The 11 compared Lean 4 statements include the passage from continuous arcs in direction and radius coordinates to polar graphs, preserving crossings and pole-cell incidence. For simple drawings with every five vertices twisted, the existence result is unconditional for n = 5, 6. For n >= 7 it takes polar realizability as a hypothesis supplied for simple drawings by the rotation equivalence and the five-set characterization. Lean proves 10 of 13 claims in full and one more given, for n >= 7, a generalized twisted drawing with the same crossing pairs (for simple drawings see arXiv:2508.16178v1, published in GD 2025). Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/arxiv-2305-09432-using-sat-to-study-plane-hamilt-prove"
   authors:
     - "Tyler B. Hughes"
@@ -15,7 +15,7 @@ classification:
   msc2020: ["05C10", "05C62", "05C45", "68R10"]
 
 sources:
-  - title: "Bergold et al.'s 2n-3 edge conjecture holds for generalized twisted drawings"
+  - title: "Plane Hamiltonian cycles in generalized twisted drawings"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.25528819"

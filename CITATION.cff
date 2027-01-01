@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this formalization, please cite it using the metadata below."
-title: "Plane Hamiltonian Subdrawings in Generalized Twisted Drawings (Lean 4 Formalization)"
+title: "Plane Hamiltonian cycles in generalized twisted drawings"
 type: software
 authors:
   - family-names: Hughes
